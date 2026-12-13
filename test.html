@@ -10,8 +10,9 @@
      dependencias), pensado para enviarse por WhatsApp y abrirse en
      cualquier navegador, móvil o escritorio. Su meta no es «sacar una
      nota» sino que quien lo use APRENDA de verdad: todo el diseño
-     (explicación razonada, repaso activo, erratas que invitan a leer
-     el material con ojo crítico) responde a un compromiso pedagógico
+     (explicación razonada, repaso activo, erratas DE CONTENIDO que
+     invitan a leer el material con ojo crítico; las erratas lingüísticas
+     u ortográficas no se incluyen) responde a un compromiso pedagógico
      con el aprendizaje activo.
 
  Cómo usarlo (sustituir el contenido de ejemplo)
@@ -73,15 +74,19 @@
          Pills para elegir cada grupo, y pulsar el título del tema alterna
          todos sus grupos de golpe. Todo activo por defecto y cambiable
          entre intentos.
-     ·   Cinco pestañas se reparten a lo ancho de la página dentro
+     ·   Seis pestañas se reparten a lo ancho de la página dentro
          de una pill contenedora, todas del mismo tamaño: «Test»,
-         «Fichas», «Errores comunes», «Erratas» y «Resumen». En
-         pantallas estrechas (móvil) la pill NO se parte en varias
-         líneas: se queda en una sola y se desliza con el dedo
-         (scroll horizontal). La de
-         «Erratas» lista las erratas y POSIBLES erratas del material,
-         corregidas con el conocimiento usual de la asignatura
-         (constante ERRATAS del bloque editable). La de «Resumen»
+         «Fichas», «Errores comunes», «Problemas», «Erratas» y
+         «Resumen». En pantallas estrechas (móvil) la pill NO se
+         parte en varias líneas: se queda en una sola y se desliza
+         con el dedo (scroll horizontal). La de «Problemas» lista
+         los problemas tipo de cada tema con la explicación general
+         del método y, si procede, un ejemplo resuelto paso a paso
+         (constante PROBLEMAS del bloque editable). La de
+         «Erratas» lista las erratas y POSIBLES erratas DE CONTENIDO
+         del material, corregidas con el conocimiento usual de la
+         asignatura (constante ERRATAS del bloque editable; las erratas
+         lingüísticas u ortográficas no se incluyen). La de «Resumen»
          ofrece documentos PDF (resúmenes teóricos, esquemas,
          formularios…, lo que convenga a la asignatura) EMBEBIDOS en
          este mismo archivo (constante RESUMENES del bloque editable,
@@ -932,6 +937,16 @@
         border-color: var(--principal);
     }
 
+    /* Foco visible al navegar con teclado (Tab/Shift+Tab y flechas): que
+       siempre se vea dónde está el foco, igual en tema claro y oscuro. */
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+        outline: 2px solid var(--principal);
+        outline-offset: 2px;
+    }
+
     .entrada-hueco:disabled {
         cursor: default;
     }
@@ -1279,6 +1294,37 @@
         font-size: 0.98rem;
     }
 
+    /* ── Problemas tipo: método general + ejemplo resuelto ───────── */
+    .problema-item .problema-ejemplo {
+        margin-top: 8px;
+        padding: 8px 12px;
+        border-left: 3px solid var(--principal);
+        background: var(--fondo);
+        border-radius: 0 8px 8px 0;
+    }
+
+    .problema-item .problema-ejemplo p {
+        margin: 0 0 4px;
+        font-size: 0.92rem;
+        color: var(--texto);
+    }
+
+    .problema-item .problema-ejemplo .problema-ejemplo-titulo {
+        font-weight: 700;
+        color: var(--principal);
+    }
+
+    .problema-item .problema-pasos {
+        margin: 6px 0 0;
+        padding-left: 20px;
+        font-size: 0.9rem;
+        color: var(--texto-suave);
+    }
+
+    .problema-item .problema-pasos li {
+        margin-bottom: 2px;
+    }
+
     /* ── Iconos SVG en línea (aspecto formal, sin emojis) ────────── */
     .icono {
         width: 1em;
@@ -1538,7 +1584,13 @@
         <div id="lista-chuleta"></div>
     </section>
 
-    <!-- ── Vista: erratas y posibles erratas del material ─────────── -->
+    <!-- ── Vista: problemas tipo de cada tema ───────────────────────── -->
+    <section class="vista oculta" id="vista-problemas">
+        <div class="chips" id="chips-temas-problemas"></div>
+        <div id="lista-problemas"></div>
+    </section>
+
+    <!-- ── Vista: erratas y posibles erratas DE CONTENIDO del material ── -->
     <section class="vista oculta" id="vista-erratas">
         <div class="chips" id="chips-temas-erratas"></div>
         <div id="lista-erratas"></div>
@@ -1732,6 +1784,22 @@ const NOMBRES_GRUPOS = {
     "manual": "Del manual"
 };
 
+
+
+// ── Orden de los temas (edita SOLO esta lista para reordenar) ────────
+// ORDEN_TEMAS fija el orden de los temas en TODAS las secciones
+// (Contenido, Fichas, Errores comunes, Erratas, Resumen y el subtítulo).
+const ORDEN_TEMAS = [
+    "Tema 0 · Introducción",
+    "Tema 1 · Trigonometría esférica",
+    "Tema 2 · Sistemas de coordenadas",
+    "Tema 3 · Movimiento diurno",
+    "Tema 4 · La medida del tiempo",
+    "Tema 5 · Geodesia",
+    "Tema A · Historia de la astronomía",
+    "Tema B · El Sistema Solar",
+    "Tema C · Las estrellas"
+];
 
 // ── Banco de preguntas de ejemplo ─────────────────────────────────────
 const BANCO = {
@@ -13118,6 +13186,10 @@ const CHULETA = {
 //     asignatura (la razón importa más que la cifra suelta).
 // Si una asignatura no tiene erratas, deja la lista vacía: la
 // pestaña mostrará «Sin erratas detectadas».
+// ── Problemas tipo (pestaña «Problemas») ─────────────────────────────
+// Esta asignatura de momento no usa la pestaña: se deja vacía.
+const PROBLEMAS = {};
+
 const ERRATAS = [
     {
         "tema": "Tema C · Las estrellas",
@@ -13767,10 +13839,66 @@ function nombreTemaSinNumero(tema) {
     return original;
 }
 
-// Subtítulo de la cabecera: los nombres de los temas de BANCO, sin
-// numeración, separados por « · ».
+// Subtítulo de la cabecera: los nombres de los temas en el orden canónico
+// de ORDEN_TEMAS (restringido a los que están en BANCO), sin numeración,
+// separados por « · ».
 function subtituloDeTemas() {
-    return Object.keys(BANCO).map(nombreTemaSinNumero).join(" · ");
+    return temasEnOrden()
+        .filter((t) => BANCO && Object.prototype.hasOwnProperty.call(BANCO, t))
+        .map(nombreTemaSinNumero).join(" · ");
+}
+
+// ---------- Orden canónico de temas ----------
+// El orden de los temas en TODAS las secciones (Contenido, Fichas,
+// Errores comunes, Problemas, Erratas, Resumen, sus chips de filtro y el
+// subtítulo) es SIEMPRE el que fija la constante ORDEN_TEMAS del bloque
+// editable (la variable corta pensada para reordenar), con independencia
+// del orden de las claves de BANCO y del de FICHAS, CHULETA, PROBLEMAS,
+// ERRATAS o RESUMENES. Los temas que no estén en ORDEN_TEMAS se colocan al final,
+// en su orden de aparición, para no perder contenido. Si ORDEN_TEMAS
+// falta o está vacía, se usa el orden de las claves de BANCO. Y si un
+// tema no tiene material en una sección, esa sección simplemente no lo
+// muestra: no hay error.
+function temasEnOrden() {
+    const base = (typeof ORDEN_TEMAS === "undefined" || !Array.isArray(ORDEN_TEMAS) || ORDEN_TEMAS.length === 0)
+        ? Object.keys(BANCO || {})
+        : ORDEN_TEMAS.filter((t) => typeof t === "string" && t);
+    const orden = base.slice();
+    const vistos = new Set(orden);
+    const anadir = (t) => {
+        if (t && !vistos.has(t)) {
+            vistos.add(t);
+            orden.push(t);
+        }
+    };
+    Object.keys(BANCO || {}).forEach(anadir);
+    if (typeof FICHAS !== "undefined" && FICHAS) {
+        Object.keys(FICHAS).forEach(anadir);
+    }
+    if (typeof CHULETA !== "undefined" && CHULETA) {
+        Object.keys(CHULETA).forEach(anadir);
+    }
+    if (typeof PROBLEMAS !== "undefined" && PROBLEMAS) {
+        Object.keys(PROBLEMAS).forEach(anadir);
+    }
+    [typeof ERRATAS === "undefined" ? null : ERRATAS,
+     typeof RESUMENES === "undefined" ? null : RESUMENES].forEach((lista) => {
+        (lista || []).forEach((e) => { if (e && e.tema) { anadir(e.tema); } });
+    });
+    return orden;
+}
+
+// Claves de un mapa { tema: [...] } siguiendo el orden canónico de
+// ORDEN_TEMAS (los temas del mapa que no estén en la lista canónica
+// van al final; los que no tengan material no aparecen).
+function temasDeMapaEnOrden(mapa) {
+    return temasEnOrden().filter((t) => mapa && Object.prototype.hasOwnProperty.call(mapa, t));
+}
+
+// Temas presentes en una lista de entradas con campo «tema», siguiendo
+// el orden canónico de ORDEN_TEMAS (no el orden en que se escriban).
+function temasDeListaEnOrden(lista) {
+    return temasEnOrden().filter((t) => (lista || []).some((e) => e && e.tema === t));
 }
 
 // Número romano (para «Test I», «Test II»… cuando un tema tiene varios
@@ -14148,19 +14276,27 @@ let pistasActivas = true;          // interruptor de pistas (conmutable): el bot
 const NOMBRES_SEGURIDAD = { segura: "Segura", dudosa: "Dudosa", azar: "Al azar" };    // etiquetas legibles de los niveles
 let COPIA_ORIGINAL = "";           // copia prístina del HTML, para compartir
 
-// Fichas: filtro de tema activo y contadores «la sé / no la sé».
-let filtroFichas = null;
+// Filtros de tema de las pestañas de material: conjuntos de temas
+// SELECCIONADOS (multi-selección; por defecto, TODOS los temas marcados).
+let filtroFichas = new Set(temasDeMapaEnOrden(FICHAS));
 const fichasContadas = new Map();  // clave "tema::indice" → "sabe" | "nosabe"
+let filtroChuleta = new Set(temasDeMapaEnOrden(CHULETA));
+let filtroProblemas = new Set(temasDeMapaEnOrden(typeof PROBLEMAS === "undefined" ? {} : PROBLEMAS));
+let filtroErratas = new Set(temasDeListaEnOrden(typeof ERRATAS === "undefined" ? [] : (ERRATAS || [])));
+let filtroResumen = new Set(temasDeListaEnOrden(typeof RESUMENES === "undefined" ? [] : (RESUMENES || [])));
 
-// Errores comunes: filtro de tema activo.
-let filtroChuleta = null;
-
-// Erratas: filtro de tema activo (un mismo tema puede tener varias).
-let filtroErratas = null;
-
-// Resumen: filtro de tema activo (un tema puede tener resumen, esquema,
-// formulario… varios documentos a la vez).
-let filtroResumen = null;
+// Alterna un tema en un filtro multi-selección. Si al quitarlo quedara
+// vacío, se vuelven a marcar todos: nunca una sección vacía por accidente.
+function alternarTemaFiltro(filtro, tema, todos) {
+    if (filtro.has(tema)) {
+        filtro.delete(tema);
+        if (filtro.size === 0) {
+            todos.forEach((t) => filtro.add(t));
+        }
+    } else {
+        filtro.add(tema);
+    }
+}
 
 // ---------- Selección (pantalla de configuración) ----------
 
@@ -14193,7 +14329,9 @@ function renderConfig() {
 // Todo activo por defecto.
 function renderContenido() {
     const div = document.getElementById("lista-contenido");
-    div.innerHTML = Object.keys(BANCO).map((tema) => {
+    div.innerHTML = temasEnOrden()
+        .filter((t) => BANCO && Object.prototype.hasOwnProperty.call(BANCO, t))
+        .map((tema) => {
         const grupos = Object.keys(BANCO[tema]);
         const activos = grupos.filter((g) => estado.contenido.has(claveCG(tema, g))).length;
         const claseTema = activos === grupos.length ? " activo" : activos === 0 ? "" : " parcial";
@@ -14998,6 +15136,11 @@ function pintarCorreccion() {
     const btnSiguiente = document.getElementById("btn-siguiente");
     btnSiguiente.innerHTML = esUltima ? `Ver resultado ${icono("siguiente")}` : `Siguiente ${icono("siguiente")}`;
     btnSiguiente.classList.remove("oculta");
+    // Tras corregir, el foco pasa a «Siguiente» para poder seguir solo con
+    // teclado (las opciones quedan deshabilitadas y el foco se pierde).
+    const ae = document.activeElement;
+    const enOpciones = ae && [...document.querySelectorAll("#contenedor-opciones .opcion")].includes(ae);
+    if (!ae || ae === document.body || enOpciones) btnSiguiente.focus();
 }
 
 function avisarSeguridad() {
@@ -15072,6 +15215,35 @@ function anterior() {
     }
 }
 
+// Navegación solo con teclado durante el test (trigésima quinta ronda):
+// las 4 flechas recorren las OPCIONES de la pregunta actual (arriba e
+// izquierda = anterior, abajo y derecha = siguiente, con vuelta al
+// principio/al final). Dentro de un cuadro de texto (el hueco) no se
+// intercepta nada: flechas, Espacio y Enter siguen siendo nativos.
+// Espacio/Intro sobre una opción la seleccionan (comportamiento nativo
+// de <button>); si el foco está fuera de todo control, Espacio/Intro entra
+// en la primera opción (y se evita el scroll de página de la barra).
+function navegacionTeclado(e) {
+    if (estado.vista !== "test" || !sesion || sesion.terminada) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;    // hueco: nativo
+    const opciones = [...document.querySelectorAll("#contenedor-opciones .opcion")]
+        .filter((b) => !b.disabled);
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft" || e.key === "ArrowDown" || e.key === "ArrowRight") {
+        if (!opciones.length) return;
+        e.preventDefault();
+        const dir = (e.key === "ArrowUp" || e.key === "ArrowLeft") ? -1 : 1;
+        let i = opciones.indexOf(document.activeElement);
+        if (i === -1) i = dir > 0 ? -1 : 0;  // entrar: abajo/derecha → primera; arriba/izquierda → última
+        opciones[(i + dir + opciones.length) % opciones.length].focus();
+    } else if ((e.key === " " || e.key === "Enter") && opciones.length && tag !== "BUTTON") {
+        // Foco en el fondo (no en un botón): Espacio/Intro entra en la
+        // lista de opciones en vez de hacer scroll.
+        e.preventDefault();
+        opciones[0].focus();
+    }
+}
+
 function finalizar() {
     const s = sesion;
     s.terminada = true;
@@ -15083,11 +15255,13 @@ function finalizar() {
     // resultados, aciertos, pistas y tiempo) para poder volver a
     // abrirlo desde el histórico con solo tocar la entrada.
     const temasVistos = [...new Set(s.preparadas.map((p) => p.base.tema))];
-    const gruposVistos = [...new Set(s.preparadas.map((p) => p.base.grupo))];
+    // Ojo: nombreGrupo necesita (tema, grupo); con map a pelo el segundo
+    // argumento sería el índice y reventaría (grupo.startsWith).
+    const gruposVistos = [...new Set(s.preparadas.map((p) => nombreGrupo(p.base.tema, p.base.grupo)))];
     estado.historico.push({
         hora: new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }),
         temas: temasVistos.map(nombreTemaCorto).join(", "),
-        grupos: gruposVistos.map(nombreGrupo).join(", "),
+        grupos: gruposVistos.join(", "),
         aciertos: s.aciertos,
         total: s.preparadas.length,
         segundos,
@@ -15226,8 +15400,8 @@ function renderResultado() {
     document.querySelectorAll("#lista-plan [data-plan]").forEach((boton) => {
         boton.addEventListener("click", () => {
             if (boton.dataset.plan === "chuleta") {
-                // Salta a «Errores comunes» ya filtrada al tema débil.
-                filtroChuleta = boton.dataset.tema;
+                // Salta a «Errores comunes» ya filtrada SOLO al tema débil.
+                filtroChuleta = new Set([boton.dataset.tema]);
                 cambiarVista("chuleta");
             } else {
                 cambiarVista("resumen");
@@ -15301,7 +15475,7 @@ function verIntento(i) {
 
 function listaFichas() {
     const todas = [];
-    Object.keys(FICHAS).forEach((tema) => {
+    temasDeMapaEnOrden(FICHAS).forEach((tema) => {
         (FICHAS[tema] || []).forEach((f, i) => {
             todas.push({ tema, anverso: f.anverso, reverso: f.reverso, clave: `${tema}::${i}` });
         });
@@ -15321,17 +15495,17 @@ function actualizarContadoresFichas() {
 }
 
 function renderFichas() {
-    const fichas = listaFichas().filter((f) => filtroFichas === null || f.tema === filtroFichas);
+    const fichas = listaFichas().filter((f) => filtroFichas.has(f.tema));
 
-    // Chips de filtro por tema.
+    // Chips de filtro por tema (multi-selección: por defecto todos marcados).
+    const temasFichas = temasDeMapaEnOrden(FICHAS);
     document.getElementById("chips-temas-fichas").innerHTML =
-        `<button type="button" class="chip ${filtroFichas === null ? "activo" : ""}" data-tema="__todas__" title="Muestra las tarjetas de todos los temas" aria-label="Muestra las tarjetas de todos los temas">Todas</button>` +
-        Object.keys(FICHAS).map((tema) =>
-            `<button type="button" class="chip ${filtroFichas === tema ? "activo" : ""}" data-tema="${esc(tema)}" title="Muestra solo las tarjetas de este tema" aria-label="Muestra solo las tarjetas de este tema">${esc(nombreTemaCorto(tema))}</button>`
+        temasFichas.map((tema) =>
+            `<button type="button" class="chip ${filtroFichas.has(tema) ? "activo" : ""}" data-tema="${esc(tema)}" title="Muestra u oculta las tarjetas de este tema (se pueden marcar varios temas a la vez)" aria-label="Muestra u oculta las tarjetas de este tema (se pueden marcar varios temas a la vez)">${esc(nombreTemaCorto(tema))}</button>`
         ).join("");
     document.querySelectorAll("#chips-temas-fichas .chip").forEach((chip) => {
         chip.addEventListener("click", () => {
-            filtroFichas = chip.dataset.tema === "__todas__" ? null : chip.dataset.tema;
+            alternarTemaFiltro(filtroFichas, chip.dataset.tema, temasFichas);
             renderFichas();
         });
     });
@@ -15390,22 +15564,22 @@ function renderFichas() {
 
 function renderChuleta() {
     // Chips de filtro por tema.
+    const temasChuleta = temasDeMapaEnOrden(CHULETA);
     document.getElementById("chips-temas-chuleta").innerHTML =
-        `<button type="button" class="chip ${filtroChuleta === null ? "activo" : ""}" data-tema="__todas__" title="Muestra los avisos de todos los temas" aria-label="Muestra los avisos de todos los temas">Todas</button>` +
-        Object.keys(CHULETA).map((tema) =>
-            `<button type="button" class="chip ${filtroChuleta === tema ? "activo" : ""}" data-tema="${esc(tema)}" title="Muestra solo los avisos de este tema" aria-label="Muestra solo los avisos de este tema">${esc(nombreTemaCorto(tema))}</button>`
+        temasChuleta.map((tema) =>
+            `<button type="button" class="chip ${filtroChuleta.has(tema) ? "activo" : ""}" data-tema="${esc(tema)}" title="Muestra u oculta los avisos de este tema (se pueden marcar varios temas a la vez)" aria-label="Muestra u oculta los avisos de este tema (se pueden marcar varios temas a la vez)">${esc(nombreTemaCorto(tema))}</button>`
         ).join("");
     document.querySelectorAll("#chips-temas-chuleta .chip").forEach((chip) => {
         chip.addEventListener("click", () => {
-            filtroChuleta = chip.dataset.tema === "__todas__" ? null : chip.dataset.tema;
+            alternarTemaFiltro(filtroChuleta, chip.dataset.tema, temasChuleta);
             renderChuleta();
         });
     });
 
     // Avisos agrupados por tema.
     const div = document.getElementById("lista-chuleta");
-    div.innerHTML = Object.keys(CHULETA).map((tema) => {
-        if (filtroChuleta !== null && filtroChuleta !== tema) {
+    div.innerHTML = temasDeMapaEnOrden(CHULETA).map((tema) => {
+        if (!filtroChuleta.has(tema)) {
             return "";
         }
         const avisos = (CHULETA[tema] || []).map((a) =>
@@ -15418,13 +15592,65 @@ function renderChuleta() {
     }).join("");
 }
 
+// ---------- Problemas tipo de cada tema ----------
+
+// Pinta la pestaña «Problemas»: los problemas tipo de cada tema con la
+// explicación general del método y, si hay, un ejemplo resuelto paso a
+// paso. Se agrupa por tema en el ORDEN CANÓNICO de ORDEN_TEMAS (ver
+// temasEnOrden) y es tolerante si la constante falta o está vacía.
+function renderProblemas() {
+    const entradas = (typeof PROBLEMAS === "undefined") ? {} : (PROBLEMAS || {});
+    const temas = temasDeMapaEnOrden(entradas);
+    const div = document.getElementById("lista-problemas");
+    const chips = document.getElementById("chips-temas-problemas");
+    if (temas.length === 0) {
+        chips.innerHTML = "";   // sin problemas no hay nada que filtrar
+        div.innerHTML = `<div class="tarjeta"><h2>Sin problemas tipo todavía</h2><p>No hay problemas tipo apuntados para esta asignatura.</p></div>`;
+        return;
+    }
+    // Chips de filtro por tema (multi-selección, como las demás pestañas).
+    chips.innerHTML =
+        temas.map((tema) =>
+            `<button type="button" class="chip ${filtroProblemas.has(tema) ? "activo" : ""}" data-tema="${esc(tema)}" title="Muestra u oculta los problemas de este tema (se pueden marcar varios temas a la vez)" aria-label="Muestra u oculta los problemas de este tema (se pueden marcar varios temas a la vez)">${esc(nombreTemaCorto(tema))}</button>`
+        ).join("");
+    chips.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+            alternarTemaFiltro(filtroProblemas, chip.dataset.tema, temas);
+            renderProblemas();
+        });
+    });
+    // Problemas agrupados por tema, en el orden canónico de ORDEN_TEMAS.
+    div.innerHTML = temas.map((tema) => {
+        if (!filtroProblemas.has(tema)) {
+            return "";
+        }
+        const items = (entradas[tema] || []).map((p) => {
+            const ejemplo = p.ejemplo
+                ? `<div class="problema-ejemplo">
+                    <p class="problema-ejemplo-titulo">Ejemplo</p>
+                    <p>${esc(p.ejemplo.enunciado || "")}</p>
+                    <ol class="problema-pasos">${(p.ejemplo.pasos || []).map((paso) => `<li>${esc(paso)}</li>`).join("")}</ol>
+                </div>`
+                : "";
+            return `<div class="chuleta-item problema-item">
+                <h4>${esc(p.titulo)}</h4>
+                <p>${esc(p.general)}</p>
+                ${ejemplo}
+            </div>`;
+        }).join("");
+        return `<div class="tarjeta"><h2>${esc(tema)}</h2>${items}</div>`;
+    }).join("");
+}
+
 // ---------- Erratas del material ----------
 
 // Pinta la pestaña «Erratas»: lo que el material de la asignatura
-// parece decir mal (o cuya redacción invita a confusión), corregido
-// con el conocimiento usual de la asignatura. Igual que RESUMENES,
-// se agrupa por tema en el orden en que están escritas, y es
-// tolerante si la constante falta o está vacía. La idea pedagógica es
+// parece decir mal EN EL CONTENIDO (las erratas lingüísticas no se
+// incluyen), corregido con el conocimiento usual de la asignatura.
+// Igual que RESUMENES, se agrupa por tema en el ORDEN CANÓNICO de
+// ORDEN_TEMAS (ver temasEnOrden), y es tolerante si la constante falta
+// o está vacía o si a un tema le falta material aquí (no se muestra).
+// La idea pedagógica es
 // que el estudiante contraste la fuente con lo aprendido: leer con
 // ojo crítico también es parte del aprendizaje activo.
 function renderErratas() {
@@ -15437,26 +15663,21 @@ function renderErratas() {
         div.innerHTML = `<div class="tarjeta"><h2>Sin erratas detectadas</h2><p>No hay erratas apuntadas para esta asignatura.</p></div>`;
         return;
     }
-    const temas = [];
-    validas.forEach((e) => {
-        if (!temas.includes(e.tema)) {
-            temas.push(e.tema);
-        }
-    });
+    // Temas en el orden canónico de ORDEN_TEMAS (no en el orden de la lista).
+    const temas = temasDeListaEnOrden(validas);
     // Chips de filtro por tema (un mismo tema puede tener varias erratas).
     chips.innerHTML =
-        `<button type="button" class="chip ${filtroErratas === null ? "activo" : ""}" data-tema="__todas__" title="Muestra las erratas de todos los temas" aria-label="Muestra las erratas de todos los temas">Todas</button>` +
         temas.map((tema) =>
-            `<button type="button" class="chip ${filtroErratas === tema ? "activo" : ""}" data-tema="${esc(tema)}" title="Muestra solo las erratas de este tema" aria-label="Muestra solo las erratas de este tema">${esc(nombreTemaCorto(tema))}</button>`
+            `<button type="button" class="chip ${filtroErratas.has(tema) ? "activo" : ""}" data-tema="${esc(tema)}" title="Muestra u oculta las erratas de este tema (se pueden marcar varios temas a la vez)" aria-label="Muestra u oculta las erratas de este tema (se pueden marcar varios temas a la vez)">${esc(nombreTemaCorto(tema))}</button>`
         ).join("");
     chips.querySelectorAll(".chip").forEach((chip) => {
         chip.addEventListener("click", () => {
-            filtroErratas = chip.dataset.tema === "__todas__" ? null : chip.dataset.tema;
+            alternarTemaFiltro(filtroErratas, chip.dataset.tema, temas);
             renderErratas();
         });
     });
     div.innerHTML = temas.map((tema) => {
-        if (filtroErratas !== null && filtroErratas !== tema) {
+        if (!filtroErratas.has(tema)) {
             return "";
         }
         const items = validas.filter((e) => e.tema === tema).map((e) => {
@@ -15504,8 +15725,9 @@ function descargarPdf(entrada) {
     URL.revokeObjectURL(enlace.href);
 }
 
-// Pinta la lista de documentos agrupados por tema, en el orden en que
-// están escritos en RESUMENES. Tolerante con asignaturas sin
+// Pinta la lista de documentos agrupados por tema en el ORDEN
+// CANÓNICO de ORDEN_TEMAS (ver temasEnOrden), no en el orden en que
+// estén escritos en RESUMENES. Tolerante con asignaturas sin
 // documentos: si la constante falta o está vacía, la pestaña muestra
 // un aviso en lugar de quedarse en blanco.
 function renderResumen() {
@@ -15517,28 +15739,23 @@ function renderResumen() {
         div.innerHTML = `<div class="tarjeta"><h2>Sin documentos todavía</h2><p>Esta asignatura no incluye todavía resúmenes, esquemas ni formularios en PDF.</p></div>`;
         return;
     }
-    const temas = [];
-    validas.forEach((e) => {
-        if (!temas.includes(e.tema)) {
-            temas.push(e.tema);
-        }
-    });
+    // Temas en el orden canónico de ORDEN_TEMAS (no en el orden de la lista).
+    const temas = temasDeListaEnOrden(validas);
     // Chips de filtro por tema (un tema puede tener resumen, esquema,
     // formulario… varios documentos a la vez).
     const chips = document.getElementById("chips-temas-resumen");
     chips.innerHTML =
-        `<button type="button" class="chip ${filtroResumen === null ? "activo" : ""}" data-tema="__todas__" title="Muestra los documentos de todos los temas" aria-label="Muestra los documentos de todos los temas">Todas</button>` +
         temas.map((tema) =>
-            `<button type="button" class="chip ${filtroResumen === tema ? "activo" : ""}" data-tema="${esc(tema)}" title="Muestra solo los documentos de este tema" aria-label="Muestra solo los documentos de este tema">${esc(nombreTemaCorto(tema))}</button>`
+            `<button type="button" class="chip ${filtroResumen.has(tema) ? "activo" : ""}" data-tema="${esc(tema)}" title="Muestra u oculta los documentos de este tema (se pueden marcar varios temas a la vez)" aria-label="Muestra u oculta los documentos de este tema (se pueden marcar varios temas a la vez)">${esc(nombreTemaCorto(tema))}</button>`
         ).join("");
     chips.querySelectorAll(".chip").forEach((chip) => {
         chip.addEventListener("click", () => {
-            filtroResumen = chip.dataset.tema === "__todas__" ? null : chip.dataset.tema;
+            alternarTemaFiltro(filtroResumen, chip.dataset.tema, temas);
             renderResumen();
         });
     });
     div.innerHTML = temas.map((tema) => {
-        if (filtroResumen !== null && filtroResumen !== tema) {
+        if (!filtroResumen.has(tema)) {
             return "";
         }
         const docs = validas.filter((e) => e.tema === tema).map((e) =>
@@ -15861,6 +16078,9 @@ function mostrarVista(vista) {
     if (vista === "chuleta") {
         renderChuleta();
     }
+    if (vista === "problemas") {
+        renderProblemas();
+    }
     if (vista === "erratas") {
         renderErratas();
     }
@@ -15997,7 +16217,8 @@ function init() {
         { id: "config", texto: "Test", ayuda: "Prepara y empieza un intento: temas, grupos, tipos y cantidad" },
         { id: "fichas", texto: "Fichas", ayuda: "Repaso activo con tarjetas de memoria: piensa el reverso antes de girar la tarjeta" },
         { id: "chuleta", texto: "Errores comunes", ayuda: "Las trampas del temario que más hacen fallar, con su contraargumento" },
-        { id: "erratas", texto: "Erratas", ayuda: "Erratas y posibles erratas del material, corregidas con el conocimiento usual de la asignatura" },
+        { id: "problemas", texto: "Problemas", ayuda: "Los problemas tipo de cada tema: explicación general del método y, si procede, un ejemplo resuelto paso a paso" },
+        { id: "erratas", texto: "Erratas", ayuda: "Erratas y posibles erratas de contenido del material (nunca lingüísticas), corregidas con el conocimiento usual de la asignatura" },
         { id: "resumen", texto: "Resumen", ayuda: "Resúmenes, esquemas y formularios de cada tema, en PDF descargable (embebido en esta misma página)" }
     ];
     document.getElementById("nav").innerHTML = vistas.map((v) =>
@@ -16057,6 +16278,9 @@ function init() {
     // Botones del test en marcha.
     document.getElementById("btn-siguiente").addEventListener("click", siguiente);
     document.getElementById("btn-anterior").addEventListener("click", anterior);
+    // Teclado durante el test: flechas entre opciones, Espacio/Intro para
+    // seleccionar (menos dentro del cuadro del hueco, que queda nativo).
+    document.addEventListener("keydown", navegacionTeclado);
     document.getElementById("btn-abandonar").addEventListener("click", async () => {
         // Aviso con el panel propio (no window.confirm, invisible en
         // navegadores integrados como el de WhatsApp en iOS).
