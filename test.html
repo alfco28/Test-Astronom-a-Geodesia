@@ -1615,27 +1615,29 @@ const FAVICON = "✨";
 // Nombre visible de cada grupo. Los grupos que no estén en esta lista
 // se muestran con su clave literal (p. ej. «mi-grupo»).
 const NOMBRES_GRUPOS = {
-    "test-i": "Test I (clave oficial)",
-    "test-ii": "Test II (claves deducidas)",
-    "prediccion": "Banco predictivo",
-    "conceptos": "Teoría y conceptos",
-    "conversiones": "Cambios de hora",
-    "problemas": "Cadenas de examen",
-    "controlA": "Control A",
-    "controlB": "Control B",
-    "controlC": "Control C",
-    "compendio": "Compendio (Torge y Heiskanen-Moritz)",
-    "apuntes": "Apuntes complementarios",
-    "test": "Test del curso",
-    "manual": "Del manual",
-    "profesor": "Test del profesor"
+    "TA-test": "TA · Test",
+    "TA-manual": "TA · Del manual",
+    "TB-test": "TB · Test",
+    "TB-otras": "TB · Otras preguntas",
+    "TC-test-1": "TC · Test I (clave oficial)",
+    "TC-test-2": "TC · Test II (claves deducidas)",
+    "TC-otras": "TC · Otras preguntas",
+    "T4-conceptos": "T4 · Teoría y conceptos",
+    "T4-conversiones": "T4 · Cambios de hora",
+    "T4-problemas": "T4 · Cadenas de examen",
+    "T5-test-1": "T5 · Test I",
+    "T5-test-2": "T5 · Test II",
+    "T5-test-3": "T5 · Test III",
+    "T5-compendio": "T5 · Compendio (Torge y Heiskanen-Moritz)",
+    "T5-apuntes": "T5 · Apuntes complementarios",
+    "T5-otras": "T5 · Otras preguntas"
 };
 
 
 // ── Banco de preguntas de ejemplo ─────────────────────────────────────
 const BANCO = {
     "Tema A · Historia de la astronomía": {
-        "test": [
+        "TA-test": [
             {
                 "pregunta": "El «movimiento retrógrado» de un planeta significa que…",
                 "opciones": [
@@ -2435,7 +2437,7 @@ const BANCO = {
                 "explicacion": "Kant describió las manchas elípticas del telescopio como sistemas parecidos a la Vía Láctea."
             }
         ],
-        "manual": [
+        "TA-manual": [
             {
                 "pregunta": "El movimiento anual del Sol por el zodiaco es…",
                 "opciones": [
@@ -3253,7 +3255,7 @@ const BANCO = {
         ]
     },
     "Tema B · El Sistema Solar": {
-        "profesor": [
+        "TB-test": [
             {
                 "pregunta": "Los planetas interiores",
                 "opciones": [
@@ -4026,7 +4028,7 @@ const BANCO = {
                 "explicacion": "La inclinación respecto a la eclíptica es constante. En el equinoccio el eje es perpendicular a la línea Tierra-Sol (día = noche), pero su inclinación sigue siendo 23° 27'. Idéntica estructura a la 24."
             }
         ],
-        "prediccion": [
+        "TB-otras": [
             {
                 "pregunta": "El mes sinódico se define como el tiempo entre dos…",
                 "opciones": [
@@ -4382,7 +4384,7 @@ const BANCO = {
         ]
     },
     "Tema C · Las estrellas": {
-        "test-i": [
+        "TC-test-1": [
             {
                 "pregunta": "El brillo real de una estrella es una medida de:",
                 "opciones": [
@@ -4792,7 +4794,7 @@ const BANCO = {
                 "pista": "Es la simétrica de la de otoño: hacia qué polo celeste encara el Sol en primavera boreal."
             }
         ],
-        "test-ii": [
+        "TC-test-2": [
             {
                 "pregunta": "El equinoccio de Primavera es el día del año en que:",
                 "opciones": [
@@ -5178,7 +5180,7 @@ const BANCO = {
                 "pista": "Ubícala en su constelación y en las numeraciones de Bayer y Flamsteed del manual."
             }
         ],
-        "prediccion": [
+        "TC-otras": [
             {
                 "pregunta": "La primera clasificación de las estrellas por su brillo se debe a:",
                 "opciones": [
@@ -6125,7 +6127,7 @@ const BANCO = {
     "Tema 4 · La medida del tiempo": {
 
         // Teoría y conceptos del tema: escalas, definiciones y porqués.
-        "conceptos": [
+        "T4-conceptos": [
             {
                 id: "t4-c1",
                 pregunta: "En Astronomía de Posición, una escala de tiempo responde a cuáles dos problemas fundamentales?",
@@ -6409,7 +6411,7 @@ const BANCO = {
         ],
 
         // Cambios de hora: las cinco herramientas de conversión y su uso.
-        "conversiones": [
+        "T4-conversiones": [
             {
                 id: "t4-k1",
                 pregunta: "El tiempo civil se define desplazando doce horas al tiempo medio. Con qué propósito se hace ese desplazamiento?",
@@ -6592,7 +6594,7 @@ const BANCO = {
         ],
 
         // Cadenas de examen: el puente con la esfera celeste, sin cálculos.
-        "problemas": [
+        "T4-problemas": [
             {
                 id: "t4-p1",
                 pregunta: "La relación fundamental que ata la hora sidérea local de un astro con su ángulo horario es cuál?",
@@ -6773,7 +6775,7 @@ const BANCO = {
         // preguntas del original son diagramas conceptuales a dibujar
         // y se han sustituido por preguntas de relación de conceptos
         // en el banco predictivo.
-        "controlA": [
+        "T5-test-1": [
             {
                 id: "g5-a01",
                 pregunta: "Las coordenadas naturales de un punto sobre la superficie terrestre:",
@@ -7369,7 +7371,7 @@ const BANCO = {
         // Control de examen B: las claves venían escritas en rojo (y dos
         // en verde) sobre la propia hoja. En varias preguntas hay doble
         // marca roja: se anota en cada explicación.
-        "controlB": [
+        "T5-test-2": [
             {
                 id: "g5-b01",
                 pregunta: "Entre los principales objetivos perseguidos por la Geodesia destacamos:",
@@ -7851,7 +7853,7 @@ const BANCO = {
         // sobre la hoja (el subrayado suele arrancar en el final de la
         // opción anterior y terminar en la clave). Dos preguntas son de
         // selección múltiple y una es de verdadero o falso.
-        "controlC": [
+        "T5-test-3": [
             {
                 id: "g5-c01",
                 pregunta: "La Geodesia es la ciencia que estudia:",
@@ -8341,7 +8343,7 @@ const BANCO = {
                 explicacion: "Ninguna es correcta. La versión buena de la opción del campo gravitatorio (la influencia del campo gravitatorio, del potencial centrífugo y del potencial de marea en la determinación de las superficies de representación) aparece en otro control y sí es la clave; aquí se corrompe con «modelos atmosféricos». Las opciones de los elipsoides globales y de los quásares describen el ámbito de los sistemas espaciales."
             }
         ],
-        "compendio": [
+        "T5-compendio": [
             {
                 id: "g5-cmp01",
                 pregunta: "En la medida de Eratóstenes, el ángulo que formaban los rayos del Sol en Alejandría respecto de la vertical en el solsticio de verano era:",
@@ -9196,7 +9198,7 @@ const BANCO = {
         // Las 14 parejas del capítulo 9 de los apuntes, tal cual van allí
         // (dos opciones por pregunta), más preguntas extraídas de sus cajas
         // «NO CONFUNDIR», «IDEAS CLAVE» y «RECORDATORIO» y de su formulario.
-        "apuntes": [
+        "T5-apuntes": [
             {
                 id: "g5-ap01",
                 pregunta: "Arcos. En el elipsoide oblato, un grado de meridiano es más largo:",
@@ -9556,7 +9558,7 @@ const BANCO = {
         // que el profesor construye sus distractores y la doctrina de
         // Torge y Heiskanen-Moritz que el solucionario de cuestiones
         // enuncia mal (ver la pestaña de Erratas).
-        "prediccion": [
+        "T5-otras": [
             {
                 id: "g5-p01",
                 pregunta: "El geoide se define como:",
@@ -12140,8 +12142,8 @@ CHULETA["Tema 5 · Geodesia"].push({
 // ── V3: jerarquía de importancia: compendio principal, apuntes complementario ──
 // Nombres de los grupos nuevos y material de apoyo adicional.
 Object.assign(NOMBRES_GRUPOS, {
-    "compendio": "Compendio (Torge y Heiskanen-Moritz)",
-    "apuntes": "Apuntes complementarios"
+    "T5-compendio": "T5 · Compendio (Torge y Heiskanen-Moritz)",
+    "T5-apuntes": "T5 · Apuntes complementarios"
 });
 
 FICHAS["Tema 5 · Geodesia"].push(
