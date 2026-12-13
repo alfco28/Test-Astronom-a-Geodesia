@@ -13166,6 +13166,48 @@ const CHULETA = {
         }
     ],
 };
+CHULETA["Tema A · Historia de la astronomía"] = [
+    {
+        titulo: "París antes que Greenwich",
+        detalle: "El primer observatorio de la era telescópica es París (fundado en 1671; Cassini director desde 1672); Greenwich llega en 1675 (Flamsteed, luego Halley). En España, Cádiz/San Fernando 1753 es el primero del país. Trampa habitual del test."
+    },
+    {
+        titulo: "Urano: descubridor y nombre",
+        detalle: "Herschel descubrió Urano en Géminis en 1781 y lo bautizó Georgium Sidus; el nombre «Urano» lo propuso Bode. Su órbita, casi circular y más allá de Saturno, permitió concluir que era un planeta."
+    },
+    {
+        titulo: "Neptuno 1846: predicho y observado",
+        detalle: "Adams (1845) y Le Verrier predijeron la posición de Neptuno por las perturbaciones de Urano; Galle fue el primero en observarlo, en Berlín el 23-IX-1846, a menos de 1 grado de lo previsto por Le Verrier. Tritón se descubrió días después (Lassell)."
+    },
+    {
+        titulo: "Ceres y Gauss",
+        detalle: "Primer asteroide: descubierto por Piazzi en 1801; Gauss calculó su órbita (ligeramente elíptica, entre Marte y Júpiter). Eros (nº 433) llegó en 1898 (Witt). Las líneas de Fraunhofer son de 1814."
+    },
+    {
+        titulo: "Paralajes estelares y velocidad de la luz",
+        detalle: "Bessel midió en 1838 la paralaje de 61 Cygni (unos 10 años luz); Struve, en 1839, la de Vega. Rømer determinó en 1676 la velocidad de la luz con los eclipses de los satélites de Júpiter. Bradley descubrió la aberración (1729, primera prueba física del movimiento terrestre) y la nutación (1742, balanceo de 9\" del eje en 19 años)."
+    },
+    {
+        titulo: "V/F trampa: anillos, catálogos y telescopios",
+        detalle: "Huygens dio la forma del anillo de Saturno; Maxwell demostró su naturaleza (fragmentos). Halley catalogó el cielo austral, no Herschel. El Leviathan de Parsonstown era un reflector. Las esferas homocéntricas son de Eudoxo, no de Aristóteles. Eclipse total de Sol: solo en luna nueva."
+    },
+    {
+        titulo: "Galileo y Newton",
+        detalle: "Galileo (Pisa 1564 - Arcetri 1642): Sidereus Nuncius 1610 (lunas de Júpiter, fases de Venus, manchas solares, Vía Láctea como estrellas), Diálogo 1632, abjuración 1633; usaba telescopio refractor. Newton (1643-1727) inventó el reflector y con la gravitación universal explicó las tres leyes de Kepler, la precesión de los equinoccios (ciclo de 26000 años) y las mareas."
+    },
+    {
+        titulo: "Citas para memorizar",
+        detalle: "«Eppur si muove» = Galileo (tras la abjuración de 1633). «Sobre hombros de gigantes» = Newton. «La Naturaleza está escrita en lenguaje matemático» = Galileo (Il Saggiatore, 1623)."
+    },
+    {
+        titulo: "Fechas clave del siglo XIX",
+        detalle: "1801 Ceres (Piazzi) · 1814 líneas de Fraunhofer · 1826 paradoja de Olbers · 1838 paralaje (Bessel) · 1842 efecto Doppler · 1846 Neptuno (Adams/Le Verrier/Galle) · 1859 Kirchhoff-Bunsen · 1877 «canales» de Marte (Schiaparelli) y satélites de Marte (Hall)."
+    },
+    {
+        titulo: "Antigüedad: quién midió qué",
+        detalle: "Aristarco de Samos propuso el heliocentrismo (siglo III a.C.). Eratóstenes midió el radio terrestre (unos 6267 km, 2 % por debajo). Hiparco descubrió la precesión y elaboró el primer catálogo estelar. Ptolomeo recogió el geocentrismo en el Almagesto. El método de la paralaje lo aplicó Cassini con Richer en la Guayana (1672-73) para medir Marte: primeras distancias absolutas del sistema solar."
+    }
+];
 
 // ── Erratas del material (pestaña «Erratas» de la app) ─────────────
 // Correcciones que el material de la asignatura (apuntes,
@@ -13188,41 +13230,352 @@ const CHULETA = {
 // pestaña mostrará «Sin erratas detectadas».
 // ── Problemas tipo (pestaña «Problemas») ─────────────────────────────
 // Esta asignatura de momento no usa la pestaña: se deja vacía.
-const PROBLEMAS = {};
+const PROBLEMAS = {
+    "Tema 0 · Introducción": [
+        {
+            titulo: "Aplicar las correcciones a las coordenadas aparentes",
+            general: "Las coordenadas observadas (topocéntricas) difieren de las geométricas del sistema por cinco efectos: paralaje diurna (cambio de origen topocéntrico a geocéntrico), paralaje anual (geocéntrico a heliocéntrico), precesión y nutación (cambian el eje y el punto Aries; afectan a las geocéntricas), refracción atmosférica (solo topocéntricas; eleva la altura aparente) y aberración (movimiento del observador; unos 20,5 segundos de arco anuales). Se aplican en el sentido que lleve de lo observado a lo geométrico del sistema elegido.",
+            ejemplo: {
+                enunciado: "La Luna, con paralaje horizontal ecuatorial de 57 minutos de arco, se observa a 30 grados de altura. ¿Qué desplazamiento sufre su altura aparente por paralaje diurna?",
+                pasos: [
+                    "La paralaje aparente vale p = p0 · sen z, con z = 90° - h = 60° la distancia cenital",
+                    "p = 57' · sen 60° = 57 · 0,866 ≈ 49,4 minutos de arco",
+                    "La paralaje diurna reduce la altura aparente: la altura corregida es h + p ≈ 30° 49'"
+                ]
+            }
+        },
+        {
+            titulo: "Elegir el sistema de coordenadas según el problema",
+            general: "Todo sistema de coordenadas celestes consta de cinco ingredientes: origen, plano fundamental (círculo máximo, eje fundamental, polos y círculos secundarios), punto fundamental, sentido de medida de los ángulos y las dos coordenadas del astro. Según el origen: topocéntrico, geocéntrico, heliocéntrico, planetocéntrico. Según el plano fundamental: horizontal (acimut y altura), ecuatorial (ángulo horario o ascensión recta, y declinación), eclíptico (longitud y latitud eclípticas) y galáctico.",
+            ejemplo: {
+                enunciado: "¿Qué cambia y qué permanece al pasar de coordenadas geocéntricas a topocéntricas?",
+                pasos: [
+                    "Cambia el origen del sistema: aparece la paralaje diurna (y en lo observado, refracción y aberración diurna)",
+                    "El plano fundamental y el punto fundamental no cambian: la declinación topocéntrica difiere de la geocéntrica solo por la paralaje",
+                    "Las coordenadas riferidas a un origen lejano (por ejemplo heliocéntricas) apenas se ven afectadas por el cambio a topocéntrico"
+                ]
+            }
+        },
+        {
+            titulo: "Relacionar geoide, elipsoide y datum",
+            general: "El geoide es la superficie equipotencial del potencial gravífico (W = W0) que coincide con el nivel medio del mar; el elipsoide de referencia (semiejes a y b, achatamiento f) es su aproximación geométrica. La ondulación del geoide N es la distancia geoide-elipsoide (positiva si el geoide queda por encima). Un datum fija el elipsoide y su posición respecto al geoide: ED50 (Hayford, a = 6378388 m, f = 1/297, origen en Potsdam, cota cero en Alicante, longitudes desde Greenwich), ETRS89 y WGS84 (geocéntricos, para geodesia espacial).",
+            ejemplo: {
+                enunciado: "En un punto, la altura elipsoidal es h = 530 m y la ondulación del geoide N = -28 m. ¿Cuál es la altura ortométrica?",
+                pasos: [
+                    "Relación fundamental: h = H + N (altura elipsoidal = altura ortométrica + ondulación)",
+                    "H = h - N = 530 - (-28) = 558 m",
+                    "La altura ortométrica H se refiere al geoide (nivel del mar); la elipsoidal h, al elipsoide de referencia"
+                ]
+            }
+        }
+    ],
+    "Tema 1 · Trigonometría esférica": [
+        {
+            titulo: "Resolver un triángulo esférico dados dos lados y el ángulo comprendido",
+            general: "Con lados a, b y ángulo comprendido C: primero se halla el tercer lado c con el teorema del coseno de lados (cos c = cos a cos b + sen a sen b cos C); después los ángulos A y B con el teorema del seno (sen A / sen a = sen B / sen b = sen C / sen c) o con el coseno de ángulos. Comprobación: el exceso esférico E = A + B + C - 180° debe ser positivo.",
+            ejemplo: {
+                enunciado: "En un triángulo esférico se tiene a = 60°, b = 50° y C = 70°. Halla el lado c.",
+                pasos: [
+                    "cos c = cos 60° cos 50° + sen 60° sen 50° cos 70°",
+                    "= 0,5 · 0,6428 + 0,8660 · 0,7660 · 0,3420 ≈ 0,3214 + 0,2270 = 0,5484",
+                    "c = arccos 0,5484 ≈ 56,7°"
+                ]
+            }
+        },
+        {
+            titulo: "Derrota ortodrómica entre dos puntos (distancia y rumbo inicial)",
+            general: "La derrota ortodrómica sigue el círculo máximo que une A y B. Distancia angular d: cos d = sen φA sen φB + cos φA cos φB cos Δλ. Rumbo inicial r: sen r = cos φB sen Δλ / sen d. Con R = 6371 km, la distancia en km es d (en grados) · 111,195 km/grado.",
+            ejemplo: {
+                enunciado: "Halla la distancia ortodrómica entre Madrid (φ = 40°25' N, λ = 3°42' O) y Nueva York (φ = 40°43' N, λ = 74°00' O).",
+                pasos: [
+                    "Δλ = 70°18' ≈ 70,3°; cos d = sen 40,42° sen 40,72° + cos 40,42° cos 40,72° cos 70,3°",
+                    "≈ 0,649 · 0,652 + 0,761 · 0,757 · 0,337 ≈ 0,423 + 0,194 = 0,617",
+                    "d ≈ 51,9° → distancia ≈ 51,9 · 111,195 ≈ 5770 km (gran círculo Madrid-Nueva York)"
+                ]
+            }
+        },
+        {
+            titulo: "Derrota loxodrómica (rumbo constante)",
+            general: "La loxodrómica corta todos los meridianos con el mismo rumbo r: tan r = Δλ / (ψB - ψA), donde ψ = ln tan(45° + φ/2) es la latitud isométrica. La distancia angular recorrida es Δφ / cos r (en grados, multiplicada por 111,195 km/grado).",
+            ejemplo: {
+                enunciado: "Un barco navega de φA = 10° N a φB = 40° N con rumbo constante r = 60° hacia el este. Halla la diferencia de longitud y la distancia.",
+                pasos: [
+                    "ψ(10°) = ln tan 50° ≈ 0,1763; ψ(40°) = ln tan 65° ≈ 0,7629; Δψ ≈ 0,5866 rad",
+                    "Δλ = Δψ · tan r = 0,5866 · tan 60° ≈ 1,0166 rad ≈ 58,2°",
+                    "Distancia = Δφ / cos r = 30° / cos 60° = 60° ≈ 6670 km"
+                ]
+            }
+        }
+    ],
+    "Tema 2 · Sistemas de coordenadas": [
+        {
+            titulo: "Pasar de ecuatoriales (α, δ) a horizontales (A, h)",
+            general: "Con latitud del lugar φ y ángulo horario H = θ - α (θ = hora sidérea local): sen h = sen φ sen δ + cos φ cos δ cos H; cos h sen A = -cos δ sen H; cos h cos A = sen δ cos φ - cos δ sen φ cos H. La relación fundamental liga los dos sistemas ecuatoriales: θ = H + α.",
+            ejemplo: {
+                enunciado: "En Cádiz (φ = 36°32' N) son las 6h de hora sidérea local. Halla la altura de una estrella con α = 4h y δ = 20°.",
+                pasos: [
+                    "H = θ - α = 6h - 4h = 2h = 30°",
+                    "sen h = sen 36,53° sen 20° + cos 36,53° cos 20° cos 30° ≈ 0,596·0,342 + 0,804·0,940·0,866 ≈ 0,204 + 0,654 = 0,858",
+                    "h ≈ 59,0°"
+                ]
+            }
+        },
+        {
+            titulo: "Pasar de ecuatoriales a eclípticas (λ, β)",
+            general: "Con la oblicuidad de la eclíptica ε ≈ 23°27': sen β = sen δ cos ε - cos δ sen ε sen α; cos β cos λ = cos δ cos α; cos β sen λ = sen δ sen ε + cos δ cos ε sen α.",
+            ejemplo: {
+                enunciado: "En el solsticio de verano el Sol tiene δ = +ε. ¿Cuáles son su longitud y latitud eclípticas?",
+                pasos: [
+                    "El Sol recorre la eclíptica, así que su latitud eclíptica es siempre β = 0",
+                    "En el solsticio de verano está en el punto más alto de la eclíptica: λ = 90° (comienzo de Cáncer)",
+                    "En el de invierno, δ = -ε y λ = 270° (Capricornio); en los equinoccios λ = 0° y 180°"
+                ]
+            }
+        },
+        {
+            titulo: "Calcular la hora sidérea local y el ángulo horario",
+            general: "La hora sidérea local θ se obtiene de la de Greenwich: θ = θG(0h TU) + 1,0027379 · TU + λ (λ este, en tiempo). El ángulo horario de un astro es H = θ - α; en la culminación superior H = 0 y por tanto θ = α.",
+            ejemplo: {
+                enunciado: "En un lugar de λ = 15° E son las 0h TU de un día con θG(0h TU) ≈ 11h51m. ¿Qué ángulo horario tiene entonces una estrella con α = 2h?",
+                pasos: [
+                    "θ local = 11h51m + 1,0027379 · 0h + 1h (15° = 1h) = 12h51m",
+                    "H = θ - α = 12h51m - 2h = 10h51m: el astro aún no ha culminado",
+                    "Culminará (H = 0) cuando θ = α = 2h, es decir, 10h51m después de ese instante"
+                ]
+            }
+        }
+    ],
+    "Tema 3 · Movimiento diurno": [
+        {
+            titulo: "Culminación superior: altura máxima y hora sidérea",
+            general: "En la culminación superior el ángulo horario es H = 0 (luego θ = α) y la altura es h = 90° - |φ - δ|: al sur del cenit si φ > δ y al norte si φ < δ. La culminación inferior (H = 12h) solo existe para astros circumpolares.",
+            ejemplo: {
+                enunciado: "Una estrella con δ = 10° se observa desde φ = 40° N. ¿Altura en la culminación superior y hora sidérea de la misma?",
+                pasos: [
+                    "h = 90° - |40° - 10°| = 60°, al sur del cenit porque φ > δ",
+                    "Hora sidérea de la culminación: θ = α de la estrella",
+                    "Si fuera φ < δ (por ejemplo φ = 5° N), la culminación sería al norte del cenit con la misma fórmula de altura"
+                ]
+            }
+        },
+        {
+            titulo: "Orto y ocaso: horas sidéreas y acimut",
+            general: "El astro sale y se pone cuando h = 0: cos H0 = -tan φ tan δ. Horas sidéreas: θ_orto = α - H0 y θ_ocaso = α + H0. Acimut en el orto: cos A = sen δ / cos φ (A medido desde el norte). Hay orto y ocaso solo si |δ| < 90° - |φ|; si |δ| > 90° - |φ| con el mismo signo que φ, el astro es circumpolar (nunca se pone); con signo contrario, nunca sale.",
+            ejemplo: {
+                enunciado: "Desde φ = 40° N, una estrella con α = 6h y δ = 20°. Calcula H0, las horas sidéreas de orto y ocaso y el acimut del orto.",
+                pasos: [
+                    "cos H0 = -tan 40° · tan 20° ≈ -0,8391 · 0,3640 ≈ -0,3054 → H0 ≈ 107,8° ≈ 7h11m",
+                    "θ_orto = 6h - 7h11m = 22h49m (del día anterior); θ_ocaso = 6h + 7h11m = 13h11m",
+                    "cos A = sen 20° / cos 40° ≈ 0,342 / 0,766 ≈ 0,446 → A ≈ 63,5° desde el norte: orto por el noreste"
+                ]
+            }
+        },
+        {
+            titulo: "Circumpolares, primer vertical y máximas digresiones",
+            general: "Circumpolar (nunca se pone) si |δ| > 90° - |φ| con δ del mismo signo que φ. Paso por el primer vertical (acimut A = 90°): cos H = tan δ / tan φ, posible solo si |δ| < |φ|. En las máximas digresiones el astro alcanza su acimut extremo (este u oeste) y la trayectoria diurna es tangente al vertical.",
+            ejemplo: {
+                enunciado: "¿Hay paso por el primer vertical en φ = 30° N para una estrella con δ = 40°? ¿Y para δ = 20°?",
+                pasos: [
+                    "Condición del primer vertical: |δ| < |φ|",
+                    "δ = 40° > φ = 30°: no hay paso por el primer vertical (culmina al norte del cenit y su acimut no llega a 90°)",
+                    "δ = 20° < 30°: sí lo hay, con cos H = tan 20° / tan 30° ≈ 0,364 / 0,577 ≈ 0,630 → H ≈ 50,9°"
+                ]
+            }
+        }
+    ],
+    "Tema 4 · La medida del tiempo": [
+        {
+            titulo: "De hora sidérea local a hora civil (y al revés)",
+            general: "Paso 1: la hora sidérea de Greenwich es θG = θ_local - λ (λ este, en tiempo) y se relaciona con TU por θG = θG(0h TU) + 1,0027379 · TU. Paso 2: TU es aproximadamente la hora media de Greenwich; la hora media del lugar se obtiene sumando λ. Paso 3: hora civil = hora media + ecuación del tiempo + huso oficial (en España +1 h en invierno y +2 h en verano).",
+            ejemplo: {
+                enunciado: "En Greenwich (λ = 0, huso 0) son las 10h de hora sidérea local un día con θG(0h TU) = 12h y ecuación del tiempo ≈ 0. Halla la hora civil. ¿Y en un lugar con λ = 30° E y huso +2?",
+                pasos: [
+                    "Como λ = 0, θG = 10h; de 10h = 12h + 1,0027379 · TU (módulo 24h) sale TU ≈ 21h57m del día anterior",
+                    "Hora civil en Greenwich ≈ TU + 0 + 0 ≈ 21h57m",
+                    "En el lugar de λ = 30° E: hora media local = TU + 2h ≈ 23h57m; hora civil = 23h57m + 2h (huso) ≈ 1h57m del día siguiente"
+                ]
+            }
+        },
+        {
+            titulo: "De la hora de un lugar a la de otro en el mismo instante",
+            general: "Se usa TU (o la hora sidérea de Greenwich) como pivote: la hora de B difiere de la de A en la diferencia de longitudes (λB - λA, en tiempo). Si se quieren horas civiles, se añaden después los husos oficiales de cada país; la diferencia de husos es entera (1 h), no la diferencia de longitudes.",
+            ejemplo: {
+                enunciado: "Son las 12h de hora oficial en Madrid (huso +1). ¿Qué hora oficial es en Tokio (huso +9) en ese mismo instante? ¿Y la hora media local de Tokio si λ = 139°45' E?",
+                pasos: [
+                    "Hora oficial de Tokio = 12h + (9 - 1) = 20h del mismo día",
+                    "Hora media local de Tokio = TU + λ = 11h (TU) + 9h19m ≈ 20h19m",
+                    "La hora oficial (huso) y la media local difieren en la ecuación del tiempo y en el resto de longitud dentro del huso"
+                ]
+            }
+        },
+        {
+            titulo: "Ecuación del tiempo: de hora verdadera a hora media",
+            general: "La ecuación del tiempo Et = hora media - hora verdadera (la tabla la da a 0h TU para cada día) oscila entre unos -14 min y +16 min a lo largo del año. Hora verdadera = hora media - Et; hora media = hora verdadera + Et. Nunca confundirla con el huso horario.",
+            ejemplo: {
+                enunciado: "Un día de febrero la ecuación del tiempo vale Et ≈ -14 min (el Sol se retrasa). Si el reloj de hora media marca las 12h00m, ¿qué hora verdadera es?",
+                pasos: [
+                    "Hora verdadera = hora media - Et = 12h00m - (-14 min) = 12h14m",
+                    "Ese día el Sol culmina (hora verdadera 12h) cuando el reloj medio marca ≈ 11h46m",
+                    "La corrección nunca pasa de unos 16 minutos en valor absoluto"
+                ]
+            }
+        }
+    ],
+    "Tema 5 · Geodesia": [
+        {
+            titulo: "Geoide, elipsoide y ondulación N",
+            general: "El potencial gravífico es W = V (gravitación) + Φ (potencial centrífugo). El geoide es la superficie equipotencial W = W0 que coincide con el nivel medio del mar. El elipsoide de referencia (a, f) lo aproxima; la ondulación del geoide es N = h - H (positiva si el geoide queda por encima del elipsoide). Fórmula de Bruns: N = T / γ, con T el potencial perturbador y γ la gravedad normal.",
+            ejemplo: {
+                enunciado: "En un punto, h = 100 m (altura elipsoidal) y H = 128 m (altura ortométrica). Halla N y su signo.",
+                pasos: [
+                    "N = h - H = 100 - 128 = -28 m",
+                    "N negativa: el geoide queda 28 m por debajo del elipsoide en ese punto",
+                    "La altura ortométrica H se refiere al geoide; la elipsoidal h, al elipsoide"
+                ]
+            }
+        },
+        {
+            titulo: "Número geopotencial y altura ortométrica",
+            general: "El número geopotencial es C = W0 - WP = integral de g dn a lo largo de la plomada (se expresa en gpm, unidades geopotenciales; 1 gpm ≈ 9,80665 m²/s² ≈ 1 m de altura). La altura ortométrica es H = C / ḡ, con ḡ la gravedad media a lo largo de la plomada. No confundir: la ondulación del geoide es N = T / γ (Bruns), no un cociente W/g.",
+            ejemplo: {
+                enunciado: "Un punto tiene C = 12,5 gpm y gravedad media ḡ ≈ 9,805 m/s². Calcula su altura ortométrica.",
+                pasos: [
+                    "En unidades coherentes: C = 12,5 · 9,80665 ≈ 122,6 m²/s²",
+                    "H = C / ḡ = 122,6 / 9,805 ≈ 12,5 m",
+                    "Regla práctica: H (en m) ≈ C (en gpm), porque 1 gpm equivale aproximadamente a 1 metro de altura"
+                ]
+            }
+        },
+        {
+            titulo: "Anomalía gravimétrica y el método de Eratóstenes",
+            general: "La anomalía gravimétrica es Δg = g_observada - γ, con γ la gravedad normal sobre el elipsoide (fórmula internacional de la gravedad; GRS80: γ = 978,032 (1 + 0,00530024 sen²φ - 0,0000059 sen²2φ) gal). Eratóstenes (modelo esférico): R = s / α, con s la distancia Alejandría-Siena y α el ángulo de la sombra (1/50 de círculo).",
+            ejemplo: {
+                enunciado: "Eratóstenes midió 5000 estadios entre Alejandría y Siena (estadio ≈ 157,5 m) y un ángulo de sombra de 7,2° = 1/50 de círculo. Calcula el radio terrestre y su error respecto de 6371 km.",
+                pasos: [
+                    "s = 5000 · 157,5 m = 787,5 km",
+                    "R = s / α = 787,5 km · 50 / (2π) ≈ 6267 km",
+                    "Error = (6371 - 6267) / 6371 ≈ 1,6 % por defecto (unos 2 %); mezclar 800 km con 6370 km es la trampa numérica habitual"
+                ]
+            }
+        }
+    ],
+    "Tema A · Historia de la astronomía": [
+        {
+            titulo: "Atribuir cada descubrimiento a su autor y fecha",
+            general: "Cadena del siglo XIX: 1801 Ceres (Piazzi; órbita de Gauss) · 1838 paralaje de Bessel (61 Cygni) · 1839 Struve (Vega) · 1842 Doppler · 1846 Neptuno (Adams y Le Verrier predijeron la posición; Galle lo observó en Berlín el 23-IX-1846). Velocidad de la luz: Rømer, 1676, con los eclipses de los satélites de Júpiter. Bradley: aberración 1729 y nutación 1742. Herschel descubrió Urano en 1781 (Georgium Sidus; el nombre Urano es de Bode).",
+            ejemplo: {
+                enunciado: "Relaciona 1846, 1801, 1781 y 1676 con Neptuno, Ceres, Urano y la velocidad de la luz.",
+                pasos: [
+                    "1846 → Neptuno: predicción de Adams/Le Verrier, primera observación de Galle",
+                    "1801 → Ceres, primer asteroide (Piazzi), con la órbita calculada por Gauss",
+                    "1781 → Urano (Herschel); 1676 → velocidad de la luz (Rømer, satélites de Júpiter)"
+                ]
+            }
+        },
+        {
+            titulo: "V/F trampa: ¿quién hizo qué?",
+            general: "Huygens dio la forma del anillo de Saturno; Maxwell demostró su naturaleza (fragmentos). Halley catalogó el cielo austral; Herschel, no. El Leviathan de Parsonstown era un reflector. Las esferas homocéntricas son de Eudoxo, no de Aristóteles. Eclipse total de Sol: solo en luna nueva. El reflector lo inventó Newton; Galileo usaba refractor.",
+            ejemplo: {
+                enunciado: "¿Verdadero o falso? «Herschel catalogó las estrellas del hemisferio austral».",
+                pasos: [
+                    "Falso: el catálogo austral es de Edmond Halley (1679)",
+                    "Herschel hizo catálogos del hemisferio norte y descubrió Urano en 1781",
+                    "Truco habitual del test: cambiar el nombre por otro astrónomo de la misma época"
+                ]
+            }
+        },
+        {
+            titulo: "Cronología de la Revolución Científica y observatorios",
+            general: "Copérnico (1473-1543; De revolutionibus 1543: heliocentrismo con órbitas circulares) · Tycho (1546-1601) · Kepler (1571-1630: tres leyes, órbitas elípticas) · Galileo (1564-1642: Sidereus Nuncius 1610, abjuración 1633) · Newton (1643-1727: Principia 1687, gravitación universal, reflector). Observatorios: París 1671 (primero de la era telescópica), Greenwich 1675, Cádiz/San Fernando 1753 (primero de España).",
+            ejemplo: {
+                enunciado: "Ordena cronológicamente los observatorios París, Greenwich y Cádiz, y a Tycho, Galileo, Kepler y Newton por nacimiento.",
+                pasos: [
+                    "Observatorios: París 1671 < Greenwich 1675 < Cádiz 1753",
+                    "Nacimientos: Tycho 1546 < Galileo 1564 < Kepler 1571 < Newton 1643",
+                    "Trampa: París, no Greenwich, es el primer observatorio de la era telescópica"
+                ]
+            }
+        }
+    ],
+    "Tema B · El Sistema Solar": [
+        {
+            titulo: "Condiciones de los eclipses y ciclo de Saros",
+            general: "Eclipse de Sol: luna nueva con la Luna cerca de un nodo (su órbita, inclinada 5°8'43\" sobre la eclíptica, la cruza en los nodos ascendente y descendente). Eclipse de Luna: luna llena, con la Luna dentro del cono de sombra terrestre. La línea de los nodos retrograda (periodo ≈ 18,6 años) y el ciclo de Saros (18 años 11 días ≈ 223 lunaciones) repiten eclipses similares.",
+            ejemplo: {
+                enunciado: "Hubo un eclipse total de Sol el 11 de agosto de 1999. ¿En qué fecha aproximada se repite uno similar por el ciclo de Saros?",
+                pasos: [
+                    "Saros = 18 años 11 días (223 meses sinódicos de 29,53 d)",
+                    "1999-08-11 + 18a 11d ≈ 22 de agosto de 2017",
+                    "En efecto, el 21 de agosto de 2017 hubo un eclipse total de Sol (mismo Saros 145)"
+                ]
+            }
+        },
+        {
+            titulo: "Mes sidéreo frente a mes sinódico",
+            general: "Mes sidéreo = 27,322 días (la Luna respecto a las estrellas fijas). Mes sinódico = 29,5306 días (entre dos lunas nuevas; la Tierra se ha movido alrededor del Sol y la Luna debe recorrer un arco extra). Relación: 1/S = 1/mes sidéreo - 1/año sidéreo (365,256 d).",
+            ejemplo: {
+                enunciado: "Comprueba numéricamente la relación entre mes sinódico, mes sidéreo y año sidéreo.",
+                pasos: [
+                    "1/29,5306 ≈ 0,033870; 1/27,322 ≈ 0,036601; 1/365,256 ≈ 0,002738",
+                    "0,036601 - 0,002738 ≈ 0,033863 ≈ 1/29,5306 ✓",
+                    "La diferencia (unos 2,2 días) se debe al movimiento de traslación de la Tierra"
+                ]
+            }
+        },
+        {
+            titulo: "Fases lunares y la semana",
+            general: "Cada fase dura un cuarto de lunación (unos 7,4 días): luna nueva, cuarto creciente, luna llena y cuarto menguante; la semana nace de esa cuarta parte. Eclipse de Luna solo en luna llena; eclipse de Sol solo en luna nueva.",
+            ejemplo: {
+                enunciado: "Si hay luna nueva el día 1 de un mes, ¿en qué fechas aproximadas estarán el cuarto creciente y la luna llena?",
+                pasos: [
+                    "Cuarto creciente ≈ día 1 + 7,4 ≈ día 8",
+                    "Luna llena ≈ día 1 + 14,8 ≈ día 16",
+                    "La lunación se cierra hacia el día 30 (mes sinódico 29,53 d)"
+                ]
+            }
+        }
+    ],
+    "Tema C · Las estrellas": [
+        {
+            titulo: "Distancia de una estrella por paralaje anual",
+            general: "Con la paralaje anual p medida en segundos de arco: d (parsecs) = 1/p y d (años luz) = 3,26/p. 1 pc = 3,26 años luz = 206265 UA. La paralaje máxima corresponde a la estrella más cercana (Alfa Centauro, p ≈ 0,76\").",
+            ejemplo: {
+                enunciado: "Alfa Centauro tiene p = 0,76\". Calcula su distancia en pc y en años luz. ¿Y la de una estrella con p = 0,10\"?",
+                pasos: [
+                    "d = 1/0,76 ≈ 1,32 pc ≈ 1,32 · 3,26 ≈ 4,29 años luz",
+                    "Con p = 0,10\": d = 10 pc ≈ 32,6 años luz",
+                    "A menor paralaje, mayor distancia: p y d son inversamente proporcionales"
+                ]
+            }
+        },
+        {
+            titulo: "Brillo y magnitudes (escala de Pogson)",
+            general: "m1 - m2 = -2,5 log10(B1/B2): 5 magnitudes de diferencia equivalen a un factor 100 en brillo. Magnitud aparente m (lo que se ve desde la Tierra) y magnitud absoluta M (el brillo que tendría a 10 pc): m - M = 5 log10(d) - 5, con d en parsecs (módulo de distancia).",
+            ejemplo: {
+                enunciado: "Sirio tiene m = -1,46 y Vega m = 0,03. ¿Cuántas veces brilla más Sirio que Vega en apariencia? Si Sirio está a d = 2,67 pc, ¿cuál es su magnitud absoluta?",
+                pasos: [
+                    "B_Sirio/B_Vega = 10^(0,4 · (0,03 + 1,46)) = 10^0,596 ≈ 3,9 veces",
+                    "M = m - 5 log10(d) + 5 = -1,46 - 5 log10(2,67) + 5 ≈ -1,46 - 2,13 + 5 ≈ 1,4",
+                    "Sirio brilla unas 4 veces más que Vega en el cielo, pero a 10 pc brillaría menos que Vega (M ≈ 1,4 > 0,03)"
+                ]
+            }
+        },
+        {
+            titulo: "Movimiento propio, catálogos y constelaciones",
+            general: "El movimiento propio μ (en segundos de arco por año) da la velocidad tangencial v_t = 4,74 · μ · d km/s (μ en \"/año, d en pc). Catálogos: designación de Bayer (letra griega + constelación), Flamsteed (número + constelación), Messier (M), NGC/IC, SAO, Hipparcos. Constelaciones: 88 oficiales desde 1928 (UAI), de las que 12 son zodiacales y 13 cruzan la eclíptica; 48 son las griegas de Ptolomeo.",
+            ejemplo: {
+                enunciado: "La estrella de Barnard tiene μ ≈ 10,3\"/año y d ≈ 1,83 pc. Calcula su velocidad tangencial.",
+                pasos: [
+                    "v_t = 4,74 · 10,3 · 1,83 ≈ 89 km/s",
+                    "Es la estrella conocida de mayor movimiento propio",
+                    "Su dirección (hacia Ofiuco) apunta aproximadamente al ápex del movimiento solar"
+                ]
+            }
+        }
+    ]
+};
 
 const ERRATAS = [
-    {
-        "tema": "Tema C · Las estrellas",
-        "tipo": "errata",
-        "donde": "manual del tema, sección del movimiento propio y tabla de paralajes",
-        "dice": "«Porción»",
-        "debeDecir": "«Proción»",
-        "comentario": "Es la alfa del Can Menor (11 años luz, movimiento propio notable). Halley detectó el movimiento propio en Arturo, Proción y Sirio; la errata se arrastra también a la tabla de distancias."
-    },
-    {
-        "tema": "Tema C · Las estrellas",
-        "tipo": "errata",
-        "donde": "manual del tema, tabla de paralajes",
-        "dice": "«Wol 359»",
-        "debeDecir": "«Wolf 359»",
-        "comentario": "La enana roja Wolf 359, una de las estrellas más cercanas al Sol (unos 7,8 años luz)."
-    },
-    {
-        "tema": "Tema C · Las estrellas",
-        "tipo": "errata",
-        "donde": "manual del tema, tabla de paralajes",
-        "dice": "«Lalande 221185»",
-        "debeDecir": "«Lalande 21185»",
-        "comentario": "Estrella cercana del catálogo de Lalande, a unos 8,2 años luz: la cifra correcta del catálogo es 21185."
-    },
-    {
-        "tema": "Tema C · Las estrellas",
-        "tipo": "errata",
-        "donde": "manual del tema, tabla de paralajes",
-        "dice": "«Fomalthaut»",
-        "debeDecir": "«Fomalhaut»",
-        "comentario": "La estrella principal del Pez Austral, magnitud 1,16 en la tabla de las más brillantes."
-    },
     {
         "tema": "Tema C · Las estrellas",
         "tipo": "errata",
@@ -13230,38 +13583,6 @@ const ERRATAS = [
         "dice": "separación de 14,5 grados",
         "debeDecir": "14,5 minutos de arco (14,5')",
         "comentario": "Una separación de 14,5 grados sería casi treinta lunas de ancho, imposible para una pareja que se ve en el mismo campo del catalejo: la cifra correcta corresponde a minutos de arco."
-    },
-    {
-        "tema": "Tema C · Las estrellas",
-        "tipo": "errata",
-        "donde": "manual del tema, tabla de catálogos y texto",
-        "dice": "«Historica Coelestis Británica»",
-        "debeDecir": "«Historia Coelestis Britannica»",
-        "comentario": "El título latino del catálogo de Flamsteed, publicado en 1725, seis años después de su muerte."
-    },
-    {
-        "tema": "Tema C · Las estrellas",
-        "tipo": "posible",
-        "donde": "manual del tema, sección de constelaciones",
-        "dice": "12 zodiacales + 29 boreales + 49 australes = 90",
-        "debeDecir": "el total oficial son 88 constelaciones",
-        "comentario": "La suma con los propios números del manual no cuadra con las 88 de la UAI: errata aritmética de reparto. Para el test manda la doctrina: 48 griegas, 88 UAI (1928), 12 zodiacales y 13 que atraviesan la eclíptica."
-    },
-    {
-        "tema": "Tema C · Las estrellas",
-        "tipo": "posible",
-        "donde": "manual del tema, ficha de Deneb",
-        "dice": "«a unos 1.000 años luz»",
-        "debeDecir": "unos 2.600 años luz",
-        "comentario": "Las medidas modernas sitúan a Deneb bastante más lejos (el manual usa un valor antiguo). Si el test pregunta la cifra del manual, esa manda; para cultura general, la actual es la que sigue."
-    },
-    {
-        "tema": "Tema C · Las estrellas",
-        "tipo": "posible",
-        "donde": "manual del tema, tabla de catálogos",
-        "dice": "NGC publicado en «1887»",
-        "debeDecir": "1888",
-        "comentario": "La bibliografía habitual data el New General Catalogue de Dreyer en 1888; el manual dice 1887. Posible errata de un año, sin trascendencia conceptual."
     },
     {
         tema: "Tema 5 · Geodesia",
@@ -13311,22 +13632,6 @@ const ERRATAS = [
         debeDecir: "En ese control las opciones doctrinales están corrompidas («fuerza centrífuga ejercidas por los astros», «latitud y longitud elipsódicas»), así que «Ninguna» es defendible allí donde la versión limpia sí sería la clave.",
         comentario: "No contradice al control A: son versiones corruptas de la misma pregunta. Lo que importa es detectar la corrupción del adjetivo, no memorizar la clave de cada versión."
     },
-    {
-        tema: "Tema 5 · Geodesia",
-        tipo: "errata",
-        donde: "Diapositivas de historia de la geodesia (campus virtual), transparencia de Posidonio",
-        dice: "Posidonio fechado en 276-195 a.C.",
-        debeDecir: "Ese intervalo corresponde a Eratóstenes; Posidonio vivió hacia 135-51 a.C.",
-        comentario: "Las fechas de la transparencia son las de Eratóstenes. Posidonio es posterior: su determinación con la estrella Canopus (arco Rodas-Alejandría) dio un radio con un 11 % por defecto."
-    },
-    {
-        tema: "Tema 5 · Geodesia",
-        tipo: "posible",
-        donde: "Traducción española de Heiskanen-Moritz, índice del capítulo 2",
-        dice: "«2-1. Superficie de nieve y líneas de la plomada».",
-        debeDecir: "«Superficies de nivel y líneas de la plomada» (level surfaces).",
-        comentario: "Errata de traducción divertida pero real: «nieve» por «nivel». El cuerpo del capítulo usa el término correcto (superficies de nivel); solo el índice arrastra la errata."
-    }
 ];
 
 // ── Resúmenes en PDF (pestaña «Resumen» de la app) ─────────────────
@@ -13670,6 +13975,314 @@ const RESUMENES = [
             "JSVFT0Y="
     }
 ];
+RESUMENES.push(
+    {
+        tema: "Tema 0 · Introducción",
+        tipo: "Resumen teórico",
+        titulo: "Resumen del Tema 0: Introducción",
+        descripcion: "Sistemas de coordenadas celestes, correcciones (paralaje, precesión, nutación, refracción, aberración), modelos de la Tierra y datums",
+        archivo: "resumen-tema-0-introduccion.pdf",
+        pdf: "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9L" +
+            "aWRzIFs1IDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNh" +
+            "IC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hl" +
+            "bHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01l" +
+            "ZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+Pgpl" +
+            "bmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDIzNjUgPj4Kc3RyZWFtCkJUIC9GMiAxNSBUZiA1MCA3ODIgVGQgKFJlc3VtZW4gZGVsIFRlbWEgMDogSW50cm9k" +
+            "dWNjafNuKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNzUzIFRkIChTaXN0ZW1hcyBkZSBjb29yZGVuYWRhcyBjZWxlc3RlcykgVGogRVQKQlQgL0YxIDkuNSBU" +
+            "ZiA2MCA3NDAgVGQgKC0gQ2luY28gaW5ncmVkaWVudGVzOiBvcmlnZW4sIHBsYW5vIGZ1bmRhbWVudGFsIFwoY+1yY3VsbyBt4XhpbW8sIGVqZSwgcG9sb3Nc" +
+            "KSwgcHVudG8gZnVuZGFtZW50YWwsIHNlbnRpZG8pIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNzI3IFRkIChkZSBtZWRpZGEgeSBkb3MgY29vcmRlbmFkYXMp" +
+            "IFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNzE0IFRkICgtIFNlZ/puIGVsIG9yaWdlbjogdG9wb2PpbnRyaWNvLCBnZW9j6W50cmljbywgaGVsaW9j6W50cmlj" +
+            "bywgcGxhbmV0b2PpbnRyaWNvKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDcwMSBUZCAoLSBTZWf6biBlbCBwbGFubzogaG9yaXpvbnRhbCBcKGFjaW11dCBB" +
+            "LCBhbHR1cmEgaFwpLCBlY3VhdG9yaWFsIFwo4W5ndWxvIGhvcmFyaW8gSCBvIGFzY2Vuc2nzbiByZWN0YSBhbGZhLCkgVGogRVQKQlQgL0YxIDkuNSBUZiA2" +
+            "MCA2ODggVGQgKGRlY2xpbmFjafNuIGRlbHRhXCksIGVjbO1wdGljbyBcKGxhbWJkYSwgP1wpLCBnYWzhY3RpY28pIFRqIEVUCkJUIC9GMiAxMSBUZiA1MCA2" +
+            "NjkgVGQgKENvcnJlY2Npb25lcyBhIGxhcyBjb29yZGVuYWRhcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2NTYgVGQgKC0gUGFyYWxhamUgZGl1cm5hIFwo" +
+            "Y2FtYmlvIHRvcG9j6W50cmljby1nZW9j6W50cmljb1wpIHkgYW51YWwgXChnZW9j6W50cmljby1oZWxpb2PpbnRyaWNvXCk6IGRlc3BsYXphbiBsYSkgVGog" +
+            "RVQKQlQgL0YxIDkuNSBUZiA2MCA2NDMgVGQgKHBvc2ljafNuIGFwYXJlbnRlKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDYzMCBUZCAoLSBQcmVjZXNp8246" +
+            "IGVsIGVqZSB0ZXJyZXN0cmUgZ2lyYSBjb24gY2ljbG8gZGUgMjYwMDAgYfFvcyBcKHVub3MgNTAiL2HxbyBlbCBwdW50byBBcmllc1wpOyBudXRhY2nzbjop" +
+            "IFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNjE3IFRkIChiYWxhbmNlbyBkZSA5IiBlbiAxOSBh8W9zIFwoQnJhZGxleSAxNzQyXCkpIFRqIEVUCkJUIC9GMSA5" +
+            "LjUgVGYgNjAgNjA0IFRkICgtIFJlZnJhY2Np824gYXRtb3Nm6XJpY2E6IHNvbG8gdG9wb2PpbnRyaWNhOyBlbGV2YSBsYSBhbHR1cmEgYXBhcmVudGUgXCht" +
+            "4XguIHVub3MgMzQnIGVuIGVsIGhvcml6b250ZSwgMCkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1OTEgVGQgKGVuIGVsIGNlbml0XCkpIFRqIEVUCkJUIC9G" +
+            "MSA5LjUgVGYgNjAgNTc4IFRkICgtIEFiZXJyYWNp8246IHBvciBlbCBtb3ZpbWllbnRvIGRlbCBvYnNlcnZhZG9yOyBhbnVhbCB+IDIwLDUiIFwoY29uc3Rh" +
+            "bnRlIGRlIGFiZXJyYWNp825cKSkgVGogRVQKQlQgL0YyIDExIFRmIDUwIDU1OSBUZCAoTW9kZWxvcyBkZSBsYSBUaWVycmEgeSBkYXR1bXMpIFRqIEVUCkJU" +
+            "IC9GMSA5LjUgVGYgNjAgNTQ2IFRkICgtIEdlb2lkZTogc3VwZXJmaWNpZSBlcXVpcG90ZW5jaWFsIFcgPSBXMCBkZWwgbml2ZWwgbWVkaW8gZGVsIG1hcikg" +
+            "VGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1MzMgVGQgKC0gRWxpcHNvaWRlIGRlIHJlZmVyZW5jaWE6IHNlbWllamVzIGEgXChlY3VhdG9yaWFsXCkgeSBiIFwo" +
+            "cG9sYXJcKSwgYWNoYXRhbWllbnRvIGYgPSBcKGEtYlwpL2EpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNTIwIFRkICgtIEVENTA6IGVsaXBzb2lkZSBkZSBI" +
+            "YXlmb3JkIFwoYSA9IDYzNzgzODggbSwgZiA9IDEvMjk3XCksIG9yaWdlbiBQb3RzZGFtLCBjb3RhIGNlcm8gZW4gQWxpY2FudGUsIG1lcmlkaWFubykgVGog" +
+            "RVQKQlQgL0YxIDkuNSBUZiA2MCA1MDcgVGQgKGRlIEdyZWVud2ljaCkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA0OTQgVGQgKC0gRVRSUzg5IHkgV0dTODQ6" +
+            "IGRhdHVtcyBnZW9j6W50cmljb3MgcGFyYSBnZW9kZXNpYSBlc3BhY2lhbCBcKEdOU1NcKSkgVGogRVQKQlQgL0YyIDExIFRmIDUwIDQ3NSBUZCAoVW5pZGFk" +
+            "ZXMgeSBjb25zdGFudGVzIPp0aWxlcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA0NjIgVGQgKC0gMSBVQSB+IDE1MCBtaWxsb25lcyBkZSBrbSBcKGxhIGx1" +
+            "eiBkZWwgU29sIHRhcmRhIDggbWluIGVuIGxsZWdhclwpKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDQ0OSBUZCAoLSAxIGHxbyBsdXogfiA5LDQ2ILcgMTBe" +
+            "MTIga207IDEgcGMgPSAzLDI2IGHxb3MgbHV6ID0gMjA2MjY1IFVBKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDQzNiBUZCAoLSAxsCA9IDYwJyA9IDM2MDAi" +
+            "OyBlbiBsYSBlc2ZlcmEgdGVycmVzdHJlLCAxsCB+IDExMSwxOTUga20gXChSID0gNjM3MSBrbVwpKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA3" +
+            "CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDIx" +
+            "OCAwMDAwMCBuIAowMDAwMDAwMzIwIDAwMDAwIG4gCjAwMDAwMDA0NTYgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA3IC9Sb290IDEgMCBSID4+CnN0YXJ0" +
+            "eHJlZgoyODcyCiUlRU9GCg=="
+    },
+    {
+        tema: "Tema 1 · Trigonometría esférica",
+        tipo: "Formulario y esquema",
+        titulo: "Resumen del Tema 1: Trigonometría esférica",
+        descripcion: "Triángulos esféricos, fórmulas de resolución (cosenos, senos, Bessel, Gauss-Delambre, Neper), exceso esférico y derrotas ortodrómica y loxodrómica",
+        archivo: "resumen-tema-1-trigonometria-esferica.pdf",
+        pdf: "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9L" +
+            "aWRzIFs1IDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNh" +
+            "IC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hl" +
+            "bHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01l" +
+            "ZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+Pgpl" +
+            "bmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDE5MzkgPj4Kc3RyZWFtCkJUIC9GMiAxNSBUZiA1MCA3ODIgVGQgKFJlc3VtZW4gZGVsIFRlbWEgMTogVHJpZ29u" +
+            "b21ldHLtYSBlc2bpcmljYSkgVGogRVQKQlQgL0YyIDExIFRmIDUwIDc1MyBUZCAoTGEgZXNmZXJhIHkgZWwgdHJpZWRybykgVGogRVQKQlQgL0YxIDkuNSBU" +
+            "ZiA2MCA3NDAgVGQgKC0gQ+1yY3VsbyBt4XhpbW86IHNlY2Np824gcGxhbmEgcG9yIGVsIGNlbnRybzsgY+1yY3VsbyBtZW5vcjogZWwgcmVzdG8uIExvcyBj" +
+            "7XJjdWxvcyBt4XhpbW9zIHNvbiBsYXMpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNzI3IFRkICgicmVjdGFzIiBkZSBsYSBlc2ZlcmEpIFRqIEVUCkJUIC9G" +
+            "MSA5LjUgVGYgNjAgNzE0IFRkICgtIFRyaWVkcm86IHRyZXMgcGxhbm9zIHBvciBlbCBjZW50cm87IHN1cyBjYXJhcyBzb24g4W5ndWxvcyBkaWVkcm9zIHkg" +
+            "c3VzIGFyaXN0YXMsIOFuZ3Vsb3MgdHJpZWRyb3MpIFRqIEVUCkJUIC9GMiAxMSBUZiA1MCA2OTUgVGQgKFRyaeFuZ3VsbyBlc2bpcmljbyBcKGxhZG9zIGEs" +
+            "IGIsIGMgZW4gZ3JhZG9zOyDhbmd1bG9zIEEsIEIsIENcKSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2ODIgVGQgKC0gVGVvcmVtYSBkZWwgY29zZW5vIGRl" +
+            "IGxhZG9zOiBjb3MgYSA9IGNvcyBiIGNvcyBjICsgc2VuIGIgc2VuIGMgY29zIEEpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNjY5IFRkICgtIFRlb3JlbWEg" +
+            "ZGVsIGNvc2VubyBkZSDhbmd1bG9zOiBjb3MgQSA9IC1jb3MgQiBjb3MgQyArIHNlbiBCIHNlbiBDIGNvcyBhKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDY1" +
+            "NiBUZCAoLSBUZW9yZW1hIGRlbCBzZW5vOiBzZW4gQSAvIHNlbiBhID0gc2VuIEIgLyBzZW4gYiA9IHNlbiBDIC8gc2VuIGMpIFRqIEVUCkJUIC9GMSA5LjUg" +
+            "VGYgNjAgNjQzIFRkICgtIEFuYWxvZ+1hcyBkZSBCZXNzZWwgXCgxqiwgMqogeSAzqlwpIHkgZGUgTmFwaWVyOyBwZW504Wdvbm8gZGUgTmVwZXIgcGFyYSB0" +
+            "cmnhbmd1bG9zIHJlY3Thbmd1bG9zKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDYzMCBUZCAoLSBBbmFsb2ftYXMgZGUgR2F1c3MtRGVsYW1icmUgXChkZWwg" +
+            "c2VtaXN1bWEgeSBzZW1pZGlmZXJlbmNpYVwpIHkgZvNybXVsYXMgZGUgQ2Fnbm9saSB5IEJvcmRhKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDYxNyBUZCAo" +
+            "LSBUcmnhbmd1bG8gcG9sYXI6IGxhZG9zID0gMTgwsCAtIOFuZ3Vsb3MgZGVsIGRhZG8geSB2aWNldmVyc2EpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNjA0" +
+            "IFRkICgtIEV4Y2VzbyBlc2bpcmljbzogRSA9IEEgKyBCICsgQyAtIDE4MLAgPiAwIFwobnVuY2EgbmVnYXRpdm8sIGEgZGlmZXJlbmNpYSBkZWwgZGVmZWN0" +
+            "byBwbGFub1wpKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNTg1IFRkIChEZXJyb3RhcyBzb2JyZSBsYSBlc2ZlcmEgdGVycmVzdHJlIFwoUiA9IDYzNzEga207" +
+            "IDGwID0gMTExLDE5NSBrbVwpKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDU3MiBUZCAoLSBPcnRvZHLzbWljYSBcKGPtcmN1bG8gbeF4aW1vXCk6IGNvcyBk" +
+            "ID0gc2VuIHBoaUEgc2VuIHBoaUIgKyBjb3MgcGhpQSBjb3MgcGhpQiBjb3MgRGxhbWJkYTsgcnVtYm8gaW5pY2lhbCkgVGogRVQKQlQgL0YxIDkuNSBUZiA2" +
+            "MCA1NTkgVGQgKHNlbiByID0gY29zIHBoaUIgc2VuIERsYW1iZGEgLyBzZW4gZCkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1NDYgVGQgKC0gTG94b2Ry821p" +
+            "Y2EgXChydW1ibyBjb25zdGFudGUgclwpOiB0YW4gciA9IERsYW1iZGEgLyBEPywgY29uIGxhdGl0dWQgaXNvbel0cmljYSA/ID0gbG4gdGFuXCg0NbAgKyBw" +
+            "aGkvMlwpOykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1MzMgVGQgKGRpc3RhbmNpYSA9IERwaGkgLyBjb3MgcikgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1" +
+            "MjAgVGQgKC0gRW4gcHJvYmxlbWFzIGRlIG5hdmVnYWNp824gc2UgYXBsaWNhIFIgPSA2MzcwIGttIHNpIGVsIGVudW5jaWFkbyBsbyBmaWphKSBUaiBFVApl" +
+            "bmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDY0IDAwMDAwIG4gCjAwMDAw" +
+            "MDAxMjEgMDAwMDAgbiAKMDAwMDAwMDIxOCAwMDAwMCBuIAowMDAwMDAwMzIwIDAwMDAwIG4gCjAwMDAwMDA0NTYgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6" +
+            "ZSA3IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgoyNDQ2CiUlRU9GCg=="
+    },
+    {
+        tema: "Tema 2 · Sistemas de coordenadas",
+        tipo: "Resumen teórico",
+        titulo: "Resumen del Tema 2: Sistemas de coordenadas",
+        descripcion: "Esfera celeste, sistemas horizontal, ecuatoriales, eclíptico y galáctico, relación fundamental y transformaciones de coordenadas",
+        archivo: "resumen-tema-2-sistemas-de-coordenadas.pdf",
+        pdf: "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9L" +
+            "aWRzIFs1IDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNh" +
+            "IC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hl" +
+            "bHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01l" +
+            "ZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+Pgpl" +
+            "bmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDIwNTcgPj4Kc3RyZWFtCkJUIC9GMiAxNSBUZiA1MCA3ODIgVGQgKFJlc3VtZW4gZGVsIFRlbWEgMjogU2lzdGVt" +
+            "YXMgZGUgY29vcmRlbmFkYXMpIFRqIEVUCkJUIC9GMiAxMSBUZiA1MCA3NTMgVGQgKEVsZW1lbnRvcyBkZSBsYSBlc2ZlcmEgY2VsZXN0ZSkgVGogRVQKQlQg" +
+            "L0YxIDkuNSBUZiA2MCA3NDAgVGQgKC0gRWplIHRlcnJlc3RyZSB5IHBvbG9zIGNlbGVzdGVzOyBlY3VhZG9yIGNlbGVzdGU7IGhvcml6b250ZSBkZWwgb2Jz" +
+            "ZXJ2YWRvcjsgbWVyaWRpYW5vIGRlbCBsdWdhciBcKHBhc2EpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNzI3IFRkIChwb3IgbG9zIHBvbG9zIHkgZWwgY2Vu" +
+            "aXRcKSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA3MTQgVGQgKC0gUHJpbWVyIHZlcnRpY2FsOiB2ZXJ0aWNhbCBj7XJjdWxvIHF1ZSBwYXNhIHBvciBlbCBl" +
+            "c3RlIHkgZWwgb2VzdGUpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNzAxIFRkICgtIEVjbO1wdGljYTogY+1yY3VsbyBt4XhpbW8gaW5jbGluYWRvIGVwcyB+" +
+            "IDIzsDI3JyBzb2JyZSBlbCBlY3VhZG9yOyBlcXVpbm9jY2lvcyBcKGxhbWJkYSA9IDCwIHkgMTgwsFwpIHkpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNjg4" +
+            "IFRkIChzb2xzdGljaW9zIFwobGFtYmRhID0gOTCwIHkgMjcwsFwpKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNjY5IFRkIChTaXN0ZW1hcyBkZSBjb29yZGVu" +
+            "YWRhcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2NTYgVGQgKC0gQWx0YXppbXV0IFwoaG9yaXpvbnRhbFwpOiBhY2ltdXQgQSBcKGRlc2RlIGVsIHN1ciBv" +
+            "IGVsIG5vcnRlIHNlZ/puIGNvbnZlbmlvXCkgeSBhbHR1cmEgaCBcKDCwIGhvcml6b250ZSwgOTCwKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDY0MyBUZCAo" +
+            "Y2VuaXRcKSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2MzAgVGQgKC0gRWN1YXRvcmlhbCBob3JhcmlvOiDhbmd1bG8gaG9yYXJpbyBIIHkgZGVjbGluYWNp" +
+            "824gZGVsdGEgXChjb25zdGFudGUgcGFyYSBlbCBhc3RybzsgSCB2YXLtYSBjb24gbGEpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNjE3IFRkIChyb3RhY2nz" +
+            "blwpKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDYwNCBUZCAoLSBFY3VhdG9yaWFsIGFic29sdXRvOiBhc2NlbnNp824gcmVjdGEgYWxmYSB5IGRlY2xpbmFj" +
+            "afNuIGRlbHRhIFwoZmlqYXMgcmVzcGVjdG8gYSBsYXMgZXN0cmVsbGFzLCBzYWx2bykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1OTEgVGQgKHByZWNlc2nz" +
+            "bi9udXRhY2nzblwpKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDU3OCBUZCAoLSBFY2ztcHRpY286IGxvbmdpdHVkIGxhbWJkYSB5IGxhdGl0dWQgPyBlY2zt" +
+            "cHRpY2FzKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDU2NSBUZCAoLSBHYWzhY3RpY286IGNvb3JkZW5hZGFzIHJlZmVyaWRhcyBhbCBwbGFubyBkZSBsYSBW" +
+            "7WEgTOFjdGVhKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNTQ2IFRkIChSZWxhY2nzbiBmdW5kYW1lbnRhbCB5IHRyYW5zZm9ybWFjaW9uZXMpIFRqIEVUCkJU" +
+            "IC9GMSA5LjUgVGYgNjAgNTMzIFRkICgtIFJlbGFjafNuIGZ1bmRhbWVudGFsOiB0aGV0YSBcKGhvcmEgc2lk6XJlYSBsb2NhbFwpID0gSCArIGFsZmEpIFRq" +
+            "IEVUCkJUIC9GMSA5LjUgVGYgNjAgNTIwIFRkICgtIEVjdWF0b3JpYWwgYSBob3Jpem9udGFsOiBzZW4gaCA9IHNlbiBwaGkgc2VuIGRlbHRhICsgY29zIHBo" +
+            "aSBjb3MgZGVsdGEgY29zIEg7IGNvcyBoIHNlbiBBID0gLWNvcyBkZWx0YSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1MDcgVGQgKHNlbiBIKSBUaiBFVApC" +
+            "VCAvRjEgOS41IFRmIDYwIDQ5NCBUZCAoLSBFY3VhdG9yaWFsIGEgZWNs7XB0aWNhOiBzZW4gPyA9IHNlbiBkZWx0YSBjb3MgZXBzIC0gY29zIGRlbHRhIHNl" +
+            "biBlcHMgc2VuIGFsZmE7IGNvcyA/IGNvcyBsYW1iZGEgPSBjb3MpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNDgxIFRkIChkZWx0YSBjb3MgYWxmYSkgVGog" +
+            "RVQKQlQgL0YxIDkuNSBUZiA2MCA0NjggVGQgKC0gRWwgU29sIHRpZW5lID8gPSAwIHNpZW1wcmU7IHN1IGRlbHRhIHZhcu1hIGVudHJlIC1lcHMgeSArZXBz" +
+            "IGEgbG8gbGFyZ28gZGVsIGHxbykgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAg" +
+            "biAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyMTggMDAwMDAgbiAKMDAwMDAwMDMyMCAwMDAwMCBuIAowMDAwMDAw" +
+            "NDU2IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNyAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKMjU2NAolJUVPRgo="
+    },
+    {
+        tema: "Tema 3 · Movimiento diurno",
+        tipo: "Resumen teórico",
+        titulo: "Resumen del Tema 3: Movimiento diurno",
+        descripcion: "Culminaciones, orto y ocaso, astros circumpolares, primer vertical y máximas digresiones, con las fórmulas de altura, acimut y ángulo horario",
+        archivo: "resumen-tema-3-movimiento-diurno.pdf",
+        pdf: "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9L" +
+            "aWRzIFs1IDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNh" +
+            "IC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hl" +
+            "bHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01l" +
+            "ZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+Pgpl" +
+            "bmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDE2MTAgPj4Kc3RyZWFtCkJUIC9GMiAxNSBUZiA1MCA3ODIgVGQgKFJlc3VtZW4gZGVsIFRlbWEgMzogTW92aW1p" +
+            "ZW50byBkaXVybm8pIFRqIEVUCkJUIC9GMiAxMSBUZiA1MCA3NTMgVGQgKENvbmNlcHRvcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA3NDAgVGQgKC0gRWwg" +
+            "bW92aW1pZW50byBkaXVybm8gZXMgZWwgYXBhcmVudGUgZGUgbG9zIGFzdHJvcyBwb3IgbGEgcm90YWNp824gdGVycmVzdHJlIFwoZGUgZXN0ZSBhIG9lc3Rl" +
+            "LCAxNbAvaG9yYVwpKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDcyNyBUZCAoLSBD7XJjdWxvcyBkaXVybm9zIHBhcmFsZWxvcyBhbCBlY3VhZG9yIGNlbGVz" +
+            "dGU7IGN1bG1pbmFjafNuIHN1cGVyaW9yIFwoSCA9IDBcKSBlIGluZmVyaW9yIFwoSCA9IDEyaFwpKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNzA4IFRkIChD" +
+            "dWxtaW5hY2nzbiBzdXBlcmlvcikgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2OTUgVGQgKC0gaCA9IDkwsCAtIHxwaGkgLSBkZWx0YXw7IGFsIHN1ciBkZWwg" +
+            "Y2VuaXQgc2kgcGhpID4gZGVsdGEsIGFsIG5vcnRlIHNpIHBoaSA8IGRlbHRhOyB0aGV0YSBkZSBsYSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2ODIgVGQg" +
+            "KGN1bG1pbmFjafNuID0gYWxmYSkgVGogRVQKQlQgL0YyIDExIFRmIDUwIDY2MyBUZCAoT3J0byB5IG9jYXNvIFwoaCA9IDBcKSkgVGogRVQKQlQgL0YxIDku" +
+            "NSBUZiA2MCA2NTAgVGQgKC0gY29zIEgwID0gLXRhbiBwaGkgdGFuIGRlbHRhOyB0aGV0YV9vcnRvID0gYWxmYSAtIEgwOyB0aGV0YV9vY2FzbyA9IGFsZmEg" +
+            "KyBIMCkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2MzcgVGQgKC0gQWNpbXV0IGRlbCBvcnRvOiBjb3MgQSA9IHNlbiBkZWx0YSAvIGNvcyBwaGkpIFRqIEVU" +
+            "CkJUIC9GMSA5LjUgVGYgNjAgNjI0IFRkICgtIENvbmRpY2nzbiBkZSBvcnRvL29jYXNvOiB8ZGVsdGF8IDwgOTCwIC0gfHBoaXwpIFRqIEVUCkJUIC9GMiAx" +
+            "MSBUZiA1MCA2MDUgVGQgKENpcmN1bXBvbGFyZXMgeSBudW5jYSBzYWxpZG9zKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDU5MiBUZCAoLSBDaXJjdW1wb2xh" +
+            "ciBcKG51bmNhIHNlIHBvbmVcKTogfGRlbHRhfCA+IDkwsCAtIHxwaGl8IGNvbiBkZWx0YSBkZWwgbWlzbW8gc2lnbm8gcXVlIHBoaSBcKGVqLjogbGEgUG9s" +
+            "YXIgZW4pIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNTc5IFRkIChlbCBoZW1pc2ZlcmlvIG5vcnRlXCkpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNTY2IFRk" +
+            "ICgtIE51bmNhIHNhbGU6IHxkZWx0YXwgPiA5MLAgLSB8cGhpfCBjb24gc2lnbm8gY29udHJhcmlvIGEgcGhpKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNTQ3" +
+            "IFRkIChQcmltZXIgdmVydGljYWwgeSBkaWdyZXNpb25lcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1MzQgVGQgKC0gUGFzbyBwb3IgZWwgcHJpbWVyIHZl" +
+            "cnRpY2FsIFwoQSA9IDkwsFwpOiBjb3MgSCA9IHRhbiBkZWx0YSAvIHRhbiBwaGk7IGV4aXN0ZSBzb2xvIHNpIHxkZWx0YXwgPCB8cGhpfCkgVGogRVQKQlQg" +
+            "L0YxIDkuNSBUZiA2MCA1MjEgVGQgKC0gTeF4aW1hcyBkaWdyZXNpb25lczogYWNpbXV0IGV4dHJlbW8gZXN0ZSB1IG9lc3RlOyBsYSB0cmF5ZWN0b3JpYSBl" +
+            "cyB0YW5nZW50ZSBhbCB2ZXJ0aWNhbCkgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAw" +
+            "MDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyMTggMDAwMDAgbiAKMDAwMDAwMDMyMCAwMDAwMCBuIAowMDAw" +
+            "MDAwNDU2IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNyAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKMjExNwolJUVPRgo="
+    },
+    {
+        tema: "Tema 4 · La medida del tiempo",
+        tipo: "Resumen teórico",
+        titulo: "Resumen del Tema 4: La medida del tiempo",
+        descripcion: "Escalas de tiempo (sidérea, solar, ecuación del tiempo, TU/UTC, oficial con husos), conversión paso a paso y calendarios",
+        archivo: "resumen-tema-4-medida-del-tiempo.pdf",
+        pdf: "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9L" +
+            "aWRzIFs1IDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNh" +
+            "IC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hl" +
+            "bHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01l" +
+            "ZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+Pgpl" +
+            "bmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDE3OTEgPj4Kc3RyZWFtCkJUIC9GMiAxNSBUZiA1MCA3ODIgVGQgKFJlc3VtZW4gZGVsIFRlbWEgNDogTGEgbWVk" +
+            "aWRhIGRlbCB0aWVtcG8pIFRqIEVUCkJUIC9GMiAxMSBUZiA1MCA3NTMgVGQgKEVzY2FsYXMgZGUgdGllbXBvKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDc0" +
+            "MCBUZCAoLSBTaWTpcmVhOiBhcG95YWRhIGVuIGxhcyBlc3RyZWxsYXMgZmlqYXM7IGTtYSBzaWTpcmVvID0gODYxNjQsMTAgcyBcKHVub3MgNCBtaW4gbWVu" +
+            "b3MgcXVlIGVsIHNvbGFyXCkpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNzI3IFRkICgtIFNvbGFyIHZlcmRhZGVyYTogYXBveWFkYSBlbiBlbCBTb2wgdmVy" +
+            "ZGFkZXJvOyBzb2xhciBtZWRpYTogZW4gZWwgU29sIG1lZGlvIGZpY3RpY2lvKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDcxNCBUZCAoLSBFY3VhY2nzbiBk" +
+            "ZWwgdGllbXBvIEV0ID0gaG9yYSBtZWRpYSAtIGhvcmEgdmVyZGFkZXJhOyBvc2NpbGEgZW50cmUgdW5vcyAtMTQgbWluIHkgKzE2IG1pbikgVGogRVQKQlQg" +
+            "L0YxIDkuNSBUZiA2MCA3MDEgVGQgKC0gVFUgXChUaWVtcG8gVW5pdmVyc2FsXCkgfiBob3JhIG1lZGlhIGRlIEdyZWVud2ljaDsgVVRDIGVzIGxhIGVzY2Fs" +
+            "YSBhdPNtaWNhIGNpdmlsIFwoVEFJICsgc2VndW5kb3MpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNjg4IFRkIChpbnRlcmNhbGFyZXNcKSkgVGogRVQKQlQg" +
+            "L0YxIDkuNSBUZiA2MCA2NzUgVGQgKC0gSG9yYSBvZmljaWFsOiBsYSBkZWwgaHVzbyBcKGVuIEVzcGHxYSArMSBoIGVuIGludmllcm5vLCArMiBoIGVuIHZl" +
+            "cmFubywgcmVzcGVjdG8gYSBHcmVlbndpY2hcKSkgVGogRVQKQlQgL0YyIDExIFRmIDUwIDY1NiBUZCAoQ29udmVyc2lvbmVzKSBUaiBFVApCVCAvRjEgOS41" +
+            "IFRmIDYwIDY0MyBUZCAoLSB0aGV0YSBsb2NhbCA9IHRoZXRhR1woMGggVFVcKSArIDEsMDAyNzM3OSC3IFRVICsgbGFtYmRhIFwobGFtYmRhIGVzdGUgZW4g" +
+            "dGllbXBvOyBlbCBmYWN0b3IgMSwwMDI3Mzc5IGVzIGxhKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDYzMCBUZCAocmVsYWNp824gZO1hIHNpZOlyZW8vZO1h" +
+            "IHNvbGFyIG1lZGlvXCkpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNjE3IFRkICgtIEggPSB0aGV0YSAtIGFsZmE7IGVuIGxhIGN1bG1pbmFjafNuIHRoZXRh" +
+            "ID0gYWxmYSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2MDQgVGQgKC0gRGUgdW4gbHVnYXIgYSBvdHJvIGVuIGVsIG1pc21vIGluc3RhbnRlOiBzdW1hci9y" +
+            "ZXN0YXIgbGEgZGlmZXJlbmNpYSBkZSBsb25naXR1ZGVzIFwoZW4gdGllbXBvXCkgbyB1c2FyIFRVKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDU5MSBUZCAo" +
+            "Y29tbyBwaXZvdGU7IGxvcyBodXNvcyBzb2xvIGFmZWN0YW4gYSBsYSBob3JhIGNpdmlsKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNTcyIFRkIChB8W9zIHkg" +
+            "Y2FsZW5kYXJpb3MpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNTU5IFRkICgtIEHxbyB0cvNwaWNvIH4gMzY1LDI0MjIgZCBcKGVxdW9ub2NjaW8gYSBlcXVp" +
+            "bm9jY2lvXCk7IGHxbyBzaWTpcmVvIH4gMzY1LDI1NjQgZDsgYfFvIGFub21hbO1zdGljbyB+KSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDU0NiBUZCAoMzY1" +
+            "LDI1OTYgZCkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1MzMgVGQgKC0gQ2FsZW5kYXJpbyBncmVnb3JpYW5vIFwoMTU4MlwpOiAzNjUgZCBjb24gYmlzaWVz" +
+            "dG8gY2FkYSA0IGHxb3Mgc2Fsdm8gY2VudHVyaWVzIG5vIGRpdmlzaWJsZXMgcG9yIDQwMDsgZO1hKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDUyMCBUZCAo" +
+            "anVsaWFubyBwYXJhIGVmZW3pcmlkZXMpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAw" +
+            "MDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjE4IDAwMDAwIG4gCjAwMDAwMDAzMjAgMDAwMDAgbiAKMDAw" +
+            "MDAwMDQ1NiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDcgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjIyOTgKJSVFT0YK"
+    },
+    {
+        tema: "Tema 5 · Geodesia",
+        tipo: "Resumen teórico",
+        titulo: "Resumen del Tema 5: Geodesia",
+        descripcion: "Modelos de la Tierra, potencial gravífico, geoide y elipsoide, gravedad normal, alturas, número geopotencial, anomalía gravimétrica y constantes",
+        archivo: "resumen-tema-5-geodesia.pdf",
+        pdf: "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9L" +
+            "aWRzIFs1IDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNh" +
+            "IC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hl" +
+            "bHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01l" +
+            "ZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+Pgpl" +
+            "bmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDIyMzggPj4Kc3RyZWFtCkJUIC9GMiAxNSBUZiA1MCA3ODIgVGQgKFJlc3VtZW4gZGVsIFRlbWEgNTogR2VvZGVz" +
+            "aWEpIFRqIEVUCkJUIC9GMiAxMSBUZiA1MCA3NTMgVGQgKERlZmluaWNp824geSBtb2RlbG9zKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDc0MCBUZCAoLSBH" +
+            "ZW9kZXNpYTogZm9ybWEgeSBkaW1lbnNpb25lcyBkZSBsYSBUaWVycmEsIGNhbXBvIGdyYXZpdGF0b3JpbyB5IHJlcHJlc2VudGFjafNuIGRlIGxhIHN1cGVy" +
+            "ZmljaWU7KSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDcyNyBUZCAoY2zhc2ljYSBcKHJlZGVzIHRlcnJlc3RyZXNcKSB5IGVzcGFjaWFsIFwoR05TU1wpKSBU" +
+            "aiBFVApCVCAvRjEgOS41IFRmIDYwIDcxNCBUZCAoLSBFc2ZlcmEsIGVsaXBzb2lkZSBkZSByZXZvbHVjafNuIFwoYSwgYiwgZiwgZbJcKSB5IGdlb2lkZSBc" +
+            "KFcgPSBXMCwgbml2ZWwgbWVkaW8gZGVsIG1hclwpKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNjk1IFRkIChQb3RlbmNpYWwgeSBncmF2ZWRhZCkgVGogRVQK" +
+            "QlQgL0YxIDkuNSBUZiA2MCA2ODIgVGQgKC0gVyA9IFYgXChncmF2aXRhY2nzblwpICsgPyBcKGNlbnRy7WZ1Z29cKTsgc3VwZXJmaWNpZXMgZGUgbml2ZWwg" +
+            "ZGUgVyB5IGztbmVhcyBkZSBsYSBwbG9tYWRhIFwocGVycGVuZGljdWxhcmVzKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDY2OSBUZCAoYSBlbGxhc1wpKSBU" +
+            "aiBFVApCVCAvRjEgOS41IFRmIDYwIDY1NiBUZCAoLSBnID0gfGdyYWQgV3w7IGdyYXZlZGFkIG5vcm1hbCBnIHNvYnJlIGVsIGVsaXBzb2lkZSBcKEdSUzgw" +
+            "OiBnID0gOTc4LDAzMiBcKDEgKyAwLDAwNTMwMDI0IHNlbrJwaGkgLSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2NDMgVGQgKDAsMDAwMDA1OSBzZW6yMnBo" +
+            "aVwpIGdhbFwpKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDYzMCBUZCAoLSBBbm9tYWztYSBncmF2aW3pdHJpY2E6IERnID0gZ19vYnMgLSBnOyBlY3VhY2nz" +
+            "biBmdW5kYW1lbnRhbCBkZSBsYSBnZW9kZXNpYSBm7XNpY2EgeSBm83JtdWxhIGRlIFN0b2tlcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2MTcgVGQgKHBh" +
+            "cmEgZWwgZ2VvaWRlKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNTk4IFRkIChBbHR1cmFzIHkgZ2VvaWRlKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDU4NSBU" +
+            "ZCAoLSBO+m1lcm8gZ2VvcG90ZW5jaWFsIEMgPSBXMCAtIFdQID0gaW50ZWdyYWwgZGUgZyBkbiBcKGVuIGdwbVwpOyBhbHR1cmEgb3J0b23pdHJpY2EgSCA9" +
+            "IEMgLyA/KSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDU3MiBUZCAoLSBPbmR1bGFjafNuIGRlbCBnZW9pZGUgTiA9IGggLSBIOyBm83JtdWxhIGRlIEJydW5z" +
+            "OiBOID0gVCAvIGcpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNTU5IFRkICgtIEogeSBLOiBjdXJ2YXR1cmFzIG1lZGlhIHkgdG90YWwgZGUgbGEgc3VwZXJm" +
+            "aWNpZSBkZSBuaXZlbCAvIHBsb21hZGEsIGNvbiBsYSBncmF2ZWRhZCBsb2NhbCBnIFwobm8gbGEgRykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1NDYgVGQg" +
+            "KHVuaXZlcnNhbFwpKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNTI3IFRkIChDb25zdGFudGVzIHF1ZSBjYWVuIGVuIGVsIHRlc3QgXChjb21wZW5kaW9cKSkg" +
+            "VGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1MTQgVGQgKC0gRyA9IDYsNjcytzEwXi0xMSBtsyBrZ14tMSBzXi0yOyBHTSA9IDM5ODYwMCw1tzEwXjkgbbMvc7I7" +
+            "IHcgPSA3LDI5MjExNbcxMF4tNSByYWQvcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1MDEgVGQgKC0gYSA9IDYzNzgxMzcgbTsgZiA9IDEvMjk4LDI1NzIg" +
+            "XChHUlM4MFwpOyBKMiB+IDEsMDgyNjO3MTBeLTM7IGTtYSBzaWTpcmVvID0gODYxNjQsMTAgcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA0ODggVGQgKC0g" +
+            "MSBtZ2FsID0gMTBeLTUgbS9zsjsgMSBF9nR29nMgXChFXCkgPSAxMF4tOSBzXi0yOyBFcmF083N0ZW5lczogNTAwMCBlc3RhZGlvcyDXIDE1Nyw1IG0sIOFu" +
+            "Z3VsbyAxLzUwIGRlKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDQ3NSBUZCAoY+1yY3VsbyAtPiBSIH4gNjI2NyBrbSBcKC0yICVcKSkgVGogRVQKQlQgL0Yy" +
+            "IDExIFRmIDUwIDQ1NiBUZCAoRGF0dW1zKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDQ0MyBUZCAoLSBFRDUwIFwoSGF5Zm9yZCwgYSA9IDYzNzgzODggbSwg" +
+            "ZiA9IDEvMjk3LCBQb3RzZGFtL0FsaWNhbnRlL0dyZWVud2ljaFwpOyBFVFJTODkgeSBXR1M4NCBcKGdlb2PpbnRyaWNvcywpIFRqIEVUCkJUIC9GMSA5LjUg" +
+            "VGYgNjAgNDMwIFRkIChHTlNTXCkpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAw" +
+            "IG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjE4IDAwMDAwIG4gCjAwMDAwMDAzMjAgMDAwMDAgbiAKMDAwMDAw" +
+            "MDQ1NiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDcgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjI3NDUKJSVFT0YK"
+    },
+    {
+        tema: "Tema A · Historia de la astronomía",
+        tipo: "Resumen teórico",
+        titulo: "Resumen del Tema A: Historia de la astronomía",
+        descripcion: "Cronología de la astronomía desde la antigüedad hasta el siglo XX, atribuciones clave, observatorios y trampas V/F habituales",
+        archivo: "resumen-tema-a-historia.pdf",
+        pdf: "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9L" +
+            "aWRzIFs1IDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNh" +
+            "IC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hl" +
+            "bHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01l" +
+            "ZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+Pgpl" +
+            "bmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDI2MDMgPj4Kc3RyZWFtCkJUIC9GMiAxNSBUZiA1MCA3ODIgVGQgKFJlc3VtZW4gZGVsIFRlbWEgQTogSGlzdG9y" +
+            "aWEgZGUgbGEgYXN0cm9ub23tYSkgVGogRVQKQlQgL0YyIDExIFRmIDUwIDc1MyBUZCAoQW50aWf8ZWRhZCkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA3NDAg" +
+            "VGQgKC0gQmFiaWxvbmlhIHkgRWdpcHRvOiByZWdpc3Ryb3Mgc2lzdGVt4XRpY29zOyBjYWxlbmRhcmlvIGVnaXBjaW8gcG9yIFNpcmlvKSBUaiBFVApCVCAv" +
+            "RjEgOS41IFRmIDYwIDcyNyBUZCAoLSBBcmlzdGFyY28gZGUgU2Ftb3MgXChzLiBJSUkgYS5DLlwpOiBoZWxpb2NlbnRyaXNtbyB0ZW1wcmFubykgVGogRVQK" +
+            "QlQgL0YxIDkuNSBUZiA2MCA3MTQgVGQgKC0gRXJhdPNzdGVuZXMgXCgyNzYtMTk1IGEuQy5cKTogcmFkaW8gdGVycmVzdHJlIH4gNjI2NyBrbSBcKDIgJSBw" +
+            "b3IgZGVmZWN0b1wpKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDcwMSBUZCAoLSBIaXBhcmNvIFwocy4gSUkgYS5DLlwpOiBwcmVjZXNp824gZGUgbG9zIGVx" +
+            "dWlub2NjaW9zIHkgcHJpbWVyIGNhdOFsb2dvIGVzdGVsYXIpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNjg4IFRkICgtIFB0b2xvbWVvIFwocy4gSUkgZC5D" +
+            "LlwpOiBBbG1hZ2VzdG8sIGdlb2NlbnRyaXNtbyBjb24gZXBpY2ljbG9zKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNjY5IFRkIChFZGFkIE1vZGVybmEpIFRq" +
+            "IEVUCkJUIC9GMSA5LjUgVGYgNjAgNjU2IFRkICgtIENvcOlybmljbyBcKDE0NzMtMTU0M1wpOiBEZSByZXZvbHV0aW9uaWJ1cyAxNTQzLCBoZWxpb2NlbnRy" +
+            "aXNtbyBjb24g83JiaXRhcyBjaXJjdWxhcmVzKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDY0MyBUZCAoLSBUeWNobyBCcmFoZSBcKDE1NDYtMTYwMVwpOiBk" +
+            "YXRvcyBwcmVjaXNvcyBzaW4gdGVsZXNjb3BpbykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2MzAgVGQgKC0gS2VwbGVyIFwoMTU3MS0xNjMwXCk6IHRyZXMg" +
+            "bGV5ZXMsIPNyYml0YXMgZWztcHRpY2FzIFwoZm9jbyBlbiBlbCBTb2wsIOFyZWFzIGlndWFsZXMsIFSyID8gYbNcKSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2" +
+            "MCA2MTcgVGQgKC0gR2FsaWxlbyBcKDE1NjQtMTY0MlwpOiBTaWRlcmV1cyBOdW5jaXVzIDE2MTAgXChsdW5hcyBkZSBK+nBpdGVyLCBmYXNlcyBkZSBWZW51" +
+            "cywgbWFuY2hhc1wpLCBhYmp1cmFjafNuKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDYwNCBUZCAoMTYzMzsgcmVmcmFjdG9yKSBUaiBFVApCVCAvRjEgOS41" +
+            "IFRmIDYwIDU5MSBUZCAoLSBOZXd0b24gXCgxNjQzLTE3MjdcKTogUHJpbmNpcGlhIDE2ODcsIGdyYXZpdGFjafNuIHVuaXZlcnNhbCwgcmVmbGVjdG9yOyBl" +
+            "eHBsaWNhIGxhcyBsZXllcyBkZSBLZXBsZXIsIGxhKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDU3OCBUZCAocHJlY2VzafNuIFwoMjYwMDAgYVwpIHkgbGFz" +
+            "IG1hcmVhcykgVGogRVQKQlQgL0YyIDExIFRmIDUwIDU1OSBUZCAoT2JzZXJ2YXRvcmlvcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1NDYgVGQgKC0gUGFy" +
+            "7XMgMTY3MSBcKHByaW1lcm8gZGUgbGEgZXJhIHRlbGVzY/NwaWNhOyBDYXNzaW5pXCkgPiBHcmVlbndpY2ggMTY3NSBcKEZsYW1zdGVlZCwgSGFsbGV5XCkg" +
+            "PiBD4WRpei9TYW4pIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNTMzIFRkIChGZXJuYW5kbyAxNzUzIFwocHJpbWVybyBkZSBFc3Bh8WFcKSkgVGogRVQKQlQg" +
+            "L0YyIDExIFRmIDUwIDUxNCBUZCAoU2lnbG9zIFhWSUlJLVhYKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDUwMSBUZCAoLSAxNzgxIFVyYW5vIFwoSGVyc2No" +
+            "ZWw7IG5vbWJyZSBkZSBCb2RlXCkgtyAxODAxIENlcmVzIFwoUGlhenppLCDzcmJpdGEgZGUgR2F1c3NcKSC3IDE4MTQgRnJhdW5ob2ZlciC3IDE4MjYpIFRq" +
+            "IEVUCkJUIC9GMSA5LjUgVGYgNjAgNDg4IFRkIChPbGJlcnMpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNDc1IFRkICgtIDE4MzggcGFyYWxhamUgQmVzc2Vs" +
+            "IFwoNjEgQ3lnbmlcKSC3IDE4MzkgU3RydXZlIFwoVmVnYVwpILcgMTg0MiBEb3BwbGVyILcgMTg0NiBOZXB0dW5vIFwoQWRhbXMvTGUgVmVycmllcikgVGog" +
+            "RVQKQlQgL0YxIDkuNSBUZiA2MCA0NjIgVGQgKHByZWRpamVyb247IEdhbGxlIG9ic2VydvNcKSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA0NDkgVGQgKC0g" +
+            "MTY3NiBS+G1lcjogdmVsb2NpZGFkIGRlIGxhIGx1eiBcKHNhdOlsaXRlcyBkZSBK+nBpdGVyXCk7IDE3MjkgQnJhZGxleTogYWJlcnJhY2nzbjsgMTc0Mjog" +
+            "bnV0YWNp824pIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNDM2IFRkICgtIFNpZ2xvIFhYOiBMZWF2aXR0IFwoQ2VmZWlkYXNcKSwgSHViYmxlIFwoZ2FsYXhp" +
+            "YXMgeSBleHBhbnNp825cKSwgUGx1dPNuIDE5MzApIFRqIEVUCkJUIC9GMiAxMSBUZiA1MCA0MTcgVGQgKFRyYW1wYXMgVi9GKSBUaiBFVApCVCAvRjEgOS41" +
+            "IFRmIDYwIDQwNCBUZCAoLSBIdXlnZW5zID0gZm9ybWEgZGVsIGFuaWxsbyBkZSBTYXR1cm5vOyBNYXh3ZWxsID0gbmF0dXJhbGV6YSC3IEhhbGxleSA9IGNh" +
+            "dOFsb2dvIGF1c3RyYWwgtyBFdWRveG8gPSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCAzOTEgVGQgKGVzZmVyYXMgaG9tb2PpbnRyaWNhcyC3IGVjbGlwc2Ug" +
+            "dG90YWwgZGUgU29sID0gbHVuYSBudWV2YSkgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUg" +
+            "MDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyMTggMDAwMDAgbiAKMDAwMDAwMDMyMCAwMDAwMCBuIAow" +
+            "MDAwMDAwNDU2IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNyAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKMzExMAolJUVPRgo="
+    },
+    {
+        tema: "Tema B · El Sistema Solar",
+        tipo: "Resumen teórico",
+        titulo: "Resumen del Tema B: El Sistema Solar",
+        descripcion: "Datos del Sol, la Tierra y la Luna, movimientos, tipos de año y mes, fases lunares, eclipses, nodos y ciclo de Saros",
+        archivo: "resumen-tema-b-sistema-solar.pdf",
+        pdf: "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9L" +
+            "aWRzIFs1IDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNh" +
+            "IC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hl" +
+            "bHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01l" +
+            "ZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+Pgpl" +
+            "bmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDE5MjcgPj4Kc3RyZWFtCkJUIC9GMiAxNSBUZiA1MCA3ODIgVGQgKFJlc3VtZW4gZGVsIFRlbWEgQjogRWwgU2lz" +
+            "dGVtYSBTb2xhcikgVGogRVQKQlQgL0YyIDExIFRmIDUwIDc1MyBUZCAoRWwgU29sKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDc0MCBUZCAoLSBFc3RyZWxs" +
+            "YSBjZW50cmFsOyAxIFVBIH4gMTUwIG1pbGxvbmVzIGRlIGttOyBzdSBsdXogdGFyZGEgOCBtaW4gZW4gbGxlZ2FyOyB0ZW1wZXJhdHVyYSBzdXBlcmZpY2lh" +
+            "bCB+KSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDcyNyBUZCAoNjAwMCBLKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNzA4IFRkIChMYSBUaWVycmEpIFRqIEVU" +
+            "CkJUIC9GMSA5LjUgVGYgNjAgNjk1IFRkICgtIFJvdGFjafNuIFwoZO1hXCkgeSB0cmFzbGFjafNuIFwoYfFvXCk7IHByZWNlc2nzbiBkZWwgZWplIFwoY2lj" +
+            "bG8gMjYwMDAgYfFvc1wpKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDY4MiBUZCAoLSBB8W8gdHLzcGljbyB+IDM2NSwyNDIyIGQ7IGHxbyBzaWTpcmVvIH4g" +
+            "MzY1LDI1NjQgZCkgVGogRVQKQlQgL0YyIDExIFRmIDUwIDY2MyBUZCAoTGEgTHVuYSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2NTAgVGQgKC0g03JiaXRh" +
+            "IGVs7XB0aWNhIGluY2xpbmFkYSA1sDgnNDMiIHNvYnJlIGxhIGVjbO1wdGljYTsgbm9kb3MgYXNjZW5kZW50ZSB5IGRlc2NlbmRlbnRlOyBsYSBs7W5lYSBk" +
+            "ZSBsb3MpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNjM3IFRkIChub2RvcyByZXRyb2dyYWRhIFwofiAxOCw2IGHxb3NcKSkgVGogRVQKQlQgL0YxIDkuNSBU" +
+            "ZiA2MCA2MjQgVGQgKC0gTWVzIHNpZOlyZW8gPSAyNywzMjIgZDsgbWVzIHNpbvNkaWNvID0gMjksNTMwNiBkIFwoMS9TID0gMS8yNywzMjIgLSAxLzM2NSwy" +
+            "NTZcKSkgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA2MTEgVGQgKC0gRmFzZXM6IG51ZXZhLCBjdWFydG8gY3JlY2llbnRlLCBsbGVuYSwgY3VhcnRvIG1lbmd1" +
+            "YW50ZTsgY2FkYSB1bmEgfiAxLzQgZGUgbHVuYWNp824gXCh1bm9zIDcsNCBkXCkgLT4pIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNTk4IFRkIChvcmlnZW4g" +
+            "ZGUgbGEgc2VtYW5hKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNTc5IFRkIChFY2xpcHNlcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1NjYgVGQgKC0gRGUg" +
+            "U29sOiBzb2xvIGVuIGx1bmEgbnVldmEgeSBjb24gbGEgTHVuYSBjZXJjYSBkZSB1biBub2RvOyBkZSBMdW5hOiBzb2xvIGVuIGxsZW5hLCBkZW50cm8gZGVs" +
+            "IGNvbm8gZGUpIFRqIEVUCkJUIC9GMSA5LjUgVGYgNjAgNTUzIFRkIChzb21icmEgdGVycmVzdHJlKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDU0MCBUZCAo" +
+            "LSBDaWNsbyBkZSBTYXJvczogMTggYfFvcyAxMSBk7WFzIFwoMjIzIGx1bmFjaW9uZXNcKSAtPiBlY2xpcHNlcyBzaW1pbGFyZXMgXChlai46IDExLTA4LTE5" +
+            "OTkgLT4gMjEtMDgtMjAxN1wpKSBUaiBFVApCVCAvRjIgMTEgVGYgNTAgNTIxIFRkIChQbGFuZXRhcykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA1MDggVGQg" +
+            "KC0gTGV5ZXMgZGUgS2VwbGVyOiDzcmJpdGFzIGVs7XB0aWNhcyBjb24gZWwgU29sIGVuIHVuIGZvY287IHJhZGlvcyB2ZWN0b3JlcyBiYXJyZW4g4XJlYXMg" +
+            "aWd1YWxlczsgVLIgPyBhsykgVGogRVQKQlQgL0YxIDkuNSBUZiA2MCA0OTUgVGQgKC0gUGVyaW9kbyBzaWTpcmVvIFwocmVzcGVjdG8gYSBsYXMgZXN0cmVs" +
+            "bGFzXCkgeSBzaW7zZGljbyBcKHJlc3BlY3RvIGFsIFNvbCB2aXN0byBkZXNkZSBsYSBUaWVycmFcKTsgcGxhbmV0YXMpIFRqIEVUCkJUIC9GMSA5LjUgVGYg" +
+            "NjAgNDgyIFRkIChpbnRlcmlvcmVzIFwoTWVyY3VyaW8sIFZlbnVzXCkgeSBleHRlcmlvcmVzKSBUaiBFVApCVCAvRjEgOS41IFRmIDYwIDQ2OSBUZCAoLSBN" +
+            "b3ZpbWllbnRvcyBhcGFyZW50ZXM6IHJldHJvZ3JhZGFjaW9uZXMgZGUgbG9zIGV4dGVyaW9yZXMgZW4gb3Bvc2ljafNuKSBUaiBFVAplbmRzdHJlYW0KZW5k" +
+            "b2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAg" +
+            "biAKMDAwMDAwMDIxOCAwMDAwMCBuIAowMDAwMDAwMzIwIDAwMDAwIG4gCjAwMDAwMDA0NTYgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA3IC9Sb290IDEg" +
+            "MCBSID4+CnN0YXJ0eHJlZgoyNDM0CiUlRU9GCg=="
+    }
+);
 
 // ── V5: las dos tareas de diagrama del control del campus virtual ────────
 // Ese control es el mismo examen que el Control A (28 test idénticos, sin
@@ -13712,14 +14325,6 @@ ERRATAS.push(
         dice: "Que en J = -(Wxx+Wyy)/(2g) y en K la g del denominador es «la constante de gravitación universal».",
         debeDecir: "Es el valor de la gravedad en el punto (m/s²). La constante de gravitación es G = 6,672×10⁻¹¹ m³ kg⁻¹ s⁻².",
         comentario: "Misma errata que el solucionario antiguo de cuestiones: con G las fórmulas no tendrían unidades de curvatura. Doctrina correcta en Torge y en Heiskanen-Moritz: J es la curvatura media de la superficie de nivel y K la curvatura total de la línea de la plomada, ambas con la gravedad local."
-    },
-    {
-        tema: "Tema 5 · Geodesia",
-        tipo: "errata",
-        donde: "Nuevo solucionario de cuestiones del tema 5, cuestión sobre Eratóstenes",
-        dice: "Que con una distancia Alejandría-Siena de unos 800 km sale un radio terrestre de 6370 km.",
-        debeDecir: "5000 estadios × 157,5 m = 787,5 km; como el ángulo es 1/50 de círculo, R = 50·787,5/(2π) ≈ 6267 km, un 2 % por debajo de 6371 km.",
-        comentario: "6370 km es prácticamente el valor real; la medida de Eratóstenes quedó un 2 % por debajo (6267 km). Mezclar la distancia redondeada con el radio real es justo el tipo de trampa numérica que el profesor usa para desplazar la clave."
     },
     {
         tema: "Tema 5 · Geodesia",
