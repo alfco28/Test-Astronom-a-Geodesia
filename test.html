@@ -16,7 +16,7 @@
 
  Cómo usarlo (sustituir el contenido de ejemplo)
      1.  Abre este archivo con un editor de texto y busca el bloque
-         marcado como «BANCO DE PREGUNTAS — EDITA SOLO ESTA PARTE»,
+         marcado como «BANCO DE PREGUNTAS - EDITA SOLO ESTA PARTE»,
          al principio del script (dentro de la etiqueta script).
      2.  Cambia ASIGNATURA, SUBTITULO (que debe listar los TEMAS que
          contiene el test), FAVICON, NOMBRES_GRUPOS, BANCO, FICHAS,
@@ -1446,7 +1446,7 @@
 "use strict";
 
 // ╔══════════════════════════════════════════════════════════════════╗
-// ║      BANCO DE PREGUNTAS — EDITA SOLO ESTA PARTE                   ║
+// ║      BANCO DE PREGUNTAS - EDITA SOLO ESTA PARTE                   ║
 // ╚══════════════════════════════════════════════════════════════════╝
 //
 // ────────────────────────────────────────────────────────────────────
@@ -1604,7 +1604,7 @@
 const ASIGNATURA = "Astronomía y Geodesia";
 // Subtítulo de la cabecera: debe LISTAR LOS TEMAS que contiene el
 // test, para saber de un vistazo qué abarca.
-const SUBTITULO = "Tema A · Historia de la astronomía · Tema B · El Sistema Solar · Tema C · Las estrellas · Tema 4 · La medida del tiempo · Tema 5 · Geodesia";
+const SUBTITULO = "Tema 0 · Introducción · Tema 1 · Trigonometría esférica · Tema 2 · Sistemas de coordenadas · Tema 3 · Movimiento diurno · Tema 4 · La medida del tiempo · Tema 5 · Geodesia · Tema A · Historia de la astronomía · Tema B · El Sistema Solar · Tema C · Las estrellas";
 
 // Emoji característico de la asignatura: se usa como favicon (el icono
 // de la pestaña del navegador). Elige UN emoji que represente el
@@ -1630,12 +1630,1201 @@ const NOMBRES_GRUPOS = {
     "T5-test-3": "T5 · Test III",
     "T5-compendio": "T5 · Compendio (Torge y Heiskanen-Moritz)",
     "T5-apuntes": "T5 · Apuntes complementarios",
-    "T5-otras": "T5 · Otras preguntas"
+    "T5-otras": "T5 · Otras preguntas",
+    "T0-teoria": "T0 · Teoría",
+    "T0-otras": "T0 · Otras preguntas",
+    "T1-control": "T1 · Control",
+    "T1-teoria": "T1 · Teoría",
+    "T1-problemas": "T1 · Problemas",
+    "T1-otras": "T1 · Otras preguntas",
+    "T2-teoria": "T2 · Teoría",
+    "T2-problemas": "T2 · Problemas",
+    "T2-otras": "T2 · Otras preguntas",
+    "T3-teoria": "T3 · Teoría",
+    "T3-problemas": "T3 · Problemas",
+    "T3-otras": "T3 · Otras preguntas"
 };
 
 
 // ── Banco de preguntas de ejemplo ─────────────────────────────────────
 const BANCO = {
+    "Tema 0 · Introducción": {
+        "T0-teoria": [
+            {
+                "pregunta": "Un sistema de coordenadas celestes queda definido, además del origen, por...",
+                "opciones": [
+                    "El plano fundamental, el punto fundamental y el sentido de medida de ángulos",
+                    "Únicamente el plano del ecuador y el eje de rotación terrestre",
+                    "Solo el punto fundamental, pues el plano se sobreentiende siempre",
+                    "El catálogo estelar de referencia y la época de observación únicamente"
+                ],
+                "correcta": 0,
+                "explicacion": "La definición completa consta de cinco ingredientes: origen O, plano fundamental (que da el círculo máximo fundamental, el eje fundamental, sus polos y los círculos secundarios), punto fundamental C sobre el círculo fundamental y sentido de medida (directo o retrógrado)."
+            },
+            {
+                "pregunta": "Según el origen elegido para la esfera celeste, ¿qué sistemas de representación se obtienen?",
+                "opciones": [
+                    "Topocéntrico, geocéntrico, heliocéntrico y planetocéntrico",
+                    "Horizontal, vertical, ecuatorial y polar únicamente",
+                    "Eclíptico, galáctico, ecuatorial y azimutal únicamente",
+                    "Sidéreo, solar, atómico y dinámico babaricéntrico"
+                ],
+                "correcta": 0,
+                "explicacion": "El origen puede ser el lugar de observación (topocéntrico), el centro de la Tierra (geocéntrico), el centro del Sol (heliocéntrico) u otro planeta (planetocéntrico)."
+            },
+            {
+                "pregunta": "La paralaje de un astro es...",
+                "opciones": [
+                    "El cambio aparente de posición al cambiar el origen del sistema de referencia",
+                    "La oscilación periódica del polo celeste debida a la Luna y el Sol",
+                    "La elevación aparente del astro causada por la atmósfera terrestre",
+                    "El desplazamiento secular del astro por su velocidad real en el espacio"
+                ],
+                "correcta": 0,
+                "explicacion": "La paralaje es el cambio en el origen del sistema de referencia: al pasar de coordenadas geocéntricas a topocéntricas la dirección del astro varía, y la corrección usa la paralaje horizontal elipsódica P, la latitud geocéntrica y la hora sidérea."
+            },
+            {
+                "pregunta": "La precesión de los equinoccios consiste fundamentalmente en...",
+                "opciones": [
+                    "El retroceso del punto Aries sobre la eclíptica, que varía las coordenadas de las estrellas",
+                    "La refracción de la luz estelar al atravesar la atmósfera terrestre",
+                    "El desplazamiento aparente máximo de 20,5 segundos de arco por la órbita terrestre",
+                    "El movimiento propio secular de las estrellas en la esfera celeste"
+                ],
+                "correcta": 0,
+                "explicacion": "Por la precesión general, el punto Aries retrocede unos 50 segundos de arco por año sobre la eclíptica y las coordenadas absolutas (α, δ) y eclípticas (λ, β) de las estrellas varían con el tiempo según las fórmulas dα y dδ."
+            },
+            {
+                "pregunta": "La nutación del polo celeste es...",
+                "opciones": [
+                    "Una oscilación periódica alrededor de la posición media dada por la precesión",
+                    "El cambio de origen de coordenadas de geocéntrico a topocéntrico",
+                    "La desviación de la luz debida al movimiento de traslación de la Tierra",
+                    "El arrastre secular del eje terrestre hacia una nueva dirección fija"
+                ],
+                "correcta": 0,
+                "explicacion": "La nutación superpone a la precesión una oscilación periódica (componente principal de unos 9,2 segundos de arco con período de 18,6 años) causada por la atracción luni-solar sobre el abultamiento ecuatorial terrestre."
+            },
+            {
+                "pregunta": "La refracción atmosférica sobre un astro observado afecta a su posición aparente...",
+                "opciones": [
+                    "Elevando siempre su altura, con efecto máximo en el horizonte y nulo en el cénit",
+                    "Disminuyendo siempre su altura, con efecto máximo en el cénit",
+                    "Desplazándolo lateralmente hacia el este por la rotación terrestre",
+                    "Aumentando su brillo aparente sin cambiar su altura aparente"
+                ],
+                "correcta": 0,
+                "explicacion": "La atmósfera curva los rayos de luz y el astro se ve más alto de lo que está: la refracción es nula en el cénit y máxima en el horizonte (unos 34 minutos de arco). Para distancias cenitales entre 45° y 75° se usan las fórmulas de Laplace o de Bradley."
+            },
+            {
+                "pregunta": "La aberración anual de la luz produce un desplazamiento aparente máximo de la estrella de...",
+                "opciones": [
+                    "Unos 20,5 segundos de arco (20,492 segundos)",
+                    "Unos 0,5 segundos de arco por año de paralaje",
+                    "Unos 50 segundos de arco por año de precesión",
+                    "Unos 9,2 segundos de arco con período de 18,6 años"
+                ],
+                "correcta": 0,
+                "explicacion": "La aberración anual, debida a la velocidad orbital de la Tierra (unos 30 km/s), desplaza la posición aparente hasta 20,492 segundos de arco (constante de aberración). La diurna, debida a la rotación, es mucho menor."
+            },
+            {
+                "pregunta": "El ICRS (International Celestial Reference System) es...",
+                "opciones": [
+                    "El sistema fundamental realizado con coordenadas de radiofuentes extragalácticas por VLBI",
+                    "El sistema horizontal local definido por la plomada del lugar de observación",
+                    "El sistema eclíptico referido al plano de la órbita terrestre alrededor del Sol",
+                    "El sistema galáctico cuyo origen es el centro de masas de la Vía Láctea"
+                ],
+                "correcta": 0,
+                "explicacion": "El ICRS es el sistema fundamental de referencia celeste: su origen está en el baricentro del sistema solar y sus ejes se materializan por las coordenadas ecuatoriales de radiofuentes extragalácticas observadas por interferometría de muy larga base (VLBI)."
+            },
+            {
+                "pregunta": "El geoide se define como...",
+                "opciones": [
+                    "La superficie equipotencial del campo de gravedad terrestre que coincide con el nivel medio del mar",
+                    "El elipsoide de dos ejes que mejor se ajusta a la forma global de la Tierra",
+                    "La superficie cilíndrica desarrollable usada en la proyección de Mercator",
+                    "El plano tangente a la Tierra en el punto fundamental del datum"
+                ],
+                "correcta": 0,
+                "explicacion": "El geoide es la superficie W = V + Φ = constante del potencial de gravedad (potencial gravitatorio V más potencial centrífugo Φ), definida por Gauss; en los océanos coincide aproximadamente con el nivel medio del mar."
+            },
+            {
+                "pregunta": "En el Datum de la Península Ibérica (European Datum 1950, ED50) se utiliza...",
+                "opciones": [
+                    "El elipsoide de Hayford, el origen en Potsdam y la cota cero en el nivel del mar de Alicante",
+                    "El elipsoide GRS80, el origen en Greenwich y la cota cero en el nivel del mar de Santander",
+                    "El elipsoide de Krassowsky, el origen en París y la cota cero en el Mediterráneo de Marsella",
+                    "El elipsoide WGS84, el origen en Greenwich y la cota cero media de todos los mares"
+                ],
+                "correcta": 0,
+                "explicacion": "El ED50 usa el elipsoide internacional de Hayford (a = 6378388 m, f = 1/297), con punto fundamental en Potsdam, cota ortométrica cero en el nivel medio del mar de Alicante y longitudes referidas al meridiano de Greenwich."
+            },
+            {
+                "pregunta": "Una proyección cartográfica conforme es aquella que...",
+                "opciones": [
+                    "Conserva los ángulos y las formas locales, a costa de deformar las superficies",
+                    "Conserva las superficies iguales entre mapa y terreno en todas las zonas",
+                    "Proyecta la Tierra sobre un cilindro developable tangente al ecuador",
+                    "Traslada los puntos sobre una superficie cónica secante a dos paralelos"
+                ],
+                "correcta": 0,
+                "explicacion": "En una proyección conforme las deformaciones son las mismas en todas direcciones en cada punto, de modo que los ángulos se conservan y las figuras pequeñas guardan su forma. No puede ser a la vez conforme y equivalente salvo casos triviales."
+            }
+        ],
+        "T0-otras": [
+            {
+                "pregunta": "El Tiempo Universal (TU) se define como...",
+                "opciones": [
+                    "El tiempo solar medio referido al meridiano de Greenwich",
+                    "El tiempo atómico internacional basado en el cesio 133",
+                    "El tiempo sidéreo local del observatorio de Greenwich",
+                    "El tiempo dinámico usado en las efemérides del sistema solar"
+                ],
+                "correcta": 0,
+                "explicacion": "El TU es el tiempo solar medio en Greenwich. Las escalas de tiempo astronómicas se clasifican en rotacionales (ligadas a la rotación terrestre, como el TU), de traslación y físicas (como el tiempo atómico TAI, basado en la transición hiperfina del cesio 133)."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "En el proceso de obtención de coordenadas precisas de un astro, la posición pasa sucesivamente de instrumental (topocéntrica) a aparente (geocéntrica), de aparente a verdadera (heliocéntrica) y de verdadera a media.",
+                "correcta": 0,
+                "explicacion": "Esa es la cadena estándar: se corrige la paralaje (topocéntrico a geocéntrico), la aberración y la luz del tiempo (a heliocéntrico) y la precesión y nutación (a posición media de la época)."
+            },
+            {
+                "pregunta": "Para la medida precisa de coordenadas por tránsito meridiano se emplean...",
+                "opciones": [
+                    "Círculos meridianos y astrolabios impersonales",
+                    "Telescopios espaciales en órbita heliosíncrona únicamente",
+                    "Relojes de sol de horas babilónicas y cuadrantes murales",
+                    "Cámaras fotográficas de gran campo con placas de vidrio"
+                ],
+                "correcta": 0,
+                "explicacion": "Los círculos meridianos y los astrolabios impersonales (de Danjon o de prisma) permiten determinar el instante de paso del astro por el meridiano y su distancia cenital con gran precisión."
+            },
+            {
+                "pregunta": "La proyección cartográfica UTM es...",
+                "opciones": [
+                    "Una proyección cilíndrica transversa conforme dividida en husos de 6 grados de longitud",
+                    "Una proyección cónica conforme con dos paralelos estándar fijos",
+                    "Una proyección azimutal equivalente centrada en cada polo terrestre",
+                    "Una proyección poliédrica sobre caras de un icosaedro geodésico"
+                ],
+                "correcta": 0,
+                "explicacion": "La UTM (Universal Transverse Mercator) es conforme, cilíndrica y transversa (el cilindro es tangente a un meridiano central), y el mapa se organiza en husos de 6° de longitud con falsencias para limitar la distorsión."
+            }
+        ]
+    },
+    "Tema 1 · Trigonometría esférica": {
+        "T1-control": [
+            {
+                "pregunta": "En el problema del control consistente en calcular los elementos de un triángulo esférico ABC del que se conocen el lado a, el arco perpendicular p y la mediana m trazados desde el vértice A, el procedimiento consiste en...",
+                "opciones": [
+                    "Descomponer el triángulo en triángulos rectángulos trazando la mediana y el arco perpendicular, y aplicar el pentágono de Neper",
+                    "Aplicar directamente las tres fórmulas de Bessel al triángulo completo sin descomponerlo",
+                    "Sustituir el triángulo por su polar y resolver el plano con trigonometría plana",
+                    "Usar únicamente las analogías de Gauss-Delambre sobre el triángulo entero"
+                ],
+                "correcta": 0,
+                "explicacion": "Con a, p y m se traza la mediana y el perpendicular desde A, quedando dos triángulos rectángulos; sobre ellos se aplican las reglas de Neper (cos A₁ = cot m · tg p, sen p = sen m · sen D₁, etc.) para obtener los ángulos y lados pedidos. Es el método del perpendículo."
+            },
+            {
+                "pregunta": "En el problema de los dos buques cuyas derrotas ortodrómicas se encuentran al pasar por el meridiano 10°E, el enunciado advierte que es imprescindible utilizar...",
+                "opciones": [
+                    "Las analogías de Gauss-Delambre y de Neper en lugar de las fórmulas de Bessel",
+                    "Las fórmulas de las cuatro partes de Cagnoli en lugar de las de Borda",
+                    "El teorema del coseno únicamente, sin ninguna analogía",
+                    "Las fórmulas diferenciales, pues el triángulo es muy pequeño"
+                ],
+                "correcta": 0,
+                "explicacion": "El enunciado resta 2 puntos si no se usan las analogías de Gauss-Delambre y de Neper: con los rumbos conocidos en A y B el triángulo del polo tiene dos ángulos y el lado comprendido, caso que resuelven directamente dichas analogías."
+            },
+            {
+                "pregunta": "En ese problema de los dos buques, los datos del triángulo esférico con vértice en el polo norte son...",
+                "opciones": [
+                    "Ángulos P_A = 90° - ψ_A y P_B = 90° - ψ_B, y lado P = λ_A + λ_B, siendo ψ los rumbos",
+                    "Ángulos iguales a los propios rumbos ψ_A y ψ_B, y lado P = 90° - φ",
+                    "Lados iguales a las colatitudes de A y B, y ángulo en el polo igual al rumbo de A",
+                    "Ángulos P_A = ψ_A y P_B = ψ_B, y lado P igual a la suma de latitudes"
+                ],
+                "correcta": 0,
+                "explicacion": "El ángulo en el polo entre los meridianos de A y B es la diferencia de longitudes P = λ_A + λ_B, y los ángulos en A y B son los suplementos de los rumbos: P_A = 90° - ψ_A y P_B = 90° - ψ_B."
+            },
+            {
+                "pregunta": "En el problema de la regata entre Plymouth y Ciudad del Cabo, una derrota que corta el Ecuador a 1800 millas a poniente del punto de la ortodrómica equivale, en arco de círculo máximo, a...",
+                "opciones": [
+                    "Unos 30 grados de arco",
+                    "Unos 18 grados de arco",
+                    "Unos 45 grados de arco",
+                    "Unos 60 grados de arco"
+                ],
+                "correcta": 0,
+                "explicacion": "Una milla náutica equivale a un minuto de arco de círculo máximo (1′ ≈ 1852 m), así que 1800 millas son 1800′ = 30° de arco sobre el Ecuador."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Para determinar el rumbo que debe adoptar el yate desde el punto de cruce del Ecuador hasta Ciudad del Cabo, la resolución utiliza un triángulo esférico rectángulo y las reglas del pentágono de Neper.",
+                "correcta": 0,
+                "explicacion": "Con la latitud del punto de cruce y el ángulo en Ciudad del Cabo se forma un triángulo rectángulo en el que sen(AD) = tg φ_C · cot Â, de donde sale el rumbo final (90° + Â en este caso)."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "En el problema del buque que zarpa de (46°N, 34°E) a 20 nudos y cruza el Ecuador, al ser la velocidad constante el arco recorrido sobre el círculo máximo es proporcional al tiempo transcurrido.",
+                "correcta": 0,
+                "explicacion": "Arco lineal = velocidad × tiempo (aquí, de 9h del día 11 a 14h del día 14 son 77 h, es decir 1540 millas = 25°40′ de arco), y ese arco se pasa a ángulo central con 1′ = 1 milla."
+            }
+        ],
+        "T1-teoria": [
+            {
+                "tipo": "vf",
+                "pregunta": "Tres planos que concurren en un punto sin pasar por una misma recta dividen el espacio en ocho triedros.",
+                "correcta": 0,
+                "explicacion": "Cada terna de planos en posición general genera 2³ = 8 triedros, uno en cada octante que definen."
+            },
+            {
+                "pregunta": "En todo triedro, la suma de sus tres caras es...",
+                "opciones": [
+                    "Menor que cuatro rectos (360 grados)",
+                    "Exactamente igual a cuatro rectos",
+                    "Mayor que cuatro rectos pero menor que seis",
+                    "Siempre mayor que seis rectos (540 grados)"
+                ],
+                "correcta": 0,
+                "explicacion": "Teorema del triedro: cada cara es menor que la suma de las otras dos, y la suma de las tres caras es menor que 4 rectos (360°). Por tanto, la suma de los diedros está comprendida entre 2 y 6 rectos."
+            },
+            {
+                "pregunta": "El triedro polar de un triedro dado tiene por caras...",
+                "opciones": [
+                    "Los suplementos de los diedros del triedro original",
+                    "Los mismos ángulos que las caras del triedro original",
+                    "Los complementos de las caras del triedro original",
+                    "Los diedros exactamente iguales a los del triedro original"
+                ],
+                "correcta": 0,
+                "explicacion": "Si a′, b′, c′ son perpendiculares a las caras del triedro T(abc), las caras del triedro polar T′ son suplementarias de los diedros de T: ángulo(a′b′) + diedro(acb) = 2R. Recíprocamente, T es el polar de T′."
+            },
+            {
+                "pregunta": "Un triángulo esférico trirrectángulo (llamado también octante) se caracteriza por...",
+                "opciones": [
+                    "Tener los tres ángulos rectos y los tres lados iguales a un cuadrante (90 grados)",
+                    "Tener dos ángulos rectos y el lado opuesto también recto",
+                    "Tener los tres lados iguales entre sí pero ángulos agudos",
+                    "Tener un ángulo recto y los otros dos iguales y agudos"
+                ],
+                "correcta": 0,
+                "explicacion": "Trirrectángulo u octante: A = B = C = 90°, y Consequently a = b = c = 90°. Birrectángulo: dos ángulos rectos, y entonces también lo son los lados opuestos."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Dos circunferencias máximas de una esfera se cortan siempre en dos puntos diametralmente opuestos.",
+                "correcta": 0,
+                "explicacion": "Sus planos pasan por el centro de la esfera, así que su intersección es un diámetro; los dos puntos de corte sobre la esfera son antípodas."
+            },
+            {
+                "pregunta": "La distancia esférica entre dos puntos de la esfera es...",
+                "opciones": [
+                    "El menor de los arcos de circunferencia máxima que los une",
+                    "La cuerda rectilínea que une ambos puntos dentro de la esfera",
+                    "El arco de circunferencia menor paralela al ecuador que los une",
+                    "La suma de las latitudes de ambos puntos medida sobre el meridiano"
+                ],
+                "correcta": 0,
+                "explicacion": "Sobre la esfera unidad, la distancia esférica es el ángulo central del menor arco de círculo máximo que une los puntos; si son diametralmente opuestos, vale 180° (una semicircunferencia)."
+            },
+            {
+                "pregunta": "El teorema del coseno en trigonometría esférica, para el lado a opuesto al ángulo A, dice que...",
+                "opciones": [
+                    "cos a = cos b · cos c + sen b · sen c · cos A",
+                    "cos a = cos b · cos c - sen b · sen c · cos A",
+                    "sen a = sen b · cos c + cos b · sen c · cos A",
+                    "cos A = cos B · cos C + sen B · sen C · cos a"
+                ],
+                "correcta": 0,
+                "explicacion": "cos a = cos b cos c + sen b sen c cos A. El signo cambia respecto a la fórmula plana por la curvatura positiva de la esfera. La última opción es la fórmula dual (cos A en función de ángulos y lado a), que también es válida pero con signo cambiado: cos A = -cos B cos C + sen B sen C cos a."
+            },
+            {
+                "pregunta": "El teorema del seno en trigonometría esférica establece que...",
+                "opciones": [
+                    "sen A / sen a = sen B / sen b = sen C / sen c",
+                    "sen A / cos a = sen B / cos b = sen C / cos c",
+                    "sen a / sen A = tan b / tan B = tan c / tan C",
+                    "A / sen a = B / sen b = C / sen c, con ángulos en radianes"
+                ],
+                "correcta": 0,
+                "explicacion": "sen A / sen a = sen B / sen b = sen C / sen c, análogo al plano pero con senos de lados y ángulos."
+            },
+            {
+                "pregunta": "Las analogías de Gauss-Delambre resuelven directamente el caso de triángulo esférico en el que se conocen...",
+                "opciones": [
+                    "Dos ángulos y el lado comprendido, o dos lados y el ángulo comprendido",
+                    "Los tres lados únicamente, sin conocer ningún ángulo",
+                    "Los tres ángulos únicamente, sin conocer ningún lado",
+                    "Un solo lado y los dos ángulos adyacentes a él"
+                ],
+                "correcta": 0,
+                "explicacion": "Las seis analogías de Gauss-Delambre, por ejemplo sen((A+B)/2)/cos(C/2) = cos((b-c)/2)/cos(a/2), permiten pasar de (A, B, c) a los demás elementos, y con las analogías de Neper se obtienen los lados. Son las que exige el control de los dos buques."
+            },
+            {
+                "pregunta": "En el pentágono de Neper para un triángulo esférico rectángulo, la primera regla dice que el coseno de un elemento cualquiera es igual a...",
+                "opciones": [
+                    "El producto de los senos de los dos elementos opuestos",
+                    "El producto de las cotangentes de los dos elementos adyacentes",
+                    "El cociente entre el seno del elemento y la tangente del opuesto",
+                    "La suma de los cosenos de los elementos adyacentes menos uno"
+                ],
+                "correcta": 0,
+                "explicacion": "Regla 1: cos(elemento) = sen(opuesto 1) · sen(opuesto 2). Regla 2: cos(elemento) = cot(adyacente 1) · cot(adyacente 2). Los cinco elementos son los complementos de los catetos, los catetos y el complemento de la hipotenusa."
+            },
+            {
+                "pregunta": "La fórmula de Cagnoli relaciona los seis elementos de un triángulo esférico mediante...",
+                "opciones": [
+                    "sen a · sen b + cos a · cos b · cos C = sen A · sen B - cos A · cos B · cos c",
+                    "sen a · sen b - cos a · cos b · cos C = sen A · sen B + cos A · cos B · cos c",
+                    "cos a · cos b + sen a · sen b · cos C = cos A · cos B + sen A · sen B · cos c",
+                    "sen a + sen b + sen c = sen A + sen B + sen C, siempre"
+                ],
+                "correcta": 0,
+                "explicacion": "La identidad de Cagnoli: sen a sen b + cos a cos b cos C = sen A sen B - cos A cos B cos c, útil para hallar el exceso esférico y el área."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "En todo triángulo esférico, a mayor lado se opone mayor ángulo, y a lados iguales se oponen ángulos iguales.",
+                "correcta": 0,
+                "explicacion": "Es el teorema de comparación de lados y ángulos opuestos en la esfera: el orden de los lados y el de sus ángulos opuestos es el mismo, igual que ocurre en el triángulo plano."
+            },
+            {
+                "pregunta": "La derrota más corta entre dos puntos de la superficie terrestre es...",
+                "opciones": [
+                    "La derrota ortodrómica, que sigue un arco de círculo máximo",
+                    "La derrota loxodrómica, que mantiene el rumbo constante",
+                    "La que sigue el paralelo que une ambos puntos",
+                    "La que sigue el meridiano que pasa por el punto medio"
+                ],
+                "correcta": 0,
+                "explicacion": "El arco de círculo máximo es la línea de mínima distancia sobre la esfera: la derrota ortodrómica. La loxodrómica (rumbo constante) solo coincide con ella en el Ecuador o en un meridiano."
+            },
+            {
+                "pregunta": "El rumbo geográfico de una ruta se mide...",
+                "opciones": [
+                    "De 0° a 360° desde el norte, en el sentido de las agujas del reloj",
+                    "De 0° a 360° desde el sur, en sentido retrógrado",
+                    "De 0° a 180° desde el este hacia el oeste únicamente",
+                    "De 0° a 90° en cada cuadrante respecto al meridiano más próximo"
+                ],
+                "correcta": 0,
+                "explicacion": "El rumbo es el ángulo entre el meridiano que pasa por el punto (hacia el polo norte) y la ruta, medido de 0° a 360° en sentido horario. No hay que confundirlo con el acimut, que se mide desde el sur en sentido retrógrado."
+            },
+            {
+                "pregunta": "El triángulo esférico básico de la navegación tiene por vértices...",
+                "opciones": [
+                    "Los dos puntos de la derrota y el polo norte terrestre",
+                    "Los dos puntos de la derrota y el centro de la Tierra",
+                    "El polo norte, el polo sur y el punto de partida únicamente",
+                    "El astro observado, el cénit y el polo norte celeste"
+                ],
+                "correcta": 0,
+                "explicacion": "Sus lados son las dos colatitudes y la derrota ortodrómica, y sus ángulos son la diferencia de longitudes (en el polo) y los rumbos inicial y final en los puntos."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Una milla náutica equivale a un minuto de arco de círculo máximo (unos 1852 m), de modo que la distancia ortodrómica entre dos puntos, en millas, coincide con el número de minutos del ángulo central que los separa.",
+                "correcta": 0,
+                "explicacion": "Por definición, 1′ de arco de círculo máximo = 1 milla náutica (1852 m). Por eso los arcos medidos en grados se convierten directamente a millas multiplicando por 60."
+            }
+        ],
+        "T1-problemas": [
+            {
+                "pregunta": "Dos móviles parten simultáneamente de dos puntos A y B del mismo meridiano y hemisferio, separados 800 km, recorriendo cada uno su paralelo a 100 km/h en el mismo sentido. Si el paralelo de A mide 2000 km más que el de B, ¿a qué distancia se encuentran tras 3 días de marcha (con R = 6370 km)?",
+                "opciones": [
+                    "Unos 888 km",
+                    "Unos 800 km exactamente",
+                    "Unos 720 km",
+                    "Unos 1054 km"
+                ],
+                "correcta": 0,
+                "explicacion": "De la diferencia de perímetros de paralelos, 2πR(cos φ_A - cos φ_B) = 2000 km, salen φ_A ≈ 19°23′N y φ_B ≈ 26°35′N. En 72 h cada uno recorre 7200 km por su paralelo, y la distancia ortodrómica entre las posiciones finales es de unos 888 km."
+            },
+            {
+                "pregunta": "Un avión parte de (40°28′44″N, 1h35m40s E) a las 9h y, sometido a un viento del norte de 4 m/s, aterriza al día siguiente a las 5h45m en un punto cuyo meridiano dista 3008,75 km al este contado sobre el paralelo de partida. ¿Qué latitud tiene el punto de aterrizaje?",
+                "opciones": [
+                    "Unos 37°47′28″N",
+                    "Unos 40°28′44″N (la de partida)",
+                    "Unos 36°15′00″N",
+                    "Unos 38°52′10″N"
+                ],
+                "correcta": 0,
+                "explicacion": "El viento arrastra 298,8 km hacia el sur en las 20,75 h de vuelo, que sobre el meridiano son unos 2°41′16″; la latitud de llegada es 40°28′44″N - 2°41′16″ ≈ 37°47′28″N. La velocidad del avión resulta de 3008,75 km / 20,75 h ≈ 145 km/h."
+            },
+            {
+                "pregunta": "Un avión parte de un punto de latitud 7°N con rumbo 68° y da la vuelta a la Tierra por un círculo máximo. ¿Qué latitud norte máxima alcanza en la ruta?",
+                "opciones": [
+                    "Unos 23°02′N",
+                    "Unos 21°30′N",
+                    "Unos 25°10′N",
+                    "Unos 68°00′N (igual al rumbo inicial)"
+                ],
+                "correcta": 0,
+                "explicacion": "En el vértice de la derrota (donde el círculo máximo es tangente al paralelo) se cumple sen φ_máx = sen φ_salida / sen(rumbo)... más precisamente, del triángulo rectángulo: sen(90° - φ_máx) = sen(90° - 7°) · sen 68°, de donde φ_máx ≈ 23°02′N. El rumbo inicial no es la latitud máxima."
+            },
+            {
+                "pregunta": "Un avión sale de Madrid (40°24′30″N, 14m45s W) hacia el punto que equidista de Madrid y de los dos polos, pero debe aterrizar a los 2/3 del camino y al este de Madrid. ¿Qué latitud tiene aproximadamente el punto de aterrizaje?",
+                "opciones": [
+                    "Unos 18°55′N",
+                    "Unos 30°00′N",
+                    "Unos 26°34′N",
+                    "Unos 40°24′30″N (la de Madrid)"
+                ],
+                "correcta": 0,
+                "explicacion": "El punto equidistante de Madrid y los polos está a 90° de arco; a los 2/3 del camino el avión ha recorrido 60°, quedando a 30° de Madrid, y la latitud resultante es ≈ 18°54′43″N con longitud ≈ 4h40m W."
+            },
+            {
+                "pregunta": "Un buque sale de A (24°40′S, 3h20m E) navegando por círculo máximo a 15 millas/hora durante 8 días y 20 horas. Si el punto de llegada B está al norte y al oeste de A, ¿qué latitud tiene B?",
+                "opciones": [
+                    "Unos 17°09′N",
+                    "Unos 24°40′S (la misma de A)",
+                    "Unos 42°04′N",
+                    "Unos 9°25′N"
+                ],
+                "correcta": 0,
+                "explicacion": "El recorrido es 212 h × 15 millas/h = 3180 millas = 53° de arco. Resolviendo el triángulo de navegación con la condición de que B queda al norte y al oeste, resulta φ_B ≈ 17°09′N."
+            },
+            {
+                "pregunta": "Con R = 6370 km, ¿cuál es la distancia ortodrómica entre Nueva York (40°43′N, 74°00′W) y Ciudad del Cabo (36°56′S, 18°29′E)?",
+                "opciones": [
+                    "Unas 6883 millas (unos 12755 km)",
+                    "Unas 5240 millas (unos 9710 km)",
+                    "Unas 8120 millas (unos 15050 km)",
+                    "Unos 4380 millas (unos 8120 km)"
+                ],
+                "correcta": 0,
+                "explicacion": "cos d = sen φ₁ sen φ₂ + cos φ₁ cos φ₂ cos Δλ, con Δλ = 92°29′, da d ≈ 114°43′, es decir 6883 millas náuticas (unos 12755 km). El rumbo inicial desde Nueva York es ≈ 106°33′."
+            },
+            {
+                "pregunta": "Un barco navega 200 millas hacia el este a lo largo del paralelo de 42°N partiendo de la longitud 125°E. ¿En qué longitud llega?",
+                "opciones": [
+                    "Unos 129°29′E",
+                    "Unos 125°12′E",
+                    "Unos 134°40′E",
+                    "Unos 120°20′E"
+                ],
+                "correcta": 0,
+                "explicacion": "Sobre un paralelo de latitud φ, un minuto de longitud equivale a cos φ millas; así Δλ = 200/(60 cos 42°) ≈ 4°29′, y la longitud de llegada es 125°E + 4°29′ ≈ 129°29′E."
+            },
+            {
+                "pregunta": "Un dirigible sale de un punto A del hemisferio sur a 200 km/h con rumbo N52°E; 19 horas después cruza el primer meridiano con rumbo N28°E y aterriza 51 horas después de salir. ¿Cuáles son, aproximadamente, las coordenadas de A?",
+                "opciones": [
+                    "Unos 54°58′S, 31°50′W",
+                    "Unos 54°58′N, 31°50′W",
+                    "Unos 19°34′N, 24°52′E (las de llegada)",
+                    "Unos 35°00′S, 10°00′E"
+                ],
+                "correcta": 0,
+                "explicacion": "Los tramos son 3800 km (34°12′) hasta el primer meridiano y 10200 km (91°48′) en total. Resolviendo los triángulos con los rumbos 52° y 28° se obtiene φ_A ≈ 54°58′S y λ_A ≈ 31°50′W (y la llegada en 19°34′N, 24°52′E)."
+            },
+            {
+                "pregunta": "Un buque zarpa de un puerto A del hemisferio sur con rumbo inicial 35°, corta el Ecuador en B, cambia a rumbo 315° y llega al meridiano de A en un punto C de longitud 16°40′E. Si el tramo AB duró 8 días 20 horas a 20 millas/hora, ¿qué latitud tiene aproximadamente A?",
+                "opciones": [
+                    "Unos 66°49′S",
+                    "Unos 28°25′S",
+                    "Unos 45°00′S",
+                    "Unos 66°49′N"
+                ],
+                "correcta": 0,
+                "explicacion": "El tramo AB son 4240 millas = 70°40′ de círculo máximo. Resolviendo los triángulos rectángulos de la derrota se obtiene φ_A ≈ 66°48′51″S (y B en el Ecuador a unos 49°26′E)."
+            },
+            {
+                "pregunta": "Un buque zarpa de (46°N, 34°E) a las 9h del día 11 navegando por círculo máximo a 20 nudos. Si cruza el Ecuador a las 14h del día 14, ¿qué arco (en millas y en grados) ha recorrido hasta ese cruce?",
+                "opciones": [
+                    "1540 millas, unos 25°40′",
+                    "1200 millas, 20°00′",
+                    "1740 millas, 29°00′",
+                    "940 millas, 15°40′"
+                ],
+                "correcta": 0,
+                "explicacion": "Del 11 a las 9h al 14 a las 14h han pasado 77 horas; a 20 millas/h son 1540 millas, y como 1′ = 1 milla, el arco es 1540′ = 25°40′ de círculo máximo."
+            }
+        ],
+        "T1-otras": [
+            {
+                "tipo": "vf",
+                "pregunta": "Entre dos puntos de la misma latitud, la derrota por el paralelo (loxodrómica) nunca es más corta que la ortodrómica, salvo en el Ecuador, donde ambas coinciden.",
+                "correcta": 0,
+                "explicacion": "El círculo máximo es siempre la mínima distancia; el paralelo solo lo es en el Ecuador. Cuanto mayor es la latitud, más se acorta la ortodrómica respecto al paralelo."
+            },
+            {
+                "pregunta": "¿Por qué el rumbo de una derrota ortodrómica no permanece constante durante el viaje, salvo en casos muy particulares?",
+                "opciones": [
+                    "Porque el círculo máximo corta a los meridianos con ángulos distintos en cada punto",
+                    "Porque la velocidad del barco varía con la latitud alcanzada",
+                    "Porque el viento desvía la derrota hacia el oeste continuamente",
+                    "Porque los relojes de a bordo adelantan al cambiar de meridiano"
+                ],
+                "correcta": 0,
+                "explicacion": "El ángulo entre el círculo máximo y cada meridiano cambia a lo largo de la ruta; solo si la derrota es el Ecuador o un meridiano ese ángulo es constante (0° o 90°), y entonces coincide con la loxodrómica."
+            },
+            {
+                "pregunta": "Al recorrer un paralelo de latitud φ un arco de Δλ en longitud, la distancia real recorrida es...",
+                "opciones": [
+                    "R · cos φ · Δλ (con Δλ en radianes)",
+                    "R · Δλ, igual que en el Ecuador",
+                    "R · sen φ · Δλ",
+                    "R · tg φ · Δλ"
+                ],
+                "correcta": 0,
+                "explicacion": "El radio del paralelo es R cos φ, así que un grado de longitud sobre ese paralelo mide 60 cos φ millas; por eso a latitudes altas el mismo Δλ recorre mucha menos distancia."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El exceso esférico E = A + B + C - 180° de un triángulo esférico es proporcional a su área: S = E · R² (con E en radianes).",
+                "correcta": 0,
+                "explicacion": "Es la fórmula de Girard: el área del triángulo esférico es S = E R². Para triángulos pequeños, el teorema de Legendre dice que cada ángulo esférico supera al plano en un tercio del exceso (S′/3R²)."
+            },
+            {
+                "pregunta": "Según el teorema de Legendre, si un triángulo esférico es suficientemente pequeño, cada ángulo esférico supera al correspondiente ángulo del triángulo plano asociado en...",
+                "opciones": [
+                    "Un tercio del exceso esférico, S′/(3R²)",
+                    "El exceso esférico completo, S′/R²",
+                    "La mitad del exceso esférico, S′/(2R²)",
+                    "Un ángulo igual al exceso dividido entre el perímetro"
+                ],
+                "correcta": 0,
+                "explicacion": "A = A′ + S′/(3R²), y lo mismo para B y C: la suma de los tres aumentos es justo el exceso esférico ε = S′/R², repartido a partes iguales."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "En todo triángulo esférico, la suma de los lados es menor que 360° y cada lado es menor que la suma de los otros dos.",
+                "correcta": 0,
+                "explicacion": "Son las propiedades directamente heredadas del triedro: las caras (lados) suman menos de 4 rectos y cada cara es menor que la suma de las otras dos."
+            },
+            {
+                "pregunta": "Al resolver un triángulo esférico oblicuángulo conociendo dos lados y el ángulo opuesto a uno de ellos, el número de soluciones posibles es...",
+                "opciones": [
+                    "Dos, una o ninguna, según los datos (caso ambiguo)",
+                    "Siempre exactamente una única solución",
+                    "Siempre al menos dos soluciones distintas",
+                    "Ninguna nunca; siempre hay al menos una solución real"
+                ],
+                "correcta": 0,
+                "explicacion": "Es el caso ambiguo: aplicando el teorema del seno se obtiene sen del segundo ángulo, que puede dar dos ángulos suplementarios; según los datos puede haber dos soluciones, una (ángulo recto) o ninguna. Hay que comprobar cuál satisface el resto del triángulo."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Las fórmulas diferenciales de la trigonometría esférica permiten calcular las pequeñas variaciones de los elementos de un triángulo esférico cuando uno de ellos varía ligeramente.",
+                "correcta": 0,
+                "explicacion": "Derivando las fórmulas fundamentales (coseno, seno, Bessel) se obtienen relaciones entre diferenciales dA, da, etc., muy útiles para correcciones pequeñas y para propagación de errores."
+            }
+        ]
+    },
+    "Tema 2 · Sistemas de coordenadas": {
+        "T2-teoria": [
+            {
+                "pregunta": "La esfera celeste se define como...",
+                "opciones": [
+                    "Una esfera imaginaria de radio arbitrario centrada en un punto elegido, sobre la que si proyectan los astros",
+                    "La esfera física de cristal que, según Aristóteles, encerraba el universo conocido",
+                    "Una esfera de radio igual al radio terrestre centrada en el centro de masas",
+                    "La proyección cilíndrica del cielo sobre el plano del horizonte del observador"
+                ],
+                "correcta": 0,
+                "explicacion": "Es una esfera imaginaria de radio arbitrario (en la antigüedad se la imaginaba de radio enorme) con centro en el origen elegido: lugar de observación, centro de la Tierra, Sol, etc."
+            },
+            {
+                "pregunta": "En el modelo esférico de la Tierra (radio 6370 km), la latitud terrestre φ se mide...",
+                "opciones": [
+                    "De 0° a 90° desde el ecuador hacia cada polo, positiva al norte y negativa al sur",
+                    "De 0° a 180° desde Greenwich hacia el este únicamente",
+                    "De 0° a 360° en sentido retrógrado desde el punto sur celeste",
+                    "De 0° a 90° desde el polo norte hacia el sur, siempre positiva"
+                ],
+                "correcta": 0,
+                "explicacion": "φ es el ángulo entre la vertical del lugar (o la meridiana) y el ecuador: 0° en el ecuador, +90° en el polo norte, -90° en el polo sur. La colatitud es 90° - φ, medida desde el polo norte de 0° a 180°."
+            },
+            {
+                "pregunta": "El punto Q′ de la esfera celeste es...",
+                "opciones": [
+                    "La intersección del meridiano superior del lugar con el ecuador celeste",
+                    "El punto diametralmente opuesto al cénit sobre el horizonte",
+                    "La intersección de la eclíptica con el ecuador celeste al norte",
+                    "El polo sur del ecuador galáctico sobre la esfera celeste"
+                ],
+                "correcta": 0,
+                "explicacion": "Q′ es donde el meridiano superior corta al ecuador celeste; es el punto fundamental del sistema ecuatorial horario. La latitud también puede definirse como el arco Q′Z (entre Q′ y el cénit)."
+            },
+            {
+                "pregunta": "La altura sobre el horizonte del polo norte celeste en un lugar de latitud φ es...",
+                "opciones": [
+                    "Igual a la latitud φ del lugar",
+                    "Igual a la colatitud 90° - φ",
+                    "Siempre de 90°, como la del cénit",
+                    "Igual a la longitud del lugar medida en grados"
+                ],
+                "correcta": 0,
+                "explicacion": "El polo norte celeste está sobre el horizonte norte a altura h = φ: en el ecuador se ve en el horizonte (0°) y en el polo norte en el cénit (90°)."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "En el sistema altacimutal, el acimut A se mide en sentido retrógrado (horario) desde el punto sur celeste, de 0° a 360°.",
+                "correcta": 0,
+                "explicacion": "Definición del sistema horizontal: origen en el lugar, plano fundamental el horizonte, punto fundamental el SUR, medida retrógrada. Así el este queda a 270° y el oeste a 90°."
+            },
+            {
+                "pregunta": "El sistema altacimutal (o de coordenadas horizontales) se caracteriza por...",
+                "opciones": [
+                    "Origen en el lugar de observación, plano fundamental el horizonte y punto fundamental el sur",
+                    "Origen en el centro de la Tierra, plano fundamental el ecuador y punto fundamental Aries",
+                    "Origen en el Sol, plano fundamental la eclíptica y punto fundamental el equinoccio",
+                    "Origen en el centro galáctico, plano fundamental el plano galáctico y punto fundamental el polo"
+                ],
+                "correcta": 0,
+                "explicacion": "Es el sistema topocéntrico horizontal: sus coordenadas son el acimut A y la altura h (o la distancia cenital z = 90° - h). Es local: depende del lugar y del instante."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La altura h y la distancia cenital z de un astro verifican siempre z = 90° - h.",
+                "correcta": 0,
+                "explicacion": "La distancia cenital se mide desde el cénit (0° a 180°) y la altura desde el horizonte (0° a ±90°), sobre el mismo vertical, así que h + z = 90°."
+            },
+            {
+                "pregunta": "Un astro situado sobre el primer vertical oeste tiene acimut...",
+                "opciones": [
+                    "90°",
+                    "180°",
+                    "270°",
+                    "0°"
+                ],
+                "correcta": 0,
+                "explicacion": "El acimut se mide desde el sur hacia el oeste (retrógrado): primer vertical oeste = 90°, punto oeste... cuidado: W está a 90° y E a 270° porque el sentido es retrógrado desde el sur."
+            },
+            {
+                "pregunta": "En el sistema ecuatorial horario, el ángulo horario H se mide...",
+                "opciones": [
+                    "Desde el punto Q′ en sentido retrógrado, de 0h a 24h, sobre el ecuador celeste",
+                    "Desde el punto Aries en sentido directo, de 0° a 360°",
+                    "Desde el polo norte celeste sobre el horizonte, en sentido horario",
+                    "Desde el cénit hacia el nadir sobre el meridiano del lugar"
+                ],
+                "correcta": 0,
+                "explicacion": "Sistema geocéntrico ecuatorial con punto fundamental Q′ y medida retrógrada: H es el arco de ecuador celeste desde Q′ hasta el meridiano del astro, de 0h a 24h. Su complementaria es la declinación δ (o la distancia polar p = 90° - δ)."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Para un mismo astro y un mismo instante, la diferencia entre los ángulos horarios en dos lugares distintos es igual a la diferencia de sus longitudes: |H_B - H_A| = Δλ.",
+                "correcta": 0,
+                "explicacion": "El ángulo horario es independiente de la latitud y su variación temporal es uniforme: H(t₂) = H(t₁) + (t₂ - t₁), y entre dos lugares |H_B - H_A| = Δλ."
+            },
+            {
+                "pregunta": "El sistema ecuatorial absoluto se distingue del horario en que...",
+                "opciones": [
+                    "Su punto fundamental es el punto Aries y los arcos sobre el ecuador se miden en sentido directo",
+                    "Su punto fundamental es el polo norte celeste y se mide en sentido retrógrado",
+                    "Su plano fundamental es el horizonte del lugar de observación",
+                    "Su origen es el lugar de observación y no el centro de la Tierra"
+                ],
+                "correcta": 0,
+                "explicacion": "En el sistema absoluto las coordenadas son la ascensión recta α (de 0h a 24h desde Aries, en sentido directo) y la declinación δ. Como Aries es fijo en la esfera, α y δ son constantes para una estrella."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La relación fundamental de la Astronomía de Posición dice que en cada instante la hora sidérea local es θ = H + α, suma del ángulo horario y la ascensión recta de cualquier astro.",
+                "correcta": 0,
+                "explicacion": "θ = H + α para todo astro en cada instante. La hora sidérea es precisamente el ángulo horario del punto Aries, y el día sidéreo es el intervalo entre dos pasos consecutivos de Aries por el meridiano superior."
+            },
+            {
+                "pregunta": "La oblicuidad de la eclíptica ε, ángulo entre la eclíptica y el ecuador celeste, vale aproximadamente...",
+                "opciones": [
+                    "23°27′ (unos 23,44 grados)",
+                    "5°09′, como la inclinación de la órbita lunar",
+                    "66°33′, el ángulo complementario del eje terrestre",
+                    "27°23′, valor que toma la latitud galáctica máxima"
+                ],
+                "correcta": 0,
+                "explicacion": "ε ≈ 23°27′ (en los problemas se usa 23°26′16″). Es también el arco entre los polos norte celeste y eclíptico, y la declinación máxima que alcanza el Sol en los solsticios."
+            },
+            {
+                "pregunta": "El Sol pasa por los puntos Aries, Cáncer, Libra y Capricornio aproximadamente en las fechas...",
+                "opciones": [
+                    "21 de marzo, 21 de junio, 21 de septiembre y 21 de diciembre",
+                    "1 de enero, 1 de abril, 1 de julio y 1 de octubre",
+                    "21 de junio, 21 de septiembre, 21 de diciembre y 21 de marzo",
+                    "21 de diciembre, 21 de marzo, 21 de junio y 21 de septiembre"
+                ],
+                "correcta": 0,
+                "explicacion": "Aries (equinoccio de primavera) el 21 de marzo, Cáncer (solsticio de verano) el 21 de junio, Libra el 21 de septiembre y Capricornio el 21 de diciembre. En Aries y Libra la declinación del Sol es 0; en Cáncer +ε y en Capricornio -ε."
+            },
+            {
+                "pregunta": "A lo largo del año, la declinación del Sol varía...",
+                "opciones": [
+                    "Entre +ε y -ε, nula en los equinoccios y extrema en los solsticios",
+                    "Entre 0° y +90°, creciendo siempre de enero a diciembre",
+                    "Entre -23°27′ y +23°27′ pero nula solo en Cáncer",
+                    "Entre 0° y -47°, alcanzando el mínimo en el perihelio"
+                ],
+                "correcta": 0,
+                "explicacion": "δ_Sol ∈ [-ε, +ε]: 0 en Aries y Libra, +ε en Cáncer (21 junio) y -ε en Capricornio (21 diciembre); creciente de diciembre a junio y decreciente de junio a diciembre."
+            },
+            {
+                "pregunta": "Las coordenadas ecuatoriales absolutas del polo norte galáctico son aproximadamente...",
+                "opciones": [
+                    "α_G = 12h49m, δ_G = +27°24′",
+                    "α_G = 0h00m, δ_G = +90°00′",
+                    "α_G = 18h00m, δ_G = -29°00′",
+                    "α_G = 5h45m, δ_G = -28°56′"
+                ],
+                "correcta": 0,
+                "explicacion": "El polo norte galáctico está en (12h49m, +27°24′). El centro galáctico celeste C se sitúa a 123° sobre el ecuador galáctico desde el meridiano galáctico que pasa por el polo norte celeste, medido en sentido retrógrado."
+            }
+        ],
+        "T2-problemas": [
+            {
+                "pregunta": "Desde Neuchâtel (φ = 46°59′51″N) se observa una estrella a las 10h43m08s de tiempo sidéreo local con ángulo horario H = 7h00m44s y declinación δ = +47°45′51″. ¿Qué ascensión recta tiene la estrella en ese instante?",
+                "opciones": [
+                    "Unas 3h42m23s",
+                    "Unas 7h00m44s (igual al ángulo horario)",
+                    "Unas 10h43m08s (igual a la hora sidérea)",
+                    "Unas 17h44m31s"
+                ],
+                "correcta": 0,
+                "explicacion": "Por la relación fundamental θ = H + α, α = θ - H = 10h43m08s - 7h00m44s ≈ 3h42m23s. (Sus coordenadas horizontales salen h ≈ 24°55′ y A ≈ 134°20′.)"
+            },
+            {
+                "pregunta": "Desde un lugar de latitud φ = 47°49′33″N se observa la estrella ω-And (δ = 45°22′06″) con acimut A = 201°11′01″. ¿Qué altura h tiene la estrella en ese instante?",
+                "opciones": [
+                    "Unos 7°00′",
+                    "Unos 45°22′ (igual a su declinación)",
+                    "Unos 42°10′",
+                    "Unos 48°00′"
+                ],
+                "correcta": 0,
+                "explicacion": "De sen δ = sen φ sen h - cos φ cos h cos A se despeja h resolviendo la ecuación, resultando h ≈ 6°59′50″ (y H ≈ 14h02m48s)."
+            },
+            {
+                "pregunta": "Desde φ = 6°54′18″N se miden las coordenadas horizontales de una estrella: A = 94°31′00″ y h = 39°12′35″. ¿Qué declinación tiene?",
+                "opciones": [
+                    "Unos +7°51′",
+                    "Unos +39°13′ (igual a la altura)",
+                    "Unos +6°54′ (igual a la latitud)",
+                    "Unos -12°30′"
+                ],
+                "correcta": 0,
+                "explicacion": "sen δ = sen φ sen h - cos φ cos h cos A da δ ≈ +7°50′59″ (y H ≈ 3h24m57s). La declinación no coincide con la altura ni con la latitud."
+            },
+            {
+                "pregunta": "A las 10h de tiempo sidéreo, desde φ = 39°28′36″N se observa una estrella con A = 99°38′45″ y h = 7°56′25″. ¿Qué ascensión recta tiene aproximadamente?",
+                "opciones": [
+                    "Unas 4h00m",
+                    "Unas 10h00m (igual a la hora sidérea)",
+                    "Unas 6h00m",
+                    "Unas 14h00m"
+                ],
+                "correcta": 0,
+                "explicacion": "De las fórmulas de conversión sale δ ≈ +12°28′10″ y H ≈ 5h59m44s; como θ = H + α, α = 10h - H ≈ 4h00m16s."
+            },
+            {
+                "pregunta": "Una estrella tiene coordenadas eclípticas λ = 211°13′29″ y β = -40°07′32″ (con ε = 23°26′16″). ¿Qué declinación ecuatorial tiene?",
+                "opciones": [
+                    "Unos -48°30′",
+                    "Unos -40°08′ (igual a su latitud eclíptica)",
+                    "Unos -23°26′ (igual a -ε)",
+                    "Unos -55°10′"
+                ],
+                "correcta": 0,
+                "explicacion": "sen δ = sen β cos ε + cos β sen ε sen λ, que con esos datos da δ ≈ -48°30′00″ (y α ≈ 12h37m17s)."
+            },
+            {
+                "pregunta": "La estrella β-Car tiene α = 9h13m07s y δ = -69°41′11″ (con ε = 23°26′16″). ¿Qué latitud eclíptica β tiene aproximadamente?",
+                "opciones": [
+                    "Unos -72°14′",
+                    "Unos -69°41′ (igual a su declinación)",
+                    "Unos -60°00′",
+                    "Unos -23°26′ (igual a -ε)"
+                ],
+                "correcta": 0,
+                "explicacion": "sen β = sen δ cos ε - cos δ sen ε sen α da β ≈ -72°14′11″ (y λ ≈ 211°51′42″). Al estar cerca del polo sur celeste, su latitud eclíptica se acerca a -90° por la inclinación de la eclíptica."
+            },
+            {
+                "pregunta": "Dos estrellas tienen alturas h₁ = 12°23′42″ y h₂ = 21°12′53″, y la diferencia de sus acimutes es ΔA = 137°42′27″. ¿Qué distancia angular s las separa?",
+                "opciones": [
+                    "Unos 126°34′",
+                    "Unos 137°42′ (igual a la diferencia de acimutes)",
+                    "Unos 108°11′",
+                    "Unos 150°20′"
+                ],
+                "correcta": 0,
+                "explicacion": "cos s = sen h₁ sen h₂ + cos h₁ cos h₂ cos ΔA (teorema del coseno en el triángulo esférico de las dos direcciones y el cénit), de donde s ≈ 126°34′22″."
+            },
+            {
+                "pregunta": "El día 21 de junio, ¿qué altura alcanza el Sol sobre el horizonte al mediodía en un lugar situado exactamente en el Trópico de Cáncer (φ = ε)?",
+                "opciones": [
+                    "90°, es decir, pasa por el cénit",
+                    "Unos 66°34′",
+                    "Unos 43°04′",
+                    "Unos 23°27′"
+                ],
+                "correcta": 0,
+                "explicacion": "Al mediodía h = 90° - φ + δ; en el solsticio de junio δ = +ε y en el Trópico φ = ε, así que h = 90° - ε + ε = 90°: el Sol culmina en el cénit."
+            }
+        ],
+        "T2-otras": [
+            {
+                "tipo": "vf",
+                "pregunta": "Las coordenadas horizontales de un astro dependen del lugar de observación y del instante, mientras que su declinación es, en primera aproximación, la misma para cualquier lugar de la Tierra y cualquier instante (para una estrella).",
+                "correcta": 0,
+                "explicacion": "El sistema horizontal es local (topocéntrico); el ecuatorial horario ya es geocéntrico, pero H sigue siendo local. La declinación δ es la única coordenada invariante, por lo que el sistema absoluto (α, δ) es el definitivo."
+            },
+            {
+                "pregunta": "Para transformar coordenadas horizontales en ecuatoriales absolutas hay que pasar antes por las horarias porque...",
+                "opciones": [
+                    "La declinación es común a ambos sistemas ecuatoriales y θ = H + α enlaza H con α",
+                    "El acimut y la ascensión recta se miden desde el mismo punto fundamental",
+                    "La altura y la declinación se miden sobre el mismo círculo máximo",
+                    "No hace falta pasar por las horarias; se puede convertir directamente"
+                ],
+                "correcta": 0,
+                "explicacion": "Horizontal (A, h) ↔ horaria (H, δ) comparten el triángulo de posición con la latitud φ; luego, como la declinación no cambia, basta θ = H + α para pasar a absolutas (α, δ). No hay fórmula directa horizontal-absoluta."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "En la conversión entre coordenadas ecuatoriales y eclípticas, cos α y cos λ tienen siempre el mismo signo, lo que permite decidir el cuadrante correcto al resolver ambigüedades.",
+                "correcta": 0,
+                "explicacion": "De cos δ cos α = cos β cos λ se deduce que cos α y cos λ comparten signo (cos δ y cos β son siempre positivos), lo que acota los cuadrantes posibles de α y λ."
+            },
+            {
+                "pregunta": "El ángulo paraláctico q de un astro es...",
+                "opciones": [
+                    "El ángulo en el astro del triángulo de posición, entre el meridiano celeste y el vertical que pasan por él",
+                    "El ángulo en el cénit entre el vertical del polo y el del astro",
+                    "El ángulo en el polo norte celeste entre los dos meridianos del triángulo",
+                    "La distancia angular entre el astro y el punto Aries sobre el ecuador"
+                ],
+                "correcta": 0,
+                "explicacion": "En el triángulo de posición PZX, el ángulo en el vértice X (el astro) es q. En las máximas digresiones (tema 3) el ángulo paraláctico es recto."
+            },
+            {
+                "pregunta": "Los lados del triángulo de posición (vértices: polo norte celeste P, cénit Z y astro X) son respectivamente...",
+                "opciones": [
+                    "PX = 90° - δ, PZ = 90° - φ y ZX = z = 90° - h",
+                    "PX = δ, PZ = φ y ZX = h, medidos directamente",
+                    "PX = 90° + δ, PZ = 90° + φ y ZX = 90° + h",
+                    "PX = α, PZ = θ y ZX = A, las coordenadas de cada sistema"
+                ],
+                "correcta": 0,
+                "explicacion": "PX es la distancia polar, PZ la colatitud y ZX la distancia cenital. Los ángulos son: en P el ángulo horario H, en Z el ángulo 180° - A, y en X el ángulo paraláctico q."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "En el triángulo de posición, el ángulo en el vértice Z (cénit) vale 180° - A, donde A es el acimut del astro.",
+                "correcta": 0,
+                "explicacion": "El ángulo en el cénit está determinado por el vertical del polo norte celeste y el vertical del astro; como el acimut se mide desde el sur en sentido retrógrado, el ángulo interior resulta 180° - A."
+            }
+        ]
+    },
+    "Tema 3 · Movimiento diurno": {
+        "T3-teoria": [
+            {
+                "tipo": "vf",
+                "pregunta": "El movimiento diurno consiste en que los astros describen círculos paralelos al ecuador celeste en sentido retrógrado, movimiento aparente producido por la rotación real de la Tierra en sentido directo alrededor de su eje.",
+                "correcta": 0,
+                "explicacion": "La esfera celeste parece girar de este a oeste (retrógrado) porque la Tierra gira de oeste a este (directo). El péndulo de Foucault (1851) demostró experimentalmente la rotación terrestre."
+            },
+            {
+                "pregunta": "Las culminaciones de un astro son sus pasos por el meridiano del lugar; sus ángulos horarios son...",
+                "opciones": [
+                    "0h en la culminación superior y 12h en la inferior, separadas 12 horas sidéreas",
+                    "6h y 18h, separadas 12 horas sidéreas",
+                    "0h y 6h, separadas 6 horas sidéreas",
+                    "Cualquier valor, según la ascensión recta del astro"
+                ],
+                "correcta": 0,
+                "explicacion": "En la culminación superior H = 0h (máxima altura) y en la inferior H = 12h (mínima altura); la diferencia temporal es de 12 horas sidéreas."
+            },
+            {
+                "pregunta": "La hora sidérea de la culminación superior de una estrella es...",
+                "opciones": [
+                    "Igual a su ascensión recta α",
+                    "Igual a α + 12h",
+                    "Siempre 0h, por definición de hora sidérea",
+                    "Igual a su ángulo horario en ese instante, que vale 0h"
+                ],
+                "correcta": 0,
+                "explicacion": "Como θ = H + α y en la culminación superior H = 0h, resulta θ = α. En la culminación inferior θ = α + 12h."
+            },
+            {
+                "pregunta": "Un astro con declinación δ < φ observado desde el hemisferio norte culmina al sur del cénit con altura...",
+                "opciones": [
+                    "h = 90° - φ + δ, con acimut A = 0°",
+                    "h = 90° + φ - δ, con acimut A = 180°",
+                    "h = φ + δ - 90°, con acimut A = 0°",
+                    "h = 90° - φ - δ, con acimut A = 180°"
+                ],
+                "correcta": 0,
+                "explicacion": "Si δ < φ la culminación superior ocurre entre el cénit y Q′ (al sur del cénit en el hemisferio norte): A = 0° y h = 90° - φ + δ, máxima altura del astro."
+            },
+            {
+                "pregunta": "Un astro con declinación δ > φ observado desde el hemisferio norte culmina entre el polo norte celeste y el cénit, con...",
+                "opciones": [
+                    "A = 180° y h = 90° + φ - δ",
+                    "A = 0° y h = 90° - φ + δ",
+                    "A = 180° y h = φ + δ - 90°",
+                    "A = 90° y h = 90° - δ"
+                ],
+                "correcta": 0,
+                "explicacion": "Si δ > φ culmina al norte del cénit: A = 180° y h = 90° + φ - δ (que es menor que 90°). Su culminación inferior tiene h = φ + δ - 90°, positiva solo si δ + φ > 90°."
+            },
+            {
+                "pregunta": "En el hemisferio norte, un astro es circumpolar (permanece siempre sobre el horizonte) cuando...",
+                "opciones": [
+                    "δ > 90° - φ",
+                    "δ < 90° - φ",
+                    "δ > φ",
+                    "δ < φ"
+                ],
+                "correcta": 0,
+                "explicacion": "Circumpolar en el hemisferio norte: δ > 90° - φ, de modo que su culminación inferior (h = φ + δ - 90° > 0) también está sobre el horizonte. En ambas culminaciones su acimut es 180°."
+            },
+            {
+                "pregunta": "Dos posiciones correspondientes E y E′ de un astro (simétricas respecto del meridiano del lugar) verifican...",
+                "opciones": [
+                    "h = h′, A + A′ = 360° y H + H′ = 24h",
+                    "h = -h′, A = A′ y H + H′ = 12h",
+                    "h = h′, A = A′ y H = H′, siempre",
+                    "z = -z′, A + A′ = 180° y H + H′ = 24h"
+                ],
+                "correcta": 0,
+                "explicacion": "Simétricas respecto del meridiano: misma altura, acimutes y ángulos horarios suplementarios (respecto de 360° y 24h)."
+            },
+            {
+                "pregunta": "Para φ > 0 y δ > 0, un astro presenta máximas digresiones si y solo si...",
+                "opciones": [
+                    "δ > φ, y entonces cos H₁ = tg φ · cotg δ en la digresión occidental",
+                    "δ < φ, y entonces cos H₁ = tg δ · cotg φ",
+                    "δ > 90° - φ, y entonces cos H₁ = -tg φ · tg δ",
+                    "δ < 90° - φ, y entonces sen H₁ = cos δ · sec φ"
+                ],
+                "correcta": 0,
+                "explicacion": "Las máximas digresiones (el vertical tangente al paralelo del astro) exigen δ > φ. En la occidental: cos H₁ = tg φ cotg δ, sen A₁ = cos δ sec φ, sen h₁ = sen φ cosec δ, con 90° < A₁ < 180°."
+            },
+            {
+                "pregunta": "En la máxima digresión occidental de un astro (φ > 0, δ > φ), el acimut A₁ cumple...",
+                "opciones": [
+                    "90° < A₁ < 180° y sen A₁ = cos δ · sec φ",
+                    "0° < A₁ < 90° y sen A₁ = sen δ · sec φ",
+                    "180° < A₁ < 270° y cos A₁ = -sen δ · sec φ",
+                    "270° < A₁ < 360° y sen A₁ = cos φ · sec δ"
+                ],
+                "correcta": 0,
+                "explicacion": "La digresión occidental está entre el sur (A=180°... no, entre W y S): 90° < A₁ < 180°, con sen A₁ = cos δ sec φ. La oriental es la correspondiente: A₂ = 360° - A₁."
+            },
+            {
+                "pregunta": "Para φ > 0 y δ > 0, un astro tiene orto y ocaso si y solo si...",
+                "opciones": [
+                    "δ < 90° - φ, y entonces cos H_ocaso = -tg φ · tg δ",
+                    "δ > φ, y entonces cos H_ocaso = -tg φ · tg δ",
+                    "δ < φ, y entonces cos H_ocaso = tg δ · cotg φ",
+                    "δ > 90° - φ, y entonces el astro es circumpolar"
+                ],
+                "correcta": 0,
+                "explicacion": "Orto y ocaso (intersección del paralelo del astro con el horizonte) exige δ < 90° - φ. En el ocaso: cos H_ocaso = -tg φ tg δ y cos A_ocaso = -sen δ sec φ; en el orto H_orto = 24h - H_ocaso y A_orto = 360° - A_ocaso."
+            },
+            {
+                "pregunta": "En el ocaso de un astro con δ > 0 desde el hemisferio norte, el acimut cumple...",
+                "opciones": [
+                    "90° < A_ocaso < 180° y cos A_ocaso = -sen δ · sec φ",
+                    "270° < A_ocaso < 360° y cos A_ocaso = +sen δ · sec φ",
+                    "0° < A_ocaso < 90° y sen A_ocaso = cos δ · sec φ",
+                    "A_ocaso = 270° siempre, como el primer vertical este"
+                ],
+                "correcta": 0,
+                "explicacion": "El ocaso es al oeste: A_ocaso entre 90° y 180° (más próximo a W cuanto mayor es δ), con cos A_ocaso = -sen δ sec φ. El orto es simétrico: A_orto = 360° - A_ocaso."
+            },
+            {
+                "pregunta": "Para φ > 0 y δ > 0, un astro pasa por el primer vertical si y solo si...",
+                "opciones": [
+                    "δ < φ, con A = 90° (oeste) o 270° (este) y cos H_PVW = tg δ · cotg φ",
+                    "δ > φ, con A = 90° y cos H_PVW = tg φ · cotg δ",
+                    "δ < 90° - φ, con A = 0° y cos H = -tg φ tg δ",
+                    "δ > 90° - φ, siendo entonces circumpolar"
+                ],
+                "correcta": 0,
+                "explicacion": "Paso por el primer vertical: δ < φ. En el primer vertical oeste A = 90°, cos H_PVW = tg δ cotg φ y sen h = sen δ cosec φ. Un astro con digresiones (δ > φ) nunca pasa por el primer vertical, y viceversa."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Un astro que pasa por el primer vertical no tiene máximas digresiones, y un astro con máximas digresiones no puede pasar por el primer vertical.",
+                "correcta": 0,
+                "explicacion": "Son condiciones excluyentes: primer vertical δ < φ y máximas digresiones δ > φ (para φ > 0, δ > 0). En ambos casos el triángulo de posición es rectángulo, pero en un vértice distinto."
+            },
+            {
+                "pregunta": "Los crepúsculos civil, náutico y astronómico corresponden a alturas del Sol entre...",
+                "opciones": [
+                    "0° y -6°, -6° y -12°, y -12° y -18°, respectivamente",
+                    "0° y -12°, -12° y -24°, y -24° y -36°",
+                    "-6° y -12°, -12° y -18°, y -18° y -30°",
+                    "0° y -18° en los tres casos, con distinta iluminación"
+                ],
+                "correcta": 0,
+                "explicacion": "Crepúsculo civil: Sol entre 0° y -6°; náutico: entre -6° y -12°; astronómico: entre -12° y -18°. El vespertino sigue al ocaso y el matutino precede al orto."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "En los equinoccios el Sol sale exactamente por el este y se pone exactamente por el oeste, y la duración del día y de la noche son iguales (sin contar el crepúsculo).",
+                "correcta": 0,
+                "explicacion": "En los equinoccios δ_Sol = 0, así que cos H_ocaso = 0, H_ocaso = 6h, A_ocaso = 90° exacto (W) y A_orto = 270° (E); el día dura 12h sidéreas. Fuera de los equinoccios, no."
+            }
+        ],
+        "T3-problemas": [
+            {
+                "pregunta": "La estrella β-Oph (α = 17h, δ = 4°) culmina superiormente al sur del cénit con altura h = 47° en cierto lugar. ¿Qué latitud tiene ese lugar?",
+                "opciones": [
+                    "Unos 47°00′N",
+                    "Unos 43°00′N",
+                    "Unos 51°00′N",
+                    "Unos 39°00′N"
+                ],
+                "correcta": 0,
+                "explicacion": "Culminando al sur del cénit (δ < φ), h = 90° - φ + δ, de donde φ = 90° + δ - h = 90° + 4° - 47° = 47°N. (En ese lugar el ocaso de la estrella es H ≈ 6h17m y A ≈ 95°52′.)"
+            },
+            {
+                "pregunta": "En ese mismo lugar (φ = 47°N), ¿a qué ángulo horario se pone aproximadamente la estrella β-Oph (δ = 4°)?",
+                "opciones": [
+                    "Unos 6h17m",
+                    "Unos 5h43m",
+                    "Unos 6h43m",
+                    "12h00m exactas"
+                ],
+                "correcta": 0,
+                "explicacion": "cos H_ocaso = -tg φ tg δ = -tg 47° · tg 4° ≈ -0,075, de donde H_ocaso ≈ 6h17m (y H_orto ≈ 17h43m)."
+            },
+            {
+                "pregunta": "La estrella ε-Boo (δ = 27°) se observa en Marsella (φ = 43°N). ¿Qué altura alcanza en su culminación superior?",
+                "opciones": [
+                    "Unos 74°",
+                    "Unos 70°",
+                    "Unos 47°",
+                    "Unos 63°"
+                ],
+                "correcta": 0,
+                "explicacion": "Como δ < φ, culmina al sur del cénit: h = 90° - 43° + 27° = 74°. Su culminación inferior tiene h = 43° + 27° - 90° = -20°, bajo el horizonte, a las 2h sidéreas (α + 12h = 14h + 12h)."
+            },
+            {
+                "pregunta": "El orto de una estrella (α = 9h, δ = 26°) se produce a las 2h de tiempo sidéreo local. ¿Qué latitud tiene aproximadamente el lugar de observación?",
+                "opciones": [
+                    "Unos 27°57′N",
+                    "Unos 26°00′N",
+                    "Unos 38°30′N",
+                    "Unos 64°00′N"
+                ],
+                "correcta": 0,
+                "explicacion": "H_orto = θ - α = 2h - 9h = -7h = 17h, y como cos H_orto = -tg φ tg δ, tg φ = -cos(17h·15°)/tg 26° ≈ 0,5767, de donde φ ≈ 27°57′N."
+            },
+            {
+                "pregunta": "La estrella β-Per (δ = 40°) se observa en Málaga (φ = 36°43′N). ¿A qué ángulo horario se produce aproximadamente su ocaso?",
+                "opciones": [
+                    "Unos 8h35m",
+                    "Unos 6h00m",
+                    "Unos 9h25m",
+                    "12h00m (no se pone, es circumpolar)"
+                ],
+                "correcta": 0,
+                "explicacion": "Como δ = 40° < 90° - 36°43′ = 53°17′, la estrella tiene orto y ocaso (no es circumpolar). cos H_ocaso = -tg 36°43′ · tg 40° ≈ -0,6255, luego H_ocaso ≈ 8h35m."
+            },
+            {
+                "pregunta": "En un lugar de latitud φ = 45°N, la máxima digresión occidental de una estrella circumpolar ocurre con acimut A = 135°. ¿Qué declinación tiene la estrella?",
+                "opciones": [
+                    "60°",
+                    "45°",
+                    "30°",
+                    "75°"
+                ],
+                "correcta": 0,
+                "explicacion": "En la digresión occidental sen A₁ = cos δ sec φ, así que cos δ = sen 135° · cos 45° = (√2/2)² = 0,5, de donde δ = 60°."
+            },
+            {
+                "pregunta": "La estrella λ-Per (δ = 50°) se observa en La Laguna (φ = 28°N). ¿Qué acimut tiene aproximadamente en su máxima digresión occidental?",
+                "opciones": [
+                    "Unos 133°17′",
+                    "Unos 113°17′",
+                    "Unos 153°17′",
+                    "Unos 93°17′"
+                ],
+                "correcta": 0,
+                "explicacion": "Como δ > φ hay digresiones. sen A₁ = cos δ sec φ = cos 50° / cos 28° ≈ 0,7282, con 90° < A₁ < 180°, luego A₁ ≈ 133°17′ (H₁ ≈ 4h14m y h₁ ≈ 37°48′)."
+            },
+            {
+                "pregunta": "En cierto lugar del hemisferio norte, el día del solsticio de junio el Sol tarda 7h en pasar de la culminación superior al ocaso. ¿Qué latitud tiene aproximadamente el lugar (con ε = 23°27′)?",
+                "opciones": [
+                    "Unos 30°49′N",
+                    "Unos 23°27′N (el Trópico de Cáncer)",
+                    "Unos 45°00′N",
+                    "Unos 39°51′N"
+                ],
+                "correcta": 0,
+                "explicacion": "cos(7h·15°) = -tg φ · tg ε, de donde tg φ = -cos 105° / tg 23°27′ ≈ 0,5967, luego φ ≈ 30°49′N."
+            },
+            {
+                "pregunta": "El día del solsticio de junio, la distancia cenital de la culminación superior del Sol en cierto lugar mide z = 27′. ¿Qué latitud tiene aproximadamente el lugar (con ε = 23°26′)?",
+                "opciones": [
+                    "Unos 23°53′N",
+                    "Unos 23°26′N (justo el Trópico de Cáncer)",
+                    "Unos 24°20′N",
+                    "Unos 0°27′N"
+                ],
+                "correcta": 0,
+                "explicacion": "Al mediodía h = 90° - z = 89°33′ y δ = +ε; como h = 90° - φ + δ, φ = ε + z = 23°26′ + 27′ ≈ 23°53′N: el lugar está 27′ al norte del Trópico de Cáncer."
+            }
+        ],
+        "T3-otras": [
+            {
+                "tipo": "vf",
+                "pregunta": "En el ecuador terrestre (φ = 0°) todos los astros salen y se ponen cada día, describiendo semicírculos por encima y por debajo del horizonte.",
+                "correcta": 0,
+                "explicacion": "Con φ = 0, la condición de orto y ocaso δ < 90° - φ se cumple siempre (δ ≤ 90°), H_ocaso = 6h para cualquier δ y el paralelo del astro queda dividido en dos semicírculos iguales por el horizonte."
+            },
+            {
+                "pregunta": "¿Por qué en el Círculo Polar Ártico (φ > 90° - ε) puede haber días en los que el Sol no se pone (sol de medianoche)?",
+                "opciones": [
+                    "Porque en el solsticio de junio δ = +ε > 90° - φ, y la condición de orto y ocaso falla",
+                    "Porque la rotación terrestre se frena cerca de los polos en verano",
+                    "Porque la refracción atmosférica eleva al Sol unos 34′ sobre el horizonte",
+                    "Porque el Sol recorre la eclíptica más deprisa en esa época del año"
+                ],
+                "correcta": 0,
+                "explicacion": "El Sol no se pone si δ ≥ 90° - φ (no hay ocaso). En el solsticio de junio δ = +ε, así que para φ > 90° - ε (Círculo Polar Ártico) se da el sol de medianoche. La refracción (unos 34′) lo adelanta algo, pero el efecto dominante es geométrico."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La culminación inferior de un astro circumpolar observado desde el hemisferio norte tiene acimut 180°.",
+                "correcta": 0,
+                "explicacion": "Para un circumpolar del hemisferio norte (δ > 90° - φ), tanto la culminación superior (entre P y Z) como la inferior tienen A = 180°. En el hemisferio sur los circumpolares tienen A = 0° en ambas."
+            },
+            {
+                "pregunta": "Para un astro con δ > 0 observado desde el hemisferio norte, la duración del día (de orto a ocaso) es...",
+                "opciones": [
+                    "Mayor que 12 horas sidéreas",
+                    "Menor que 12 horas sidéreas",
+                    "Exactamente 12 horas sidéreas",
+                    "Igual a 24 horas menos la duración de la noche, que depende del astro"
+                ],
+                "correcta": 0,
+                "explicacion": "cos H_ocaso = -tg φ tg δ < 0 cuando φ, δ > 0, así que H_ocaso > 6h y la duración del día (2·H_ocaso) supera las 12h sidéreas; la noche es más corta. Cuanto mayor es δ, más dura el día."
+            },
+            {
+                "pregunta": "¿Por qué el Sol tarda más en ir de la culminación superior al ocaso cuanto mayor es su declinación positiva?",
+                "opciones": [
+                    "Porque cos H_ocaso = -tg φ · tg δ se hace más negativo y H_ocaso crece",
+                    "Porque el Sol recorre la eclíptica más deprisa cerca de los solsticios",
+                    "Porque la refracción es mayor cuando el Sol está bajo en el horizonte",
+                    "Porque el día sidéreo es más largo en verano que en invierno"
+                ],
+                "correcta": 0,
+                "explicacion": "cos H_ocaso = -tg φ tg δ: con φ > 0 y δ > 0 el coseno es negativo y su valor absoluto crece con δ, de modo que H_ocaso > 6h y aumenta con δ hasta el solsticio."
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "En una máxima digresión de un astro, el ángulo paraláctico es recto, de modo que el triángulo de posición es un triángulo esférico rectángulo.",
+                "correcta": 0,
+                "explicacion": "En la digresión el vertical del astro es tangente al paralelo que describe, así que el ángulo en el astro (ángulo paraláctico q) es 90°; por eso se resuelve con el pentágono de Neper."
+            }
+        ]
+    },
     "Tema A · Historia de la astronomía": {
         "TA-test": [
             {
@@ -1811,7 +3000,7 @@ const BANCO = {
                     "En el califato de Córdoba"
                 ],
                 "correcta": 0,
-                "explicacion": "Ptolomeo (110–170 d.n.e.), último astrónomo alejandrino. Tras él, 1400 años sin avances significativos."
+                "explicacion": "Ptolomeo (110-170 d.n.e.), último astrónomo alejandrino. Tras él, 1400 años sin avances significativos."
             },
             {
                 "pregunta": "El modelo geocéntrico estuvo en vigor…",
@@ -2177,7 +3366,7 @@ const BANCO = {
             {
                 "pregunta": "El primer observatorio astronómico fundado en la era del telescopio fue…",
                 "opciones": [
-                    "El de París (1671–72); Greenwich fue después (1675)",
+                    "El de París (1671-72); Greenwich fue después (1675)",
                     "El de Greenwich (1675)",
                     "El de Monte Wilson",
                     "El de Potsdam"
@@ -2188,7 +3377,7 @@ const BANCO = {
             {
                 "pregunta": "La primera medición de la paralaje de Marte la realizó…",
                 "opciones": [
-                    "Cassini (París y Richer en la Guyana, 1670–73)",
+                    "Cassini (París y Richer en la Guyana, 1670-73)",
                     "Tycho",
                     "Herschel",
                     "Schiaparelli"
@@ -2667,7 +3856,7 @@ const BANCO = {
                     "58 días"
                 ],
                 "correcta": 0,
-                "explicacion": "Con los periodos sidéreos (Marte 687 d, Tierra 365,25 d) calculó el ángulo recorrido por cada uno y resolvió el triángulo Sol–Tierra–Marte, tomando la distancia Sol–Tierra = 1."
+                "explicacion": "Con los periodos sidéreos (Marte 687 d, Tierra 365,25 d) calculó el ángulo recorrido por cada uno y resolvió el triángulo Sol-Tierra-Marte, tomando la distancia Sol-Tierra = 1."
             },
             {
                 "pregunta": "¿Cuál NO fue una de las tres objeciones al sistema de Copérnico?",
@@ -2780,7 +3969,7 @@ const BANCO = {
                 "explicacion": "Resultado: la Tierra es un esferoide achatado por los polos (como predijo Newton)."
             },
             {
-                "pregunta": "El tránsito de Venus de 1769 sirvió para calcular la distancia Tierra–Sol:",
+                "pregunta": "El tránsito de Venus de 1769 sirvió para calcular la distancia Tierra-Sol:",
                 "opciones": [
                     "147 millones de km",
                     "150 millones de km exactos",
@@ -2802,7 +3991,7 @@ const BANCO = {
                 "explicacion": "Laplace: estabilidad del sistema solar e interacciones gravitatorias mutuas; describió el efecto marea en las divisiones de los anillos (1785). Kant (1755): universos-isla."
             },
             {
-                "pregunta": "La ley de Titius–Bode (1772) y el primer catálogo de Messier (1771) se refieren a…",
+                "pregunta": "La ley de Titius-Bode (1772) y el primer catálogo de Messier (1771) se refieren a…",
                 "opciones": [
                     "Distancias planetarias y objetos nebulosos",
                     "Estrellas dobles y cometas",
@@ -2810,7 +3999,7 @@ const BANCO = {
                     "Eclipses y calendarios"
                 ],
                 "correcta": 0,
-                "explicacion": "Titius–Bode: regularidad de las distancias planetarias (escritos de Titius de 1756). Messier: 45 objetos nebulosos (luego más)."
+                "explicacion": "Titius-Bode: regularidad de las distancias planetarias (escritos de Titius de 1756). Messier: 45 objetos nebulosos (luego más)."
             },
             {
                 "pregunta": "El análisis químico espectroscópico (elementos en el Sol) se debe a…",
@@ -2835,7 +4024,7 @@ const BANCO = {
                 "explicacion": "Fotografía + espectroscopía: los dos descubrimientos sensacionales del XIX que llevan «al interior de las estrellas»."
             },
             {
-                "pregunta": "El diagrama H–R (luminosidad vs. tipo espectral) fue establecido en…",
+                "pregunta": "El diagrama H-R (luminosidad vs. tipo espectral) fue establecido en…",
                 "opciones": [
                     "1913 (Hertzsprung clasificó enanas y gigantes en 1905; Russell lo sistematizó)",
                     "1905",
@@ -3033,7 +4222,7 @@ const BANCO = {
                 "explicacion": "Además, la deferente de Mercurio y Venus y los epiciclos de los demás planetas representan la órbita de la Tierra: el sistema es interconectado."
             },
             {
-                "pregunta": "La distancia media de Marte al Sol que obtuvo Copérnico (en unidades de la distancia Sol–Tierra) fue…",
+                "pregunta": "La distancia media de Marte al Sol que obtuvo Copérnico (en unidades de la distancia Sol-Tierra) fue…",
                 "opciones": [
                     "1,5 (valor actual 1,52)",
                     "1",
@@ -4060,7 +5249,7 @@ const BANCO = {
                     "Porque el Sol avanza por la eclíptica y la Luna debe alcanzarlo"
                 ],
                 "correcta": 3,
-                "explicacion": "Tras volver a la estrella, la Luna debe recuperar ~27° que el Sol avanzó: 360°/(13,18 − 0,99)°/d = 29,5 d. El nodo que retrograda es lo que acorta el DRACONÍTICO."
+                "explicacion": "Tras volver a la estrella, la Luna debe recuperar ~27° que el Sol avanzó: 360°/(13,18 - 0,99)°/d = 29,5 d. El nodo que retrograda es lo que acorta el DRACONÍTICO."
             },
             {
                 "pregunta": "Ordena los meses lunares de menor a mayor duración:",
@@ -4291,7 +5480,7 @@ const BANCO = {
                     "la diferencia de las inversas de los periodos sidéreos"
                 ],
                 "correcta": 3,
-                "explicacion": "1/S = |1/T_rápido − 1_lento|: '¿cada cuánto adelanta el rápido una vuelta al lento?'. Marte: 1/365,25 − 1/688 ≈ 1/780."
+                "explicacion": "1/S = |1/T_rápido - 1_lento|: '¿cada cuánto adelanta el rápido una vuelta al lento?'. Marte: 1/365,25 - 1/688 ≈ 1/780."
             },
             {
                 "pregunta": "Copérnico calculó la distancia Sol-Marte midiendo…",
@@ -4324,7 +5513,7 @@ const BANCO = {
                     "no puede deducirse a partir de observaciones desde la Tierra"
                 ],
                 "correcta": 0,
-                "explicacion": "1/S = 1/T_Tierra − 1/T_Marte → 1/780 = 1/365,25 − 1/T → T ≈ 688 días. El sidéreo es el 'auténtico'; el sinódico, el que se medía desde la antigüedad."
+                "explicacion": "1/S = 1/T_Tierra - 1/T_Marte → 1/780 = 1/365,25 - 1/T → T ≈ 688 días. El sidéreo es el 'auténtico'; el sinódico, el que se medía desde la antigüedad."
             },
             {
                 "pregunta": "Un tránsito de Mercurio o Venus solo es posible cuando el planeta…",
@@ -4502,7 +5691,7 @@ const BANCO = {
                     "Nunca se ven las estrellas con declinación positiva"
                 ],
                 "correcta": 1,
-                "explicacion": "Desde latitud sur |φ| se elevan en algún momento TODAS las estrellas de declinación negativa (las circumpolares del polo sur nunca se ponen) y TAMBIÉN las del norte hasta declinación +(90−|φ|); solo quedan ocultas las más cercanas al polo norte celeste. Además, «solo circumpolares» y «nunca positivas» se contradicen entre sí.",
+                "explicacion": "Desde latitud sur |φ| se elevan en algún momento TODAS las estrellas de declinación negativa (las circumpolares del polo sur nunca se ponen) y TAMBIÉN las del norte hasta declinación +(90-|φ|); solo quedan ocultas las más cercanas al polo norte celeste. Además, «solo circumpolares» y «nunca positivas» se contradicen entre sí.",
                 "pista": "Haz la cuenta de hasta qué declinación positiva llega a elevarse un cielo visto desde latitud sur.",
                 "diagnosticos": [
                     "Se quedan cortas: también se elevan las positivas cercanas hasta cierto límite.",
@@ -4918,7 +6107,7 @@ const BANCO = {
                     "Temperatura"
                 ],
                 "correcta": 2,
-                "explicacion": "Clave deducida: El brillo aparente se corrige con la distancia: m − M = 5·log(P/10); de ahí que la magnitud absoluta se defina «a 10 parsec». CUIDADO: esto no contradice la del Test I («el brillo real es una medida de su temperatura»): aquella es una pregunta de naturaleza física con clave «temperatura»; esta es una pregunta de cálculo operativo y necesita la distancia. Son gemelas-trampa.",
+                "explicacion": "Clave deducida: El brillo aparente se corrige con la distancia: m - M = 5·log(P/10); de ahí que la magnitud absoluta se defina «a 10 parsec». CUIDADO: esto no contradice la del Test I («el brillo real es una medida de su temperatura»): aquella es una pregunta de naturaleza física con clave «temperatura»; esta es una pregunta de cálculo operativo y necesita la distancia. Son gemelas-trampa.",
                 "pista": "Es la gemela de cálculo de la otra pregunta del brillo real: esta va de pasar del aparente al absoluto."
             },
             {
@@ -4948,7 +6137,7 @@ const BANCO = {
                     "b es más caliente que a"
                 ],
                 "correcta": 0,
-                "explicacion": "Clave deducida: Módulo de distancia, m − M = 5·log(P/10). Para a: 0,5 − 2,2 = −1,7, luego P = 10×10^(−1,7/5) ≈ 4,6 pc. Para b: 2,6 − (−3,4) = 6,0, luego P = 10×10^(6/5) ≈ 158 pc. a está mucho más cerca. b es la más luminosa (M más negativa), y de la temperatura no se deduce nada: de las magnitudes solo salen distancias y luminosidades.",
+                "explicacion": "Clave deducida: Módulo de distancia, m - M = 5·log(P/10). Para a: 0,5 - 2,2 = -1,7, luego P = 10×10^(-1,7/5) ≈ 4,6 pc. Para b: 2,6 - (-3,4) = 6,0, luego P = 10×10^(6/5) ≈ 158 pc. a está mucho más cerca. b es la más luminosa (M más negativa), y de la temperatura no se deduce nada: de las magnitudes solo salen distancias y luminosidades.",
                 "pista": "Calcula el módulo de distancia de cada estrella y compáralos; de las magnitudes no salen temperaturas.",
                 "diagnosticos": [
                     null,
@@ -5286,7 +6475,7 @@ const BANCO = {
                     "0,03"
                 ],
                 "correcta": 0,
-                "explicacion": "El Sol tiene magnitud absoluta 4,9: a 10 pc se vería como una estrella modesta, «como la pequeña compañera de Mizar» en la Osa Mayor. Las otras cifras son de Sirio (−1,46 aparente), de las más tenues a simple vista (6) y de Vega (0,03).",
+                "explicacion": "El Sol tiene magnitud absoluta 4,9: a 10 pc se vería como una estrella modesta, «como la pequeña compañera de Mizar» en la Osa Mayor. Las otras cifras son de Sirio (-1,46 aparente), de las más tenues a simple vista (6) y de Vega (0,03).",
                 "pista": "A la distancia de la definición, el Sol se convierte en una estrella modesta: asigna cada cifra a su dueño real."
             },
             {
@@ -5406,7 +6595,7 @@ const BANCO = {
                     "Undécima"
                 ],
                 "correcta": 0,
-                "explicacion": "El BD (terminado en 1863) recoge 325.000 estrellas hasta la novena magnitud entre el polo norte y −23° de declinación, con un refractor de 7,5 cm y bandas de 1° numeradas por ascensión recta.",
+                "explicacion": "El BD (terminado en 1863) recoge 325.000 estrellas hasta la novena magnitud entre el polo norte y -23° de declinación, con un refractor de 7,5 cm y bandas de 1° numeradas por ascensión recta.",
                 "pista": "Dos catálogos comparten límite de magnitud: sepáralos por el año y por quién los compiló.",
                 "diagnosticos": [
                     null,
@@ -5813,7 +7002,7 @@ const BANCO = {
                 "tipo": "vf",
                 "pregunta": "Para determinar el brillo real de una estrella basta con medir su brillo aparente.",
                 "correcta": 1,
-                "explicacion": "El aparente mezcla el brillo intrínseco con la distancia: para pasar al real hace falta la distancia, con el módulo m − M = 5·log(P/10). Es la pregunta gemela de cálculo del test.",
+                "explicacion": "El aparente mezcla el brillo intrínseco con la distancia: para pasar al real hace falta la distancia, con el módulo m - M = 5·log(P/10). Es la pregunta gemela de cálculo del test.",
                 "pista": "Piensa si dos estrellas pueden verse igual de brillantes por motivos completamente distintos.",
                 "diagnosticos": [
                     "Así se calcula en el test: la distancia es imprescindible para el brillo real.",
@@ -5879,7 +7068,7 @@ const BANCO = {
                 "tipo": "vf",
                 "pregunta": "Desde un punto del hemisferio sur nunca se ven estrellas de declinación positiva.",
                 "correcta": 1,
-                "explicacion": "Desde latitud sur se ven TODAS las de declinación negativa y también las positivas hasta +(90−|φ|): solo quedan ocultas las más pegadas al polo norte celeste.",
+                "explicacion": "Desde latitud sur se ven TODAS las de declinación negativa y también las positivas hasta +(90-|φ|): solo quedan ocultas las más pegadas al polo norte celeste.",
                 "pista": "Haz la cuenta de qué declinaciones alcanzan a elevarse en un cielo austral.",
                 "diagnosticos": [
                     "Algunas positivas sí se elevan: hasta +(90 menos el valor de la latitud sur).",
@@ -5890,7 +7079,7 @@ const BANCO = {
                 "tipo": "vf",
                 "pregunta": "Desde el hemisferio sur se llegan a ver algunas estrellas de declinación positiva.",
                 "correcta": 0,
-                "explicacion": "Cierto: hasta declinación +(90−|φ|) se elevan sobre el horizonte en algún momento. Lo que jamás se ve desde una latitud sur son las estrellas más cercanas al polo norte celeste.",
+                "explicacion": "Cierto: hasta declinación +(90-|φ|) se elevan sobre el horizonte en algún momento. Lo que jamás se ve desde una latitud sur son las estrellas más cercanas al polo norte celeste.",
                 "pista": "Es la cuenta espejo de la condición de visibilidad según la latitud.",
                 "diagnosticos": [
                     null,
@@ -5954,7 +7143,7 @@ const BANCO = {
             },
             {
                 "tipo": "hueco",
-                "pregunta": "La fórmula que relaciona la magnitud aparente m, la magnitud absoluta M y la distancia P en pársec es m − M = ______.",
+                "pregunta": "La fórmula que relaciona la magnitud aparente m, la magnitud absoluta M y la distancia P en pársec es m - M = ______.",
                 "respuesta": "5·log(P/10)",
                 "respuestas": [
                     "5·log(P/10)",
@@ -5964,7 +7153,7 @@ const BANCO = {
                     "5*log(P/10)",
                     "5log(P/10)"
                 ],
-                "explicacion": "Es el módulo de distancia: m − M = 5·log del cociente entre la distancia y 10 pársec. Ejemplo del test: un módulo de −1,7 corresponde a unos 4,6 pársec; uno de 6,0, a unos 158 pársec.",
+                "explicacion": "Es el módulo de distancia: m - M = 5·log del cociente entre la distancia y 10 pársec. Ejemplo del test: un módulo de -1,7 corresponde a unos 4,6 pársec; uno de 6,0, a unos 158 pársec.",
                 "pista": "Es el logaritmo del cociente entre la distancia real y la distancia de referencia de la magnitud absoluta.",
                 "diagnostico": "La fórmula del módulo de distancia no es la ley de Pogson (que va de brillos y magnitudes) ni la del flujo con la distancia."
             },
@@ -6123,7 +7312,6 @@ const BANCO = {
             }
         ]
     },
-
     "Tema 4 · La medida del tiempo": {
 
         // Teoría y conceptos del tema: escalas, definiciones y porqués.
@@ -6767,7 +7955,6 @@ const BANCO = {
             }
         ]
     },
-
     "Tema 5 · Geodesia": {
 
         // Control de examen A: la clave oficial del profesor venía
@@ -7332,7 +8519,7 @@ const BANCO = {
                 id: "g5-a31",
                 pregunta: "El control incluye un diagrama de fuerzas y potenciales. ¿Qué descomposición del potencial gravífico W es la correcta?",
                 opciones: [
-                    "W = V − Φ + M, con V de la autogravitación interna, Φ de la rotación y M de los otros cuerpos; además V = W.",
+                    "W = V - Φ + M, con V de la autogravitación interna, Φ de la rotación y M de los otros cuerpos; además V = W.",
                     "W = V + Φ, donde M de marea se suma a la autogravitación interna V; y W = V + M.",
                     "W = V + Φ + M, con V de la autogravitación interna, Φ del movimiento de rotación y M de los otros cuerpos celestes; además V ≠ W.",
                     "W = Φ + M, con V el potencial de los otros cuerpos celestes y W = V."
@@ -8367,20 +9554,20 @@ const BANCO = {
                 id: "g5-cmp02",
                 pregunta: "La determinación de Posidonio (hacia 135-51 a.C.), usando el arco de meridiano entre Alejandría y Rodas y la estrella Canopus, dio un radio terrestre con una desviación respecto del valor actual de:",
                 opciones: [
-                    "Un 11 % por defecto (−11 %).",
+                    "Un 11 % por defecto (-11 %).",
                     "Un 11 % por exceso (+11 %).",
-                    "Un 2 % por defecto (−2 %).",
+                    "Un 2 % por defecto (-2 %).",
                     "Un 10 % por exceso (+10 %)."
                 ],
                 correcta: 0,
-                pista: "Es la medida antigua posterior a Eratóstenes que peor salió; la de Eratóstenes fue la de −2 %.",
+                pista: "Es la medida antigua posterior a Eratóstenes que peor salió; la de Eratóstenes fue la de -2 %.",
                 diagnosticos: [
                     null,
                     "el signo es negativo: el radio le salió más pequeño de la cuenta",
-                    "ese −2 % corresponde a Eratóstenes",
+                    "ese -2 % corresponde a Eratóstenes",
                     "ese +10 % corresponde a la medida del califato de al-Ma'mun"
                 ],
-                explicacion: "Posidonio obtuvo un radio un 11 % inferior al real (desviación de −11 %). Las demás medidas antiguas citadas en el compendio son: al-Ma'mun hacia 827 (+10 %) y Fernel en 1525 (+0,1 %)."
+                explicacion: "Posidonio obtuvo un radio un 11 % inferior al real (desviación de -11 %). Las demás medidas antiguas citadas en el compendio son: al-Ma'mun hacia 827 (+10 %) y Fernel en 1525 (+0,1 %)."
             },
             {
                 id: "g5-cmp03",
@@ -8388,18 +9575,18 @@ const BANCO = {
                 opciones: [
                     "+0,1 %.",
                     "+10 %.",
-                    "−11 %.",
-                    "−3,4 %."
+                    "-11 %.",
+                    "-3,4 %."
                 ],
                 correcta: 0,
                 pista: "Fue la medida más precisa hasta la llegada de la triangulación.",
                 diagnosticos: [
                     null,
                     "+10 % es la de al-Ma'mun",
-                    "−11 % es la de Posidonio",
-                    "−3,4 % es la de Snellius"
+                    "-11 % es la de Posidonio",
+                    "-3,4 % es la de Snellius"
                 ],
-                explicacion: "Fernel (1525) logró +0,1 % de desviación, muy notable para la época. Después, Snellius (1615, arco holandés entre Bergen op Zoom y Alkmaar, ya con triangulación) obtuvo −3,4 %, y Picard (1669-70, arco de París con red de triangulación y telescopio con retículo) +0,01 %."
+                explicacion: "Fernel (1525) logró +0,1 % de desviación, muy notable para la época. Después, Snellius (1615, arco holandés entre Bergen op Zoom y Alkmaar, ya con triangulación) obtuvo -3,4 %, y Picard (1669-70, arco de París con red de triangulación y telescopio con retículo) +0,01 %."
             },
             {
                 id: "g5-cmp04",
@@ -8408,7 +9595,7 @@ const BANCO = {
                 opciones: [
                     "Newton (1687) obtuvo, para una Tierra fluida homogénea en rotación, un elipsoide oblato con aplanamiento f ≈ 1/230 y previó que la gravedad crece del ecuador al polo proporcionalmente a sin²φ.",
                     "Huygens (1690), concentrando la atracción en el centro, obtuvo una figura de revolución con meridiano de cuarto orden y f ≈ 1/576.",
-                    "Los Cassini (La Hire y J. D. Cassini, 1683-1718) ajustaron los arcos medidos y obtuvieron una figura alargada por los polos, con f ≈ −1/95, achacable a errores de las latitudes astronómicas.",
+                    "Los Cassini (La Hire y J. D. Cassini, 1683-1718) ajustaron los arcos medidos y obtuvieron una figura alargada por los polos, con f ≈ -1/95, achacable a errores de las latitudes astronómicas.",
                     "Newton obtuvo f ≈ 1/576 y Huygens f ≈ 1/230, al revés que en las opciones anteriores."
                 ],
                 correctas: [0, 1, 2],
@@ -8419,7 +9606,7 @@ const BANCO = {
                     null,
                     "está al revés: Newton dio 1/230 (figura más achatada) y Huygens 1/576 (más esférica)"
                 ],
-                explicacion: "Newton (1687): f = 1/230 con crecimiento de g ∝ sin²φ. Huygens (1690): f = 1/576. Los Cassini: f = −1/95 (Tierra alargada), por errores de medida. La polémica se zanjó con las expediciones francesas a Laponia (1736-37) y Perú (1735-44)."
+                explicacion: "Newton (1687): f = 1/230 con crecimiento de g ∝ sin²φ. Huygens (1690): f = 1/576. Los Cassini: f = -1/95 (Tierra alargada), por errores de medida. La polémica se zanjó con las expediciones francesas a Laponia (1736-37) y Perú (1735-44)."
             },
             {
                 id: "g5-cmp05",
@@ -8619,8 +9806,8 @@ const BANCO = {
                 opciones: [
                     "ΔW = 2ω², mientras que el del potencial gravitatorio V cumple ΔV = 0.",
                     "ΔW = 0 y ΔV = 2ω².",
-                    "ΔW = −4πGρ + 2ω², como en el interior.",
-                    "ΔW = −2ω² y ΔV = −2ω²."
+                    "ΔW = -4πGρ + 2ω², como en el interior.",
+                    "ΔW = -2ω² y ΔV = -2ω²."
                 ],
                 correcta: 0,
                 pista: "En el exterior ρ = 0; solo queda el término de la rotación.",
@@ -8630,15 +9817,15 @@ const BANCO = {
                     "esa es la ecuación de Poisson generalizada, válida dentro de las masas (ρ ≠ 0)",
                     "el signo del término centrífugo es positivo"
                 ],
-                explicacion: "Dentro de las masas: ΔV = −4πGρ y ΔW = −4πGρ + 2ω². En el exterior (ρ = 0): ΔV = 0 (Laplace) y ΔW = 2ω². Por eso V es armónico fuera de la Tierra y W no, salvo que no haya rotación."
+                explicacion: "Dentro de las masas: ΔV = -4πGρ y ΔW = -4πGρ + 2ω². En el exterior (ρ = 0): ΔV = 0 (Laplace) y ΔW = 2ω². Por eso V es armónico fuera de la Tierra y W no, salvo que no haya rotación."
             },
             {
                 id: "g5-cmp17",
                 pregunta: "La curvatura media de la superficie de nivel en un punto, según el compendio, es:",
                 opciones: [
-                    "J = H* = −(Wxx + Wyy)/(2g), con las derivadas segundas horizontales del potencial y g el módulo de la gravedad en el punto.",
+                    "J = H* = -(Wxx + Wyy)/(2g), con las derivadas segundas horizontales del potencial y g el módulo de la gravedad en el punto.",
                     "J = (Wxx + Wyy)/(2g), sin el signo menos.",
-                    "J = −(Wxx + Wyy)/(2G), con G la constante de gravitación.",
+                    "J = -(Wxx + Wyy)/(2G), con G la constante de gravitación.",
                     "J = √(Wxx² + Wyy²)/(2g), es decir, una curvatura total y no media."
                 ],
                 correcta: 0,
@@ -8649,17 +9836,17 @@ const BANCO = {
                     "en el denominador va g (gravedad del punto, m/s²), no G (constante de gravitación): esa confusión es justo la errata del solucionario de cuestiones",
                     "esa raíz cuadrada es la curvatura total κ de la línea de la plomada, no la curvatura media J de la superficie de nivel"
                 ],
-                explicacion: "Con ejes locales x, y horizontales y z vertical, la curvatura media de la superficie de nivel es J = −(Wxx + Wyy)/(2g). La curvatura total de la línea de la plomada es otra cosa: κ = (1/g)·√(Wxz² + Wyz²). La ecuación de Bruns liga el gradiente vertical con J: ∂g/∂z = −2gJ + 4πGρ − 2ω²."
+                explicacion: "Con ejes locales x, y horizontales y z vertical, la curvatura media de la superficie de nivel es J = -(Wxx + Wyy)/(2g). La curvatura total de la línea de la plomada es otra cosa: κ = (1/g)·√(Wxz² + Wyz²). La ecuación de Bruns liga el gradiente vertical con J: ∂g/∂z = -2gJ + 4πGρ - 2ω²."
             },
             {
                 id: "g5-cmp18",
                 tipo: "hueco",
-                pregunta: "La ecuación de Bruns para el gradiente vertical de la gravedad es ∂g/∂H = ______ + 4πGρ − 2ω².",
+                pregunta: "La ecuación de Bruns para el gradiente vertical de la gravedad es ∂g/∂H = ______ + 4πGρ - 2ω².",
                 respuesta: "-2gJ",
-                respuestas: ["-2gJ", "-2 g J", "-2*g*J", "−2gJ"],
+                respuestas: ["-2gJ", "-2 g J", "-2*g*J", "-2gJ"],
                 pista: "Interviene la curvatura media J de la superficie de nivel y la gravedad g del punto.",
-                diagnostico: "le falta el término de curvatura −2gJ o lo pone con signo contrario",
-                explicacion: "∂g/∂H = −2gJ + 4πGρ − 2ω². En el exterior (ρ = 0) y para el campo normal sobre el elipsoide queda ∂γ/∂h = −2γJ − 2ω², con J = (1/M + 1/N)/2."
+                diagnostico: "le falta el término de curvatura -2gJ o lo pone con signo contrario",
+                explicacion: "∂g/∂H = -2gJ + 4πGρ - 2ω². En el exterior (ρ = 0) y para el campo normal sobre el elipsoide queda ∂γ/∂h = -2γJ - 2ω², con J = (1/M + 1/N)/2."
             },
             {
                 id: "g5-cmp19",
@@ -8697,11 +9884,11 @@ const BANCO = {
                     "la elipticidad del ecuador la describen C22 y S22, de grado dos",
                     "C es un momento de inercia, no un coeficiente de grado uno"
                 ],
-                explicacion: "C1 = (1/aM)∫z'dm, C11 = (1/aM)∫x'dm, S11 = (1/aM)∫y'dm: son las coordenadas del centro de masas divididas por a. Con origen en el centro de masas, los tres se anulan. El grado 2 contiene los momentos de inercia A, B, C y los productos D, E, F: C2 = ((A+B)/2 − C)/(a²M), J2 = −C2 es el factor de forma dinámico."
+                explicacion: "C1 = (1/aM)∫z'dm, C11 = (1/aM)∫x'dm, S11 = (1/aM)∫y'dm: son las coordenadas del centro de masas divididas por a. Con origen en el centro de masas, los tres se anulan. El grado 2 contiene los momentos de inercia A, B, C y los productos D, E, F: C2 = ((A+B)/2 - C)/(a²M), J2 = -C2 es el factor de forma dinámico."
             },
             {
                 id: "g5-cmp21",
-                pregunta: "El coeficiente C2 (o su opuesto J2 = −C2, factor de forma dinámico) caracteriza:",
+                pregunta: "El coeficiente C2 (o su opuesto J2 = -C2, factor de forma dinámico) caracteriza:",
                 opciones: [
                     "La desviación más grande respecto de la simetría esférica, el achatamiento polar; su valor es unas tres órdenes de magnitud mayor que el de los coeficientes siguientes.",
                     "La elipticidad del ecuador, es decir, la diferencia entre los dos semiejes ecuatoriales.",
@@ -8712,30 +9899,30 @@ const BANCO = {
                 pista: "C22 y S22 son los que describen la elipticidad ecuatorial.",
                 diagnosticos: [
                     null,
-                    "la elipticidad del ecuador la dan C22 = (B−A)/(4a²M) y S22 = F/(2a²M)",
+                    "la elipticidad del ecuador la dan C22 = (B-A)/(4a²M) y S22 = F/(2a²M)",
                     "eso sería el grado uno, que se anula con origen en el centro de masas",
                     "eso no es un coeficiente armónico"
                 ],
-                explicacion: "C2 = ((A+B)/2 − C)/(a²M) mide el achatamiento polar: es unas mil veces mayor que los coeficientes siguientes. J2 = −C2 es el factor de forma dinámico (en EGM96, C̄20 = −4,84165×10⁻⁴, de donde J2 ≈ 1,08263×10⁻³). C22 y S22 describen la elipticidad del ecuador."
+                explicacion: "C2 = ((A+B)/2 - C)/(a²M) mide el achatamiento polar: es unas mil veces mayor que los coeficientes siguientes. J2 = -C2 es el factor de forma dinámico (en EGM96, C̄20 = -4,84165×10⁻⁴, de donde J2 ≈ 1,08263×10⁻³). C22 y S22 describen la elipticidad del ecuador."
             },
             {
                 id: "g5-cmp22",
                 pregunta: "Las superficies de nivel del potencial de marea tienen una variación de altura en la superficie terrestre, debida a la Luna, de:",
                 opciones: [
-                    "Un máximo de +0,36 m (en ψ = 0° y 180°) y un mínimo de −0,18 m (en ψ = 90° y 270°).",
-                    "Un máximo de +0,16 m y un mínimo de −0,08 m.",
-                    "Un máximo de +0,36 m y un mínimo de −0,36 m.",
-                    "Un máximo de +0,18 m y un mínimo de −0,18 m."
+                    "Un máximo de +0,36 m (en ψ = 0° y 180°) y un mínimo de -0,18 m (en ψ = 90° y 270°).",
+                    "Un máximo de +0,16 m y un mínimo de -0,08 m.",
+                    "Un máximo de +0,36 m y un mínimo de -0,36 m.",
+                    "Un máximo de +0,18 m y un mínimo de -0,18 m."
                 ],
                 correcta: 0,
-                pista: "Los valores del Sol son aproximadamente la mitad: +0,16 m y −0,08 m.",
+                pista: "Los valores del Sol son aproximadamente la mitad: +0,16 m y -0,08 m.",
                 diagnosticos: [
                     null,
                     "esos son los valores solares (el Sol aporta el 46 % de la marea lunar)",
-                    "el mínimo lunar no es simétrico del máximo: es la mitad (−0,18 m)",
+                    "el mínimo lunar no es simétrico del máximo: es la mitad (-0,18 m)",
                     "esos valores son la mitad de los lunares"
                 ],
-                explicacion: "Con la constante de marea lunar G_Luna(R) = 2,628 m²/s², la marea de equilibrio lunar produce +0,36 m en la línea Tierra-Luna y −0,18 m en la perpendicular. La solar (G_Sol(R) = 1,207 m²/s²) da +0,16 m y −0,08 m; la solar es el 46 % de la lunar. Además r/r_Luna ≈ 1/60 y r/r_Sol ≈ 1/23600."
+                explicacion: "Con la constante de marea lunar G_Luna(R) = 2,628 m²/s², la marea de equilibrio lunar produce +0,36 m en la línea Tierra-Luna y -0,18 m en la perpendicular. La solar (G_Sol(R) = 1,207 m²/s²) da +0,16 m y -0,08 m; la solar es el 46 % de la lunar. Además r/r_Luna ≈ 1/60 y r/r_Sol ≈ 1/23600."
             },
             {
                 id: "g5-cmp23",
@@ -8754,7 +9941,7 @@ const BANCO = {
                     "no es igual en ambos sitios",
                     "sí hay deformación permanente, proporcional al término de largo periodo"
                 ],
-                explicacion: "El primer término del potencial de marea (independiente del tiempo sidéreo) deforma permanentemente los niveles: −0,26 m en los polos y +0,13 m en el ecuador. Los otros dos términos oscilan con periodos diurnos y semidiurnos."
+                explicacion: "El primer término del potencial de marea (independiente del tiempo sidéreo) deforma permanentemente los niveles: -0,26 m en los polos y +0,13 m en el ecuador. Los otros dos términos oscilan con periodos diurnos y semidiurnos."
             },
             {
                 id: "g5-cmp24",
@@ -8773,7 +9960,7 @@ const BANCO = {
                     "l es la mitad de h, no 0,6",
                     "ninguno vale 1 en el modelo homogéneo"
                 ],
-                explicacion: "Para una Tierra esférica homogénea: k = 0,6 y h = 2l (de donde l = 0,3). Con ellos, el potencial elástico es V_d = k·V_t, el desplazamiento radial Δr_el = h·V_t/g, el factor del gravímetro δ = 1 − 3k/2 + h y el del clinómetro γ = 1 + k − h."
+                explicacion: "Para una Tierra esférica homogénea: k = 0,6 y h = 2l (de donde l = 0,3). Con ellos, el potencial elástico es V_d = k·V_t, el desplazamiento radial Δr_el = h·V_t/g, el factor del gravímetro δ = 1 - 3k/2 + h y el del clinómetro γ = 1 + k - h."
             },
             {
                 id: "g5-cmp25",
@@ -8816,19 +10003,19 @@ const BANCO = {
             {
                 id: "g5-cmp27",
                 tipo: "hueco",
-                pregunta: "Sobre el elipsoide de nivel (u = b), el potencial normal vale U0 = (GM/E)·arctan(E/b) + ______, con E = √(a² − b²) la excentricidad lineal.",
+                pregunta: "Sobre el elipsoide de nivel (u = b), el potencial normal vale U0 = (GM/E)·arctan(E/b) + ______, con E = √(a² - b²) la excentricidad lineal.",
                 respuesta: "ω²a²/3",
                 respuestas: ["ω²a²/3", "a²ω²/3", "\\frac{\\omega^2 a^2}{3}", "ω²·a²/3", "(1/3)ω²a²"],
                 pista: "Es un tercio del potencial centrífugo evaluado con el semieje mayor.",
                 diagnostico: "confunde el término centrífugo de U0 con el potencial centrífugo completo ½ω²a²",
-                explicacion: "U0 = (GM/E)·arctan(E/b) + ω²a²/3. En el exterior, el potencial normal cerrado es U(u,β) = (GM/E)·arctan(E/u) + ½ω²a²·(q/q0)·(sin²β − 1/3) + ½ω²(u²+E²)·cos²β."
+                explicacion: "U0 = (GM/E)·arctan(E/b) + ω²a²/3. En el exterior, el potencial normal cerrado es U(u,β) = (GM/E)·arctan(E/u) + ½ω²a²·(q/q0)·(sin²β - 1/3) + ½ω²(u²+E²)·cos²β."
             },
             {
                 id: "g5-cmp28",
                 pregunta: "La fórmula cerrada de Somigliana para la gravedad normal sobre el elipsoide de nivel es:",
                 opciones: [
                     "γ = (a·γa·cos²φ + b·γb·sin²φ) / √(a²·cos²φ + b²·sin²φ).",
-                    "γ = γa·(1 + β·sin²φ), con β = (γb − γa)/γa.",
+                    "γ = γa·(1 + β·sin²φ), con β = (γb - γa)/γa.",
                     "γ = (a·γb·sin²φ + b·γa·cos²φ) / √(a²·sin²φ + b²·cos²φ).",
                     "γ = (γa + γb)/2, independiente de la latitud."
                 ],
@@ -8840,13 +10027,13 @@ const BANCO = {
                     "ha intercambiado γa y γb en el numerador",
                     "la gravedad normal sí depende de la latitud"
                 ],
-                explicacion: "Fórmula cerrada de Somigliana (1929): γ = (a·γa·cos²φ + b·γb·sin²φ)/√(a²·cos²φ + b²·sin²φ). La aproximación lineal es la de Newton: γ0 = γa·(1 + β·sin²φ), con β = (γb−γa)/γa el aplanamiento gravimétrico."
+                explicacion: "Fórmula cerrada de Somigliana (1929): γ = (a·γa·cos²φ + b·γb·sin²φ)/√(a²·cos²φ + b²·sin²φ). La aproximación lineal es la de Newton: γ0 = γa·(1 + β·sin²φ), con β = (γb-γa)/γa el aplanamiento gravimétrico."
             },
             {
                 id: "g5-cmp29",
                 pregunta: "El teorema de Pizzetti relaciona los parámetros del elipsoide de nivel mediante:",
                 opciones: [
-                    "2·γa/a + γb/b = 3·GM/(a²b) − 2ω².",
+                    "2·γa/a + γb/b = 3·GM/(a²b) - 2ω².",
                     "f + β = (5/2)·m, con m = ω²a²b/(GM).",
                     "U0 = (GM/E)·arctan(E/b) + ω²a²/3.",
                     "γ = (a·γa·cos²φ + b·γb·sin²φ)/√(a²·cos²φ + b²·sin²φ)."
@@ -8855,11 +10042,11 @@ const BANCO = {
                 pista: "La segunda es la forma aproximada del teorema de Clairaut; la tercera define U0; la cuarta es Somigliana.",
                 diagnosticos: [
                     null,
-                    "esa es la forma aproximada del teorema de Clairaut (forma exacta: f + (γb−γa)/γa = (ω²b/γa)·(1 + e'q0'/(2q0)))",
+                    "esa es la forma aproximada del teorema de Clairaut (forma exacta: f + (γb-γa)/γa = (ω²b/γa)·(1 + e'q0'/(2q0)))",
                     "esa igualdad define el potencial sobre el elipsoide de nivel",
                     "esa es la fórmula cerrada de Somigliana para la gravedad normal"
                 ],
-                explicacion: "Teorema de Pizzetti: 2γa/a + γb/b = 3GM/(a²b) − 2ω². Junto con Clairaut (aproximadamente f + β = (5/2)m, m = ω²a²b/GM ≈ ω²a/γa), ligan los parámetros geométricos (a, b, f), físicos (GM, ω) y gravimétricos (γa, γb): solo cuatro son independientes."
+                explicacion: "Teorema de Pizzetti: 2γa/a + γb/b = 3GM/(a²b) - 2ω². Junto con Clairaut (aproximadamente f + β = (5/2)m, m = ω²a²b/GM ≈ ω²a/γa), ligan los parámetros geométricos (a, b, f), físicos (GM, ω) y gravimétricos (γa, γb): solo cuatro son independientes."
             },
             {
                 id: "g5-cmp30",
@@ -8878,11 +10065,11 @@ const BANCO = {
                     "esos son los de Krassowsky",
                     "esos son los del GRS80"
                 ],
-                explicacion: "Elipsoide Internacional (Hayford, Madrid 1924): a = 6378388 m, f = 1/297, con γa = 978,049 gal (calculada por Heiskanen en 1928) y ω = 0,72921151×10⁻⁴ s⁻¹. Estocolmo 1930 adoptó la fórmula de Cassinis: γ = 978,0490·(1 + 0,0052884·sin²φ − 0,0000059·sin²2φ) gal. Valores derivados: b = 6356911,9 m, E = 521297,6 m, e'² = 0,00676817, m = 0,00344986, U0 = 6263978,7 kgal·m, kM = 3,9863290×10²⁹ cm³/s², M = 5,98×10²⁷ g, J2 = 0,0010920, J4 = −0,0000243."
+                explicacion: "Elipsoide Internacional (Hayford, Madrid 1924): a = 6378388 m, f = 1/297, con γa = 978,049 gal (calculada por Heiskanen en 1928) y ω = 0,72921151×10⁻⁴ s⁻¹. Estocolmo 1930 adoptó la fórmula de Cassinis: γ = 978,0490·(1 + 0,0052884·sin²φ - 0,0000059·sin²2φ) gal. Valores derivados: b = 6356911,9 m, E = 521297,6 m, e'² = 0,00676817, m = 0,00344986, U0 = 6263978,7 kgal·m, kM = 3,9863290×10²⁹ cm³/s², M = 5,98×10²⁷ g, J2 = 0,0010920, J4 = -0,0000243."
             },
             {
                 id: "g5-cmp31",
-                pregunta: "La fórmula internacional de la gravedad (Cassinis, Estocolmo 1930), expresada en gales, es γ = 978,0490·(1 + ______·sin²φ − 0,0000059·sin²2φ).",
+                pregunta: "La fórmula internacional de la gravedad (Cassinis, Estocolmo 1930), expresada en gales, es γ = 978,0490·(1 + ______·sin²φ - 0,0000059·sin²2φ).",
                 opciones: [
                     "0,0052884",
                     "0,00530024",
@@ -8893,11 +10080,11 @@ const BANCO = {
                 pista: "El coeficiente 0,00530024 pertenece a la fórmula del GRS80, no a la internacional de 1930.",
                 diagnosticos: [
                     null,
-                    "0,00530024 es el coeficiente de la fórmula del GRS80 (9,7803327·(1 + 0,00530024·sin²φ − 0,0000058·sin²2φ) m/s²)",
+                    "0,00530024 es el coeficiente de la fórmula del GRS80 (9,7803327·(1 + 0,00530024·sin²φ - 0,0000058·sin²2φ) m/s²)",
                     "0,0052788 no corresponde a ninguna de las dos fórmulas",
                     "0,005302 es el β (aplanamiento gravimétrico) estimado por Helmert en 1901, no el coeficiente de la fórmula"
                 ],
-                explicacion: "Fórmula internacional (Cassinis, 1930): γ = 978,0490·(1 + 0,0052884·sin²φ − 0,0000059·sin²2φ) gal. La del GRS80 es γ0 = 9,7803327·(1 + 0,00530024·sin²φ − 0,0000058·sin²2φ) m/s². Helmert (1901), ajustando unas 1400 gravedades con reducción free-air, obtuvo γa = 9,7803 m/s², β = 0,005302 y f = 1/298,3."
+                explicacion: "Fórmula internacional (Cassinis, 1930): γ = 978,0490·(1 + 0,0052884·sin²φ - 0,0000059·sin²2φ) gal. La del GRS80 es γ0 = 9,7803327·(1 + 0,00530024·sin²φ - 0,0000058·sin²2φ) m/s². Helmert (1901), ajustando unas 1400 gravedades con reducción free-air, obtuvo γa = 9,7803 m/s², β = 0,005302 y f = 1/298,3."
             },
             {
                 id: "g5-cmp32",
@@ -8916,7 +10103,7 @@ const BANCO = {
                     "esos son los del Elipsoide Internacional de 1924/1930",
                     "esos son los de Krassowsky"
                 ],
-                explicacion: "GRS80: a = 6378137 m, GM = 398600,5×10⁹ m³/s² (incluye la atmósfera), J2 = 1082,63×10⁻⁶ (excluye la deformación mareal permanente), ω = 7,292115×10⁻⁵ rad/s. Valores derivados: f = 1/298,2572, b = 6356752,3 m, e² = 0,00669438, c = 6399594 m, M0 = 6335439 m, U0 = 6,2636861×10⁷ m²/s², J4 = −2,371×10⁻⁶, m = 0,00344998, ∂γ/∂h = −0,30877·(1 − 0,00142·sin²φ)×10⁻⁵ s⁻²."
+                explicacion: "GRS80: a = 6378137 m, GM = 398600,5×10⁹ m³/s² (incluye la atmósfera), J2 = 1082,63×10⁻⁶ (excluye la deformación mareal permanente), ω = 7,292115×10⁻⁵ rad/s. Valores derivados: f = 1/298,2572, b = 6356752,3 m, e² = 0,00669438, c = 6399594 m, M0 = 6335439 m, U0 = 6,2636861×10⁷ m²/s², J4 = -2,371×10⁻⁶, m = 0,00344998, ∂γ/∂h = -0,30877·(1 - 0,00142·sin²φ)×10⁻⁵ s⁻²."
             },
             {
                 id: "g5-cmp33",
@@ -8935,7 +10122,7 @@ const BANCO = {
                     "en el ecuador M0 y N0 no son ambos a (salvo esfera)",
                     "la desigualdad N ≥ M no depende del hemisferio"
                 ],
-                explicacion: "M = a(1−e²)/(1−e²sin²φ)^{3/2}, N = a/(1−e²sin²φ)^{1/2} = p/cosφ. Como N ≥ M, en los polos ambos valen c = a²/b (radio de curvatura polar) y en el ecuador M0 = b²/a, N0 = a. La curvatura de una sección normal cualquiera sigue la fórmula de Euler: 1/Rα = cos²α/M + sin²α/N, y la curvatura media es H* = ½(1/M + 1/N)."
+                explicacion: "M = a(1-e²)/(1-e²sin²φ)^{3/2}, N = a/(1-e²sin²φ)^{1/2} = p/cosφ. Como N ≥ M, en los polos ambos valen c = a²/b (radio de curvatura polar) y en el ecuador M0 = b²/a, N0 = a. La curvatura de una sección normal cualquiera sigue la fórmula de Euler: 1/Rα = cos²α/M + sin²α/N, y la curvatura media es H* = ½(1/M + 1/N)."
             },
             {
                 id: "g5-cmp34",
@@ -8960,10 +10147,10 @@ const BANCO = {
                 id: "g5-cmp35",
                 pregunta: "Las coordenadas geodésicas tridimensionales (φ, λ, h) se relacionan con las cartesianas geocéntricas por:",
                 opciones: [
-                    "x = (N+h)·cosφ·cosλ, y = (N+h)·cosφ·sinλ, z = ((1−e²)·N+h)·sinφ.",
-                    "x = (M+h)·cosφ·cosλ, y = (M+h)·cosφ·sinλ, z = ((1−e²)·M+h)·sinφ.",
-                    "x = (N+h)·sinφ·cosλ, y = (N+h)·sinφ·sinλ, z = ((1−e²)·N+h)·cosφ.",
-                    "x = N·cosφ·cosλ, y = N·cosφ·sinλ, z = (1−e²)·N·sinφ, sin sumar h."
+                    "x = (N+h)·cosφ·cosλ, y = (N+h)·cosφ·sinλ, z = ((1-e²)·N+h)·sinφ.",
+                    "x = (M+h)·cosφ·cosλ, y = (M+h)·cosφ·sinλ, z = ((1-e²)·M+h)·sinφ.",
+                    "x = (N+h)·sinφ·cosλ, y = (N+h)·sinφ·sinλ, z = ((1-e²)·N+h)·cosφ.",
+                    "x = N·cosφ·cosλ, y = N·cosφ·sinλ, z = (1-e²)·N·sinφ, sin sumar h."
                 ],
                 correcta: 0,
                 pista: "La proyección de Helmert baja el punto P sobre el elipsoide siguiendo la normal; en el ecuador la normal corta al eje a distancia N.",
@@ -8973,7 +10160,7 @@ const BANCO = {
                     "φ entra por cos en x e y y por sin en z",
                     "h es la altura sobre el elipsoide y debe sumarse en las tres componentes"
                 ],
-                explicacion: "r = r_Q + h·n, con r_Q = N·(cosφcosλ, cosφsinλ, (1−e²)sinφ): x = (N+h)cosφcosλ, y = (N+h)cosφsinλ, z = ((1−e²)N+h)sinφ. La conversión inversa (x,y,z) → (φ,λ,h) se resuelve por iteración, que converge rápido porque h ≪ N; Bowring (1985) dio una solución especialmente estable."
+                explicacion: "r = r_Q + h·n, con r_Q = N·(cosφcosλ, cosφsinλ, (1-e²)sinφ): x = (N+h)cosφcosλ, y = (N+h)cosφsinλ, z = ((1-e²)N+h)sinφ. La conversión inversa (x,y,z) → (φ,λ,h) se resuelve por iteración, que converge rápido porque h ≪ N; Bowring (1985) dio una solución especialmente estable."
             },
             {
                 id: "g5-cmp36",
@@ -8992,7 +10179,7 @@ const BANCO = {
                     "las plomadas normales sí se curvan (en el meridiano), porque los niveles normales no son paralelos",
                     "la dependencia es sin2φ y el gradiente vertical, no el horizontal, es el de 0,3×10⁻⁵ s⁻²"
                 ],
-                explicacion: "Sobre el elipsoide, la plomada normal se curva solo en el meridiano: κ^N = (β/M)·sin2φ. El gradiente horizontal normal en GRS80 es ∂γ/∂x = 8,2·sin2φ n s⁻² (hacia latitud creciente). El gradiente vertical es ∂γ/∂h ≈ −0,30877×10⁻⁵ s⁻²."
+                explicacion: "Sobre el elipsoide, la plomada normal se curva solo en el meridiano: κ^N = (β/M)·sin2φ. El gradiente horizontal normal en GRS80 es ∂γ/∂x = 8,2·sin2φ n s⁻² (hacia latitud creciente). El gradiente vertical es ∂γ/∂h ≈ -0,30877×10⁻⁵ s⁻²."
             },
             {
                 id: "g5-cmp37",
@@ -9004,41 +10191,41 @@ const BANCO = {
                     "H^N = N (ondulación del geoide) y el teluroide es el elipsoide de nivel."
                 ],
                 correcta: 0,
-                pista: "C = U0 − U_Q = W0 − W_P es el número geopotencial, común a ambos mundos.",
+                pista: "C = U0 - U_Q = W0 - W_P es el número geopotencial, común a ambos mundos.",
                 diagnosticos: [
                     null,
                     "la altura normal usa la gravedad NORMAL media γ̄, no la real; y el teluroide no es superficie de nivel, corta a los niveles normales",
                     "no se puede usar la gravedad del punto sin promediar, y el teluroide no es el geoide",
                     "H^N no es la ondulación N = T/γ"
                 ],
-                explicacion: "H^N = C/γ̄ con γ̄ = (1/H^N)∫γ dH^N. El punto Q del teluroide cumple U_Q = W_P (mismo potencial que P respecto a sus superficies de referencia, con U0 = W0); el teluroide no es superficie de nivel. Al extender H^N hacia abajo se obtiene el cuasigeoide, que no es nivel pero se aproxima al geoide (ζ ≈ h − H^N)."
+                explicacion: "H^N = C/γ̄ con γ̄ = (1/H^N)∫γ dH^N. El punto Q del teluroide cumple U_Q = W_P (mismo potencial que P respecto a sus superficies de referencia, con U0 = W0); el teluroide no es superficie de nivel. Al extender H^N hacia abajo se obtiene el cuasigeoide, que no es nivel pero se aproxima al geoide (ζ ≈ h - H^N)."
             },
             {
                 id: "g5-cmp38",
-                pregunta: "En el problema exterior de la geodesia física, el potencial perturbador T = W − U cumple en el exterior ΔT = 0 y en la superficie de referencia una condición de contorno lineal de tipo Robin (o Hilbert-Robin):",
+                pregunta: "En el problema exterior de la geodesia física, el potencial perturbador T = W - U cumple en el exterior ΔT = 0 y en la superficie de referencia una condición de contorno lineal de tipo Robin (o Hilbert-Robin):",
                 opciones: [
-                    "Δg ≈ −∂T/∂h + (1/γ)·(∂γ/∂h)·T sobre la superficie de referencia.",
-                    "Δg = −∂T/∂h únicamente (condición de Neumann pura).",
+                    "Δg ≈ -∂T/∂h + (1/γ)·(∂γ/∂h)·T sobre la superficie de referencia.",
+                    "Δg = -∂T/∂h únicamente (condición de Neumann pura).",
                     "T = 0 sobre toda la superficie (condición de Dirichlet).",
-                    "Δg ≈ −∂T/∂r − 2T/R en aproximación esférica, sin término de curvatura."
+                    "Δg ≈ -∂T/∂r - 2T/R en aproximación esférica, sin término de curvatura."
                 ],
                 correcta: 0,
-                pista: "La condición mezcla el valor de T y su derivada normal; en esfera ∂γ/∂h ≈ −2γ/R.",
+                pista: "La condición mezcla el valor de T y su derivada normal; en esfera ∂γ/∂h ≈ -2γ/R.",
                 diagnosticos: [
                     null,
                     "eso sería una condición de Neumann pura; la de Stokes/Robin mezcla T y ∂T/∂h",
                     "T no se anula en la superficie: vale γN por la fórmula de Bruns",
                     "esa es la forma esférica de la misma condición, no una condición distinta sin término de curvatura; la opción correcta es la general"
                 ],
-                explicacion: "El problema de contorno: ΔT = 0 en el exterior, decaimiento en el infinito y, sobre la superficie de referencia, Δg ≈ −∂T/∂h + (1/γ)(∂γ/∂h)T (condición de Robin). En aproximación esférica (∂γ/∂h ≈ −2γ/R): Δg ≈ −∂T/∂r − 2T/R. Recuperado T, la fórmula de Bruns N = T/γ da el geoide."
+                explicacion: "El problema de contorno: ΔT = 0 en el exterior, decaimiento en el infinito y, sobre la superficie de referencia, Δg ≈ -∂T/∂h + (1/γ)(∂γ/∂h)T (condición de Robin). En aproximación esférica (∂γ/∂h ≈ -2γ/R): Δg ≈ -∂T/∂r - 2T/R. Recuperado T, la fórmula de Bruns N = T/γ da el geoide."
             },
             {
                 id: "g5-cmp39",
                 pregunta: "El elipsoide triaxial ajustado a partir de coeficientes de satélite dio (Lundquist y Vess, 1966):",
                 opciones: [
-                    "Una diferencia entre semiejes ecuatoriales a1 − a2 = 69 m, con el semieje mayor en longitud λ1 = 345°15′.",
-                    "a1 − a2 = 6,9 m en λ1 = 34°30′.",
-                    "a1 − a2 = 690 m en λ1 = 15°15′.",
+                    "Una diferencia entre semiejes ecuatoriales a1 - a2 = 69 m, con el semieje mayor en longitud λ1 = 345°15′.",
+                    "a1 - a2 = 6,9 m en λ1 = 34°30′.",
+                    "a1 - a2 = 690 m en λ1 = 15°15′.",
                     "Un elipsoide esférico: a1 = a2, confirmando la simetría ecuatorial."
                 ],
                 correcta: 0,
@@ -9049,7 +10236,7 @@ const BANCO = {
                     "son 690 m, un orden de magnitud de más",
                     "sí hay elipticidad ecuatorial, aunque pequeña"
                 ],
-                explicacion: "El modelo triaxial da a1 − a2 = 69 m con λ1 = 345°15′ (unos 15° O). Como las desviaciones del elipsoide biaxial respecto del geoide son del mismo orden, el triaxial no supone una mejora decisiva y no sirve como figura normal física."
+                explicacion: "El modelo triaxial da a1 - a2 = 69 m con λ1 = 345°15′ (unos 15° O). Como las desviaciones del elipsoide biaxial respecto del geoide son del mismo orden, el triaxial no supone una mejora decisiva y no sirve como figura normal física."
             },
             {
                 id: "g5-cmp40",
@@ -9072,22 +10259,22 @@ const BANCO = {
             },
             {
                 id: "g5-cmp41",
-                pregunta: "En un elipsoide de revolución con semiejes a > b, excentricidad e = E/a y aplanamiento f = (a−b)/a, ¿qué igualdad es correcta?",
+                pregunta: "En un elipsoide de revolución con semiejes a > b, excentricidad e = E/a y aplanamiento f = (a-b)/a, ¿qué igualdad es correcta?",
                 opciones: [
-                    "b/a = 1 − f = √(1 − e²).",
-                    "b/a = 1 − f = 1 − e².",
+                    "b/a = 1 - f = √(1 - e²).",
+                    "b/a = 1 - f = 1 - e².",
                     "a/b = 1 + f = √(1 + e²).",
-                    "b/a = f = √(1 − e²)."
+                    "b/a = f = √(1 - e²)."
                 ],
                 correcta: 0,
-                pista: "Parte de e² = (a² − b²)/a² y f = (a − b)/a.",
+                pista: "Parte de e² = (a² - b²)/a² y f = (a - b)/a.",
                 diagnosticos: [
                     null,
-                    "√(1 − e²) no es 1 − e²: con e² = 0,00669438, √(1 − e²) ≈ 0,99664 mientras que 1 − e² ≈ 0,99331",
+                    "√(1 - e²) no es 1 - e²: con e² = 0,00669438, √(1 - e²) ≈ 0,99664 mientras que 1 - e² ≈ 0,99331",
                     "a/b es mayor que 1, no puede valer 1 + f con f ≈ 1/298 ni √(1+e²) ≈ 1 + e²/2",
-                    "b/a no es igual a f: f = 1 − b/a, es decir, b/a = 1 − f"
+                    "b/a no es igual a f: f = 1 - b/a, es decir, b/a = 1 - f"
                 ],
-                explicacion: "e² = (a²−b²)/a², así que √(1−e²) = b/a; y f = (a−b)/a, así que 1−f = b/a. Además e'² = e²/(1−e²), con e' = E/b la excentricidad segunda."
+                explicacion: "e² = (a²-b²)/a², así que √(1-e²) = b/a; y f = (a-b)/a, así que 1-f = b/a. Además e'² = e²/(1-e²), con e' = E/b la excentricidad segunda."
             },
             {
                 id: "g5-cmp42",
@@ -9106,7 +10293,7 @@ const BANCO = {
                     "los exponentes están cambiados: a la geocéntrica le corresponde (b/a)² y a la reducida (b/a)",
                     "φ' nunca es igual a φ salvo en el ecuador y en el polo"
                 ],
-                explicacion: "tanφ' = (b/a)²·tanφ y tanβ = (b/a)·tanφ. Cerca del ecuador, φ − φ' ≈ (e²/2)·sen(2φ) ≈ 2(φ − β), así que la geocéntrica se desvía el doble que la reducida."
+                explicacion: "tanφ' = (b/a)²·tanφ y tanβ = (b/a)·tanφ. Cerca del ecuador, φ - φ' ≈ (e²/2)·sen(2φ) ≈ 2(φ - β), así que la geocéntrica se desvía el doble que la reducida."
             },
             {
                 id: "g5-cmp43",
@@ -9135,7 +10322,7 @@ const BANCO = {
                     "el horizontal es 10⁻⁹, no 10⁻⁸",
                     "la dependencia angular es sen(2φ), que se anula en el ecuador y en el polo, no cos(2φ)"
                 ],
-                explicacion: "GRS80: ∂γ/∂x ≈ 8,2·sen(2φ)×10⁻⁹ s⁻² (unos 8 Eötvös a 45°). El gradiente vertical es ∂γ/∂h ≈ −0,30877·(1 − 0,00142·sen²φ)×10⁻⁵ s⁻²."
+                explicacion: "GRS80: ∂γ/∂x ≈ 8,2·sen(2φ)×10⁻⁹ s⁻² (unos 8 Eötvös a 45°). El gradiente vertical es ∂γ/∂h ≈ -0,30877·(1 - 0,00142·sen²φ)×10⁻⁵ s⁻²."
             },
             {
                 id: "g5-cmp45",
@@ -9461,7 +10648,7 @@ const BANCO = {
                 diagnosticos: [
                     null,
                     "ha invertido las definiciones: es la anomalía la que usa Q",
-                    "confunde la perturbación con su derivada vertical (−∂T/∂h) y la anomalía con la ondulación N = T/γ",
+                    "confunde la perturbación con su derivada vertical (-∂T/∂h) y la anomalía con la ondulación N = T/γ",
                     "no son idénticas: difieren en el término (∂γ/∂h)·N que traslada γ de Q a P"
                 ],
                 explicacion: "Perturbación: δg = g_P - γ_P (mismo punto), con δ = grad T y δg = -∂T/∂h. Anomalía clásica: Δg = g_P - γ_Q (P en el geoide, Q en el elipsoide). Se relacionan por Δg ≈ -∂T/∂h + (1/γ)(∂γ/∂h)·T. La fórmula de Bruns (N = T/γ) y la ecuación de Bruns del gradiente son otras dos cosas distintas."
@@ -10605,29 +11792,29 @@ const BANCO = {
                 correcta: 1,
                 pista: "0,0052884 aparece en la fórmula internacional de Cassinis de 1930, no en la del GRS80.",
                 diagnosticos: [
-                    "en el GRS80 el coeficiente es 0,00530024 (γ0 = 9,7803327·(1 + 0,00530024·sin²φ − 0,0000058·sin²2φ) m/s²); el 0,0052884 es de la fórmula de Cassinis de 1930",
+                    "en el GRS80 el coeficiente es 0,00530024 (γ0 = 9,7803327·(1 + 0,00530024·sin²φ - 0,0000058·sin²2φ) m/s²); el 0,0052884 es de la fórmula de Cassinis de 1930",
                     null
                 ],
-                explicacion: "GRS80: γ0 = 9,7803327·(1 + 0,00530024·sin²φ − 0,0000058·sin²2φ) m/s². La internacional (Cassinis 1930): γ = 978,0490·(1 + 0,0052884·sin²φ − 0,0000059·sin²2φ) gal."
+                explicacion: "GRS80: γ0 = 9,7803327·(1 + 0,00530024·sin²φ - 0,0000058·sin²2φ) m/s². La internacional (Cassinis 1930): γ = 978,0490·(1 + 0,0052884·sin²φ - 0,0000059·sin²2φ) gal."
             },
             {
                 id: "g5-p65",
                 pregunta: "Para una Tierra esférica homogénea (k = 0,6, h = 2l), el factor con que un gravímetro registra la marea (factor de amplificación δ) es:",
                 opciones: [
-                    "δ = 1 − 3k/2 + h.",
-                    "δ = 1 + k − h.",
-                    "δ = 1 − 2k + h.",
-                    "δ = 1 + 3k/2 − h."
+                    "δ = 1 - 3k/2 + h.",
+                    "δ = 1 + k - h.",
+                    "δ = 1 - 2k + h.",
+                    "δ = 1 + 3k/2 - h."
                 ],
                 correcta: 0,
-                pista: "El clinómetro usa γ = 1 + k − h; el gravímetro, otro factor distinto.",
+                pista: "El clinómetro usa γ = 1 + k - h; el gravímetro, otro factor distinto.",
                 diagnosticos: [
                     null,
-                    "1 + k − h es el factor del clinómetro (desviación angular de la vertical), no del gravímetro",
+                    "1 + k - h es el factor del clinómetro (desviación angular de la vertical), no del gravímetro",
                     "el término de k en el gravímetro es 3k/2, no 2k",
                     "los signos están invertidos"
                 ],
-                explicacion: "Gravímetro: δ = 1 − 3k/2 + h. Clinómetro: γ = 1 + k − h. Con k = 0,6 y h = 2l, y el potencial elástico V_el = k·V_t."
+                explicacion: "Gravímetro: δ = 1 - 3k/2 + h. Clinómetro: γ = 1 + k - h. Con k = 0,6 y h = 2l, y el potencial elástico V_el = k·V_t."
             },
             {
                 id: "g5-p66",
@@ -10637,21 +11824,21 @@ const BANCO = {
                 respuestas: ["-Wxz/g", "-Wxz\\,/\\,g", "-\\,W_{xz}/g", "-W_{xz}/g", "-Wxz\\,/g"],
                 pista: "Es la derivada horizontal de la componente vertical de la gravedad, dividida entre g.",
                 diagnostico: "confunde κx con la curvatura de la superficie de nivel: κx = -Wxz/g, no -Wxx/g; la componente y sería -Wyz/g",
-                explicacion: "κx = −Wxz/g y κy = −Wyz/g son las curvaturas de la línea de la plomada en los planos meridiano y primer vertical; la curvatura total es κ = (1/g)·√(Wxz² + Wyz²)."
+                explicacion: "κx = -Wxz/g y κy = -Wyz/g son las curvaturas de la línea de la plomada en los planos meridiano y primer vertical; la curvatura total es κ = (1/g)·√(Wxz² + Wyz²)."
             },
             {
                 id: "g5-p67",
                 tipo: "hueco",
                 pregunta: "La componente este de la desviación de la vertical, en función de la longitud astronómica Λ y la geodésica λ del mismo punto, es η = ______.",
-                respuesta: "(Λ−λ)·cosφ",
-                respuestas: ["(Λ−λ)·cosφ", "(Λ-λ)cosφ", "(λ−Λ)·cosφ con signo contrario no", "(Λ−λ)\\cos\\varphi", "cosφ·(Λ−λ)"],
-                pista: "La componente norte es ξ = Φ − φ; la este lleva el coseno de la latitud.",
-                diagnostico: "le falta el cosφ o invierte el signo: η = (Λ−λ)·cosφ, mientras que ξ = Φ−φ no lleva coseno",
-                explicacion: "ξ = Φ − φ (componente meridiana) y η = (Λ − λ)·cosφ (componente primer vertical). Ambas son las componentes angulares de la desviación de la vertical."
+                respuesta: "(Λ-λ)·cosφ",
+                respuestas: ["(Λ-λ)·cosφ", "(Λ-λ)cosφ", "(λ-Λ)·cosφ con signo contrario no", "(Λ-λ)\\cos\\varphi", "cosφ·(Λ-λ)"],
+                pista: "La componente norte es ξ = Φ - φ; la este lleva el coseno de la latitud.",
+                diagnostico: "le falta el cosφ o invierte el signo: η = (Λ-λ)·cosφ, mientras que ξ = Φ-φ no lleva coseno",
+                explicacion: "ξ = Φ - φ (componente meridiana) y η = (Λ - λ)·cosφ (componente primer vertical). Ambas son las componentes angulares de la desviación de la vertical."
             },
             {
                 id: "g5-p68",
-                pregunta: "El factor de forma dinámico J2 = −C2 de la Tierra, según el modelo EGM96 (sistema tide-free), vale aproximadamente:",
+                pregunta: "El factor de forma dinámico J2 = -C2 de la Tierra, según el modelo EGM96 (sistema tide-free), vale aproximadamente:",
                 opciones: [
                     "1,08263×10⁻³.",
                     "4,84165×10⁻⁴.",
@@ -10659,14 +11846,14 @@ const BANCO = {
                     "1,0920×10⁻²."
                 ],
                 correcta: 0,
-                pista: "C̄20 en EGM96 es −4,84165×10⁻⁴; J2 = −C̄20 lo duplica aproximadamente por el factor de normalización.",
+                pista: "C̄20 en EGM96 es -4,84165×10⁻⁴; J2 = -C̄20 lo duplica aproximadamente por el factor de normalización.",
                 diagnosticos: [
                     null,
-                    "4,84165×10⁻⁴ es el valor de C̄20, no de J2 (J2 = −C2, con C2 ≈ −1,08263×10⁻³ en la normalización habitual)",
+                    "4,84165×10⁻⁴ es el valor de C̄20, no de J2 (J2 = -C2, con C2 ≈ -1,08263×10⁻³ en la normalización habitual)",
                     "2,371×10⁻⁶ es el J4 del GRS80",
                     "1,0920×10⁻² es diez veces el J2 del Elipsoide Internacional (0,0010920)"
                 ],
-                explicacion: "J2 = −C2 ≈ 1,08263×10⁻³ (factor de forma dinámico). En EGM96 tide-free, C̄20 = −4,84165×10⁻⁴. El elipsoide internacional daba J2 = 0,0010920."
+                explicacion: "J2 = -C2 ≈ 1,08263×10⁻³ (factor de forma dinámico). En EGM96 tide-free, C̄20 = -4,84165×10⁻⁴. El elipsoide internacional daba J2 = 0,0010920."
             },
             {
                 id: "g5-p69",
@@ -10715,10 +11902,10 @@ const BANCO = {
                 id: "g5-p72",
                 pregunta: "En el modelo triaxial ajustado con datos de satélite (Lundquist y Vess, 1966), la diferencia entre los semiejes ecuatoriales y la longitud del semieje mayor son:",
                 opciones: [
-                    "a1 − a2 = 69 m, con λ1 = 345°15′.",
-                    "a1 − a2 = 6,9 m, con λ1 = 34°30′.",
-                    "a1 − a2 = 690 m, con λ1 = 15°15′.",
-                    "a1 − a2 = 69 m, con λ1 = 15°15′."
+                    "a1 - a2 = 69 m, con λ1 = 345°15′.",
+                    "a1 - a2 = 6,9 m, con λ1 = 34°30′.",
+                    "a1 - a2 = 690 m, con λ1 = 15°15′.",
+                    "a1 - a2 = 69 m, con λ1 = 15°15′."
                 ],
                 correcta: 0,
                 pista: "La elipticidad ecuatorial es pequeña, del orden de decenas de metros.",
@@ -10728,14 +11915,14 @@ const BANCO = {
                     "son 690 m, un orden de magnitud de más",
                     "la longitud del semieje mayor es 345°15′, no 15°15′"
                 ],
-                explicacion: "Modelo triaxial: a1 − a2 = 69 m y λ1 = 345°15′. Tan pequeña elipticidad no justifica sustituir el elipsoide biaxial como figura normal."
+                explicacion: "Modelo triaxial: a1 - a2 = 69 m y λ1 = 345°15′. Tan pequeña elipticidad no justifica sustituir el elipsoide biaxial como figura normal."
             },
             {
                 id: "g5-p73",
                 pregunta: "Respecto del nivel medio del mar (MSL), el desnivel del Atlántico al Pacífico a lo largo de la costa de Estados Unidos es aproximadamente:",
                 opciones: [
                     "+0,6 a +0,7 m (el Pacífico queda más alto).",
-                    "−0,6 a −0,7 m (el Atlántico queda más alto).",
+                    "-0,6 a -0,7 m (el Atlántico queda más alto).",
                     "+6 a +7 m.",
                     "0 m exactamente, porque el geoide coincide con el MSL."
                 ],
@@ -10764,12 +11951,12 @@ const BANCO = {
             {
                 id: "g5-p75",
                 tipo: "hueco",
-                pregunta: "En aproximación esférica, la anomalía de la gravedad en función del potencial perturbador T sobre la esfera de radio R es Δg ≈ −∂T/∂r − ______.",
+                pregunta: "En aproximación esférica, la anomalía de la gravedad en función del potencial perturbador T sobre la esfera de radio R es Δg ≈ -∂T/∂r - ______.",
                 respuesta: "2T/R",
                 respuestas: ["2T/R", "2\\,T/R", "2T\\,/\\,R", "2·T/R"],
-                pista: "Sale de la condición de Robin con ∂γ/∂h ≈ −2γ/R.",
-                diagnostico: "el segundo término es 2T/R (positivo en la expresión de Δg, con signo menos delante): Δg ≈ −∂T/∂r − 2T/R",
-                explicacion: "Condición de Robin esférica: Δg ≈ −∂T/∂r − 2T/R, porque ∂γ/∂h ≈ −2γ/R. En el elipsoide: Δg ≈ −∂T/∂h + (1/γ)(∂γ/∂h)·T."
+                pista: "Sale de la condición de Robin con ∂γ/∂h ≈ -2γ/R.",
+                diagnostico: "el segundo término es 2T/R (positivo en la expresión de Δg, con signo menos delante): Δg ≈ -∂T/∂r - 2T/R",
+                explicacion: "Condición de Robin esférica: Δg ≈ -∂T/∂r - 2T/R, porque ∂γ/∂h ≈ -2γ/R. En el elipsoide: Δg ≈ -∂T/∂h + (1/γ)(∂γ/∂h)·T."
             },
             {
                 id: "g5-p76",
@@ -10829,26 +12016,26 @@ const BANCO = {
                 respuestas: ["5/2", "(5/2)", "2,5", "5m/2 (la relación es con m)", "5/2·m como factor"],
                 pista: "Con m ≈ 0,00345 sale f + β ≈ 0,0086, coherente con f ≈ 1/298 y β ≈ 0,0053.",
                 diagnostico: "el coeficiente es 5/2 = 2,5, no 1 ni 3/2; comprueba que f + β ≈ 2,5·0,00345 ≈ 0,0086",
-                explicacion: "Clairaut: f + β ≈ (5/2)·m, con m = ω²a²b/GM ≈ ω²a/γa ≈ 0,00345 en el GRS80. La forma exacta es f + (γb−γa)/γa = (ω²b/γa)(1 + e'q0'/(2q0))."
+                explicacion: "Clairaut: f + β ≈ (5/2)·m, con m = ω²a²b/GM ≈ ω²a/γa ≈ 0,00345 en el GRS80. La forma exacta es f + (γb-γa)/γa = (ω²b/γa)(1 + e'q0'/(2q0))."
             },
             {
                 id: "g5-p80",
                 pregunta: "La variación de la gravedad medida en un punto debida a la marea lunar es del orden de:",
                 opciones: [
-                    "−0,11 a +0,05 ×10⁻⁵ m/s².",
-                    "−0,11 a +0,05 ×10⁻³ m/s².",
-                    "−1,1 a +0,5 ×10⁻⁵ m/s².",
-                    "−0,11 a +0,05 m/s²."
+                    "-0,11 a +0,05 ×10⁻⁵ m/s².",
+                    "-0,11 a +0,05 ×10⁻³ m/s².",
+                    "-1,1 a +0,5 ×10⁻⁵ m/s².",
+                    "-0,11 a +0,05 m/s²."
                 ],
                 correcta: 0,
                 pista: "La desviación de la plomada llega a unos ±0,017 segundos de arco.",
                 diagnosticos: [
                     null,
                     "es 10⁻⁵, no 10⁻³ (serían 100 veces mayor)",
-                    "las cifras son −0,11 a +0,05, no −1,1 a +0,5",
+                    "las cifras son -0,11 a +0,05, no -1,1 a +0,5",
                     "10⁻⁵ m/s² son unos 2 mgal, no m/s² enteros"
                 ],
-                explicacion: "La marea lunar cambia g en el punto entre −0,11×10⁻⁵ y +0,05×10⁻⁵ m/s² y desvía la plomada hasta ±0,017″. La deformación permanente de los niveles es de −0,26 m en los polos y +0,13 m en el ecuador."
+                explicacion: "La marea lunar cambia g en el punto entre -0,11×10⁻⁵ y +0,05×10⁻⁵ m/s² y desvía la plomada hasta ±0,017″. La deformación permanente de los niveles es de -0,26 m en los polos y +0,13 m en el ecuador."
             },
             {
                 id: "g5-p81",
@@ -10870,7 +12057,7 @@ const BANCO = {
                 respuestas: ["astronómicas", "astronomicas", "astronómica", "Astronómicas"],
                 pista: "Son Φ y Λ; las geodésicas, en cambio, son las del elipsoide.",
                 diagnostico: "no son las geodésicas (que dependen del elipsoide elegido) ni las geocéntricas (ligadas al centro de masas)",
-                explicacion: "Latitud y longitud astronómicas (Φ, Λ) se definen por la dirección de la plomada en el punto. La latitud geodésica φ es la normal al elipsoide. Su diferencia es la desviación de la vertical: ξ = Φ − φ, η = (Λ − λ)cosφ."
+                explicacion: "Latitud y longitud astronómicas (Φ, Λ) se definen por la dirección de la plomada en el punto. La latitud geodésica φ es la normal al elipsoide. Su diferencia es la desviación de la vertical: ξ = Φ - φ, η = (Λ - λ)cosφ."
             },
             {
                 id: "g5-p83",
@@ -10882,7 +12069,7 @@ const BANCO = {
                     "las ortométricas (H = C/ḡ) son las que se apoyan en el geoide; las normales (H^N = C/γ̄) se apoyan en el cuasigeoide",
                     null
                 ],
-                explicacion: "Alturas ortométricas H = C/ḡ, medidas a lo largo de la plomada desde el geoide. Alturas normales H^N = C/γ̄, desde el cuasigeoide (que no es superficie de nivel). La diferencia es la ondulación residual ζ ≈ h − H^N."
+                explicacion: "Alturas ortométricas H = C/ḡ, medidas a lo largo de la plomada desde el geoide. Alturas normales H^N = C/γ̄, desde el cuasigeoide (que no es superficie de nivel). La diferencia es la ondulación residual ζ ≈ h - H^N."
             }
         ]
     }
@@ -10894,10 +12081,106 @@ const BANCO = {
 //                         reverso: "explicación" }, ... ] }
 // Las fichas se repasan en la pestaña «Fichas», girándose al tocarlas.
 const FICHAS = {
+    "Tema 0 · Introducción": [
+        {
+            "anverso": "Los cinco ingredientes de un sistema de coordenadas celestes",
+            "reverso": "1) Origen O (punto arbitrario). 2) Plano fundamental, que determina el círculo máximo fundamental, el eje fundamental, sus polos y los círculos máximos secundarios. 3) Punto fundamental C sobre el círculo fundamental. 4) Sentido de medida de los ángulos (directo, antihorario, o retrógrado, horario). 5) Las coordenadas esféricas del astro medidas desde el círculo fundamental y el punto fundamental."
+        },
+        {
+            "anverso": "Sistemas según el origen y según el plano fundamental",
+            "reverso": "Según el origen: topocéntrico (lugar de observación), geocéntrico, heliocéntrico, planetocéntrico. Según el plano fundamental: horizontales (plano del horizonte), ecuatoriales, eclípticas (plano de la eclíptica) y galácticas (plano de simetría de la Galaxia). Combinaciones sin sentido, como horizontales geocéntricas o eclípticas topocéntricas, no se usan."
+        },
+        {
+            "anverso": "Correcciones a los sistemas de referencia astronómicos (con cifras clave)",
+            "reverso": "Paralaje: cambio de origen topocéntrico/geocéntrico. Precesión: el punto Aries retrocede unos 50″/año. Nutación: oscilación del polo, componente principal 9,2″ en 18,6 años. Refracción: eleva la altura aparente, 0 en el cénit y unos 34′ en el horizonte. Aberración anual: 20,492″ por la velocidad orbital terrestre. Movimiento propio: desplazamiento secular por la velocidad real de la estrella."
+        },
+        {
+            "anverso": "Geoide, elipsoide de referencia y ED50",
+            "reverso": "Geoide: superficie equipotencial W = V + Φ = cte (Gauss), coincide con el nivel medio del mar. Elipsoide de referencia: modelo geométrico de dos ejes (Cassinis). ED50 en la Península: elipsoide de Hayford (a = 6378388 m, f = 1/297), punto fundamental en Potsdam, cota cero en el nivel medio del mar de Alicante, longitudes desde Greenwich."
+        },
+        {
+            "anverso": "Clasificación de las proyecciones cartográficas",
+            "reverso": "Según las distorsiones: conformes (conservan ángulos y formas locales), equivalentes (conservan superficies) y arbitrarias. Según la superficie de proyección: cilíndricas, cónicas y poliédricas. La UTM es cilíndrica transversa conforme en husos de 6° de longitud. Ninguna proyección puede ser a la vez conforme y equivalente salvo casos triviales."
+        }
+    ],
+    "Tema 1 · Trigonometría esférica": [
+        {
+            "anverso": "Teorema del coseno y teorema del seno esféricos",
+            "reverso": "Coseno: cos a = cos b cos c + sen b sen c cos A (y cíclicas); dual: cos A = -cos B cos C + sen B sen C cos a. Seno: sen A/sen a = sen B/sen b = sen C/sen c. Bessel: sen a cos B = cos b sen c - sen b cos c cos A (y cíclicas)."
+        },
+        {
+            "anverso": "Analogías de Gauss-Delambre (las seis)",
+            "reverso": "sen((A+B)/2)/cos(C/2) = cos((b-c)/2)/cos(a/2) · sen((A-B)/2)/cos(C/2) = sen((b-c)/2)/sen(a/2) · tg((A+B)/2)/cot(C/2) = cos((b-c)/2)/cos((b+c)/2) · tg((A-B)/2)/cot(C/2) = sen((b-c)/2)/sen((b+c)/2) · cos((A+B)/2)/sen(C/2) = cos((b+c)/2)/cos(a/2) · cos((A-B)/2)/sen(C/2) = sen((b+c)/2)/sen(a/2). Sirven con dos ángulos y el lado comprendido o dos lados y el ángulo comprendido."
+        },
+        {
+            "anverso": "Pentágono de Neper (triángulo rectángulo en C)",
+            "reverso": "Elementos: co-a, co-b, a, b y co-C (complementos de catetos e hipotenusa). Regla 1: cos(el) = sen(op1)·sen(op2). Regla 2: cos(el) = cot(ad1)·cot(ad2). Ejemplo: cos a = cot B · cot C... con C = 90° se simplifica."
+        },
+        {
+            "anverso": "Fórmulas de las cuatro partes, de Cagnoli y de Borda",
+            "reverso": "Cuatro partes: cos a cos C = sen a cot b - sen C cot B. Cagnoli: sen a sen b + cos a cos b cos C = sen A sen B - cos A cos B cos c. Borda (semiperímetro p): sen²(A/2) = sen(p-b)sen(p-c)/(sen b sen c). Con semiexceso E: sen²(a/2) = sen E · sen(A-E)/(sen B sen C)."
+        },
+        {
+            "anverso": "Casos de resolución de un triángulo esférico oblicuángulo",
+            "reverso": "3 lados: teorema del coseno. 3 ángulos: triángulo polar + coseno dual. 2 lados y ángulo comprendido: Gauss-Delambre. 1 lado y 2 ángulos adyacentes: Gauss-Delambre. 2 lados y ángulo opuesto: caso ambiguo (teorema del seno, 0, 1 o 2 soluciones). Método general del perpendículo: trazar la altura y descomponer en dos rectángulos (Neper)."
+        },
+        {
+            "anverso": "Navegación: derrota ortodrómica y rumbo",
+            "reverso": "Distancia ortodrómica: cos σ = sen φ₁ sen φ₂ + cos φ₁ cos φ₂ cos Δλ. Rumbo inicial: sen R = cos φ₂ sen Δλ / sen σ (con cos R = (sen φ₂ - sen φ₁ cos σ)/(cos φ₁ sen σ)). 1 milla náutica = 1′ de círculo máximo ≈ 1852 m. Por el paralelo φ: 1′ de longitud = cos φ millas. Loxodrómica = rumbo constante, no es la mínima salvo Ecuador o meridiano."
+        }
+    ],
+    "Tema 2 · Sistemas de coordenadas": [
+        {
+            "anverso": "Los cinco sistemas celestes: origen, plano fundamental, punto fundamental, sentido y coordenadas",
+            "reverso": "Altacimutal: lugar, horizonte, SUR, retrógrado; (A, h) o (A, z). Ecuatorial horario: centro Tierra, ecuador, Q′, retrógrado; (H, δ). Ecuatorial absoluto: centro Tierra, ecuador, ARIES, directo; (α, δ). Eclíptico: centro Tierra, eclíptica, Aries, directo; (λ, β). Galáctico: centro Tierra, plano galáctico, centro galáctico C, directo; (l, b)."
+        },
+        {
+            "anverso": "Valores particulares que conviene memorizar",
+            "reverso": "Altura del polo norte celeste = latitud φ. h = 90° - z. δ = 90° - p (distancia polar). Acimut del primer vertical oeste = 90° y del este = 270°. Sobre el meridiano superior en el hemisferio norte: A = 0° entre cénit y polo sur celeste, A = 180° entre cénit y polo norte celeste."
+        },
+        {
+            "anverso": "Relaciones del sistema ecuatorial horario",
+            "reverso": "θ = H + α (hora sidérea = ángulo horario + ascensión recta). H(t₂) = H(t₁) + (t₂ - t₁). |H_B - H_A| = Δλ (diferencia de longitudes). Día sidéreo: intervalo entre dos pasos de Aries por el meridiano superior."
+        },
+        {
+            "anverso": "Conversión horizontal ↔ horaria (triángulo de posición, latitud φ)",
+            "reverso": "sen δ = sen φ sen h - cos φ cos h cos A · tg H = cos h sen A / (sen h cos φ + cos h sen φ cos A) · sen h = sen φ sen δ + cos φ cos δ cos H · tg A = cos δ sen H / (-cos φ sen δ + sen φ cos δ cos H). Ambigüedad de cuadrantes: H y A están a la vez en (0°,180°) o en (180°,360°)."
+        },
+        {
+            "anverso": "Conversión ecuatorial absoluta ↔ eclíptica (oblicuidad ε ≈ 23°27′)",
+            "reverso": "sen β = sen δ cos ε - cos δ sen ε sen α · tg λ = (sen δ sen ε + cos δ cos ε sen α)/(cos δ cos α) · sen δ = sen β cos ε + cos β sen ε sen λ · tg α = (-sen β sen ε + cos β cos ε sen λ)/(cos β cos λ). Ambigüedad: cos α y cos λ tienen el mismo signo (cos δ cos α = cos β cos λ). Banda zodiacal: ±8°30′ alrededor de la eclíptica; 12 signos de 30° desde Aries."
+        }
+    ],
+    "Tema 3 · Movimiento diurno": [
+        {
+            "anverso": "Culminaciones de un astro",
+            "reverso": "Culminación superior: H = 0h, hora sidérea θ = α, altura máxima. Culminación inferior: H = 12h, θ = α + 12h, altura mínima. Si δ < φ (hemisferio norte): culmina al sur del cénit, A = 0°, h = 90° - φ + δ. Si δ > φ: culmina entre P y Z, A = 180°, h = 90° + φ - δ. Culminación inferior: h = φ + δ - 90° (positiva solo si δ + φ > 90°)."
+        },
+        {
+            "anverso": "Astros circumpolares",
+            "reverso": "Hemisferio norte: δ > 90° - φ. Permanecen siempre sobre el horizonte; culminación superior entre P y Z, inferior entre P y N, ambas con A = 180°. Hemisferio sur: δ < -(90° - |φ|), con A = 0° en ambas. Todos los circumpolares tienen máximas digresiones."
+        },
+        {
+            "anverso": "Posiciones correspondientes",
+            "reverso": "E y E′ simétricas respecto del meridiano del lugar: h = h′, A + A′ = 360°, H + H′ = 24h. Las máximas digresiones, el orto/ocaso y los pasos por el primer vertical son pares de posiciones correspondientes."
+        },
+        {
+            "anverso": "Máximas digresiones (φ > 0, δ > 0, condición δ > φ)",
+            "reverso": "Occidental E₁: cos H₁ = tg φ · cotg δ, sen A₁ = cos δ · sec φ (90° < A₁ < 180°), sen h₁ = sen φ · cosec δ. Oriental E₂: H₂ = 24h - H₁, A₂ = 360° - A₁, h₂ = h₁. El ángulo paraláctico es recto."
+        },
+        {
+            "anverso": "Orto y ocaso (φ > 0, δ > 0, condición δ < 90° - φ)",
+            "reverso": "Ocaso: cos H_ocaso = -tg φ · tg δ, cos A_ocaso = -sen δ · sec φ (90° < A_ocaso < 180°). Orto: H_orto = 24h - H_ocaso, A_orto = 360° - A_ocaso. Duración del día = 2·H_ocaso."
+        },
+        {
+            "anverso": "Paso por el primer vertical (φ > 0, δ > 0, condición δ < φ)",
+            "reverso": "Primer vertical oeste: A = 90°, cos H_PVW = tg δ · cotg φ, sen h = sen δ · cosec φ. Primer vertical este: A = 270°, H_PVE = 24h - H_PVW, h_PVE = h_PVW. Excluyente con las máximas digresiones. Crepúsculos: civil 0°/-6°, náutico -6°/-12°, astronómico -12°/-18°."
+        }
+    ],
     "Tema A · Historia de la astronomía": [
         {
             "anverso": "Fechas de vida de los «gigantes»",
-            "reverso": "Copérnico 1473–1543 · Tycho 1546–1601 · Kepler 1571–1630 · Galileo 1564–1642 · Newton 1642–1727. 💡 Galileo muere el año en que nace Newton (1642): el relevo perfecto."
+            "reverso": "Copérnico 1473-1543 · Tycho 1546-1601 · Kepler 1571-1630 · Galileo 1564-1642 · Newton 1642-1727. 💡 Galileo muere el año en que nace Newton (1642): el relevo perfecto."
         },
         {
             "anverso": "Año de cada libro clave",
@@ -10969,7 +12252,7 @@ const FICHAS = {
         },
         {
             "anverso": "Tycho Brahe en 5 puntos",
-            "reverso": "Dinés 1546–1601, muere en Praga · Mejor observador pre-telescopio: precisión 4' · Observaciones REGULARES (no solo oposiciones) · Nova 1572 en Casiopea + cometa 1577 supralunar → cielos corruptibles · Modelo propio: TODO gira respecto a la Tierra (planetas alrededor del Sol)."
+            "reverso": "Dinés 1546-1601, muere en Praga · Mejor observador pre-telescopio: precisión 4' · Observaciones REGULARES (no solo oposiciones) · Nova 1572 en Casiopea + cometa 1577 supralunar → cielos corruptibles · Modelo propio: TODO gira respecto a la Tierra (planetas alrededor del Sol)."
         },
         {
             "anverso": "Kepler y los 8 minutos de arco",
@@ -10977,7 +12260,7 @@ const FICHAS = {
         },
         {
             "anverso": "Mysterium Cosmographicum",
-            "reverso": "1596 (Graz) — el manual dice 1595, ⚠️ el test usa 1596. Cinco sólidos regulares inscritos/circunscritos a esferas = por qué solo 6 planetas. «Un orden matemático oculto». Germen de la fuerza motriz en el Sol («alma» → «fuerza»)."
+            "reverso": "1596 (Graz) - el manual dice 1595, ⚠️ el test usa 1596. Cinco sólidos regulares inscritos/circunscritos a esferas = por qué solo 6 planetas. «Un orden matemático oculto». Germen de la fuerza motriz en el Sol («alma» → «fuerza»)."
         },
         {
             "anverso": "Galileo: cronología",
@@ -11037,7 +12320,7 @@ const FICHAS = {
         },
         {
             "anverso": "Método de Copérnico para Marte (repaso exprés)",
-            "reverso": "1) Observar una CUADRATURA de Marte y la OPOSICIÓN siguiente: 106 días. 2) Con los periodos sidéreos (Tierra 365,25 d, Marte 687 d) calcula los ángulos recorridos en esos 106 días (~104° y ~56°). 3) Resolver el triángulo rectángulo Sol–Tierra–Marte tomando ST = 1 → SM ≈ 1,5 UA. Análogo para Júpiter (5) y Saturno (9)."
+            "reverso": "1) Observar una CUADRATURA de Marte y la OPOSICIÓN siguiente: 106 días. 2) Con los periodos sidéreos (Tierra 365,25 d, Marte 687 d) calcula los ángulos recorridos en esos 106 días (~104° y ~56°). 3) Resolver el triángulo rectángulo Sol-Tierra-Marte tomando ST = 1 → SM ≈ 1,5 UA. Análogo para Júpiter (5) y Saturno (9)."
         }
     ],
     "Tema B · El Sistema Solar": [
@@ -11051,7 +12334,7 @@ const FICHAS = {
         },
         {
             "anverso": "Ordena los 4 meses lunares",
-            "reverso": "Draconítico (27,21) < sidéreo (27,32) < anomalístico (27,55) < sinódico (29,53). Regla: quién 'huye' de la Luna — el nodo viene de frente; la estrella, quieta; el perigeo huye despacio; el Sol huye deprisa."
+            "reverso": "Draconítico (27,21) < sidéreo (27,32) < anomalístico (27,55) < sinódico (29,53). Regla: quién 'huye' de la Luna - el nodo viene de frente; la estrella, quieta; el perigeo huye despacio; el Sol huye deprisa."
         },
         {
             "anverso": "¿Por qué la semana tiene 7 días?",
@@ -11111,11 +12394,11 @@ const FICHAS = {
         },
         {
             "anverso": "Relación de periodos",
-            "reverso": "1/S = |1/T_rápido − 1/T_lento| ('cada cuánto adelanto una vuelta'). Marte: S = 780 d → T = 688 d. Júpiter: S ≈ 399 d → T ≈ 11,9 años."
+            "reverso": "1/S = |1/T_rápido - 1/T_lento| ('cada cuánto adelanto una vuelta'). Marte: S = 780 d → T = 688 d. Júpiter: S ≈ 399 d → T ≈ 11,9 años."
         },
         {
             "anverso": "Copérnico: exteriores",
-            "reverso": "Cuadratura → oposición (Marte: 106 días) → ángulos barridos 104,48° − 55,46° = 49° → cos 49° = d_S-T/d_S-M → Marte 1,525 UA (Copérnico: 1,5)."
+            "reverso": "Cuadratura → oposición (Marte: 106 días) → ángulos barridos 104,48° - 55,46° = 49° → cos 49° = d_S-T/d_S-M → Marte 1,525 UA (Copérnico: 1,5)."
         },
         {
             "anverso": "Copérnico: interiores",
@@ -11165,7 +12448,7 @@ const FICHAS = {
         },
         {
             "anverso": "Módulo de distancia",
-            "reverso": "m − M = 5·log(P/10), con P en parsec. Ejemplo del test: m−M = −1,7 da ~4,6 pc; m−M = 6,0 da ~158 pc."
+            "reverso": "m - M = 5·log(P/10), con P en parsec. Ejemplo del test: m-M = -1,7 da ~4,6 pc; m-M = 6,0 da ~158 pc."
         },
         {
             "anverso": "Bayer (1603)",
@@ -11189,7 +12472,7 @@ const FICHAS = {
         },
         {
             "anverso": "Catálogos modernos",
-            "reverso": "Lalande 47.390 (1800); BD 325.000 (1863, hasta mag 9, hasta −23°); HD ~225.000 (primero con espectros); SAO 258.997 (1966)."
+            "reverso": "Lalande 47.390 (1800); BD 325.000 (1863, hasta mag 9, hasta -23°); HD ~225.000 (primero con espectros); SAO 258.997 (1966)."
         },
         {
             "anverso": "Hipparcos",
@@ -11229,7 +12512,7 @@ const FICHAS = {
         },
         {
             "anverso": "Sirio",
-            "reverso": "α del Can Mayor, −1,46: la más brillante del cielo. Sotis para los egipcios (crecidas del Nilo). Movimiento propio 1,324\"/año: ~1400 años por diámetro lunar."
+            "reverso": "α del Can Mayor, -1,46: la más brillante del cielo. Sotis para los egipcios (crecidas del Nilo). Movimiento propio 1,324\"/año: ~1400 años por diámetro lunar."
         },
         {
             "anverso": "Vega",
@@ -11383,6 +12666,106 @@ const FICHAS = {
 // Sintaxis: { "tema": [ { titulo: "aviso corto", detalle: "explicación de
 //                          la trampa" }, ... ] }
 const CHULETA = {
+    "Tema 0 · Introducción": [
+        {
+            "titulo": "Paralaje no es precesión",
+            "detalle": "La paralaje es el cambio aparente de posición al cambiar el ORIGEN del sistema de referencia (geocéntrico a topocéntrico). La precesión es el movimiento del eje terrestre que hace retroceder el punto Aries unos 50″/año. No mezcles las dos correcciones."
+        },
+        {
+            "titulo": "Aberración 20,5″ contra refracción atmosférica",
+            "detalle": "La aberración anual (20,492″) se debe a la velocidad orbital de la Tierra y desplaza la estrella sobre una elipse aparente. La refracción se debe a la atmósfera y SOLO eleva la altura aparente (máxima unos 34′ en el horizonte, nula en el cénit)."
+        },
+        {
+            "titulo": "ED50: Hayford, Potsdam, Alicante y Greenwich",
+            "detalle": "Elipsoide internacional de Hayford (a = 6378388 m, f = 1/297), origen del datum en Potsdam, cota ortométrica cero en el nivel medio del mar de Alicante y longitudes referidos al meridiano de Greenwich. No es el WGS84 ni el GRS80."
+        },
+        {
+            "titulo": "Conforme conserva ángulos, no superficies",
+            "detalle": "En una proyección conforme los ángulos se conservan y las figuras pequeñas guardan la forma, pero las áreas se deforman. La equivalente conserva áreas pero deforma ángulos. La UTM es conforme."
+        },
+        {
+            "titulo": "TU es solar medio en Greenwich, no tiempo atómico",
+            "detalle": "El Tiempo Universal TU es el tiempo solar medio del meridiano de Greenwich. El tiempo atómico TAI se basa en la transición hiperfina del cesio 133. Las escalas rotacionales (TU, tiempo sidéreo) se ligan a la rotación terrestre; las físicas, al átomo."
+        }
+    ],
+    "Tema 1 · Trigonometría esférica": [
+        {
+            "titulo": "Ortodrómica contra loxodrómica",
+            "detalle": "Ortodrómica = arco de círculo máximo = distancia MÍNIMA entre dos puntos. Loxodrómica = rumbo constante, más larga salvo en el Ecuador o en un meridiano. En el control de los dos buques se piden explícitamente las analogías de Gauss-Delambre y Neper, no las de Bessel."
+        },
+        {
+            "titulo": "Rumbo desde el NORTE y horario; acimut desde el SUR y retrógrado",
+            "detalle": "El rumbo geográfico se mide de 0° a 360° desde el polo norte en el sentido de las agujas del reloj. El acimut (tema 2) se mide desde el punto sur en sentido retrógrado. No los mezcles."
+        },
+        {
+            "titulo": "1 milla = 1′ de círculo máximo, pero 1′ de longitud = cos φ millas",
+            "detalle": "Sobre un círculo máximo, 1′ = 1 milla náutica (1852 m). Sobre un paralelo de latitud φ, 1′ de longitud = cos φ millas. Por eso 1800 millas sobre el Ecuador son 30°, pero por un paralelo alto son muchos más grados de longitud."
+        },
+        {
+            "titulo": "Triángulo de navegación",
+            "detalle": "Vértices: polo norte P y los dos puntos A y B. Lados: PA = 90°-φ_A, PB = 90°-φ_B y AB = derrota ortodrómica σ. Ángulos: en P la diferencia de longitudes Δλ; en A y B, los rumbos. Los ángulos en A y B del triángulo son 90°-rumbo en la práctica náutica (P_A = 90°-ψ_A)."
+        },
+        {
+            "titulo": "Caso ambiguo: dos lados y el ángulo opuesto",
+            "detalle": "Al aplicar el teorema del seno sale sen del ángulo desconocido, que admite dos valores suplementarios: puede haber DOS soluciones, UNA (si es recto) o NINGUNA. Hay que comprobar cuál cumple el resto de condiciones del problema."
+        },
+        {
+            "titulo": "Exceso esférico y área",
+            "detalle": "E = A + B + C - 180° y área S = E·R². En triángulos pequeños, cada ángulo esférico = ángulo plano + E/3 (Legendre). La suma de lados < 360° y cada lado < suma de los otros dos."
+        }
+    ],
+    "Tema 2 · Sistemas de coordenadas": [
+        {
+            "titulo": "Tres puntos fundamentales distintos: SUR, Q′ y ARIES",
+            "detalle": "Acimut A: desde el SUR, sentido retrógrado. Ángulo horario H: desde Q′, sentido retrógrado, de 0h a 24h. Ascensión recta α: desde el PUNTO ARIES, sentido DIRECTO, de 0h a 24h. Longitudes eclíptica λ y galáctica l: desde Aries y desde el centro galáctico C, en sentido directo."
+        },
+        {
+            "titulo": "Horizontales son locales; las ecuatoriales son geocéntricas",
+            "detalle": "El sistema altacimutal es topocéntrico: cada observador tiene su horizonte, su cénit y su meridiano. Los sistemas ecuatoriales, eclíptico y galáctico tienen el origen en el centro de la Tierra. La declinación δ es la única coordenada igual para todos los lugares e instantes (en primera aproximación)."
+        },
+        {
+            "titulo": "Triángulo de posición: lados y ángulos",
+            "detalle": "Lados: PZ = 90°-φ (colatitud), PX = 90°-δ (distancia polar), ZX = z = 90°-h (distancia cenital). Ángulos: en P = H, en Z = 180°-A, en X = q (ángulo paraláctico). De aquí salen todas las fórmulas de conversión por Bessel."
+        },
+        {
+            "titulo": "El Sol en la eclíptica: fechas y declinaciones",
+            "detalle": "21 marzo Aries (δ=0), 21 junio Cáncer (δ=+ε), 21 septiembre Libra (δ=0), 21 diciembre Capricornio (δ=-ε). La declinación solar solo vale 0 en los equinoccios y ±ε en los solsticios; en los equinoccios el Sol sale por el E y se pone por el W exactos."
+        },
+        {
+            "titulo": "Polo norte galáctico y centro galáctico",
+            "detalle": "Polo norte galáctico: (α_G, δ_G) ≈ (12h49m, +27°24′). El centro galáctico C está a 123° sobre el ecuador galáctico desde el meridiano galáctico del polo norte celeste, medido en sentido retrógrado. Las coordenadas galácticas son (l, b) con l desde C en sentido directo."
+        },
+        {
+            "titulo": "Acimut retrógrado desde el sur: W a 90°, E a 270°",
+            "detalle": "Como el acimut crece en sentido horario visto desde el cénit (retrógrado): S = 0°, W = 90°, N = 180°, E = 270°. Si te sale el este a 90° es que has medido desde el norte como el rumbo: el acimut NO es el rumbo."
+        }
+    ],
+    "Tema 3 · Movimiento diurno": [
+        {
+            "titulo": "Las cuatro condiciones (φ > 0, δ > 0)",
+            "detalle": "Primer vertical si δ < φ. Máximas digresiones si δ > φ. Orto y ocaso si δ < 90° - φ. Circumpolar si δ > 90° - φ. Memoriza el orden: φ, φ, 90°-φ, 90°-φ."
+        },
+        {
+            "titulo": "Digresión y primer vertical son excluyentes",
+            "detalle": "Si δ > φ hay máximas digresiones y NO hay paso por el primer vertical; si δ < φ ocurre al revés. En ambos casos el triángulo de posición es rectángulo (ángulo paraláctico recto en la digresión, ángulo en el cénit recto en el primer vertical)."
+        },
+        {
+            "titulo": "Culmina al norte o al sur del cénit según δ frente a φ",
+            "detalle": "Hemisferio norte: si δ < φ culmina al SUR del cénit (A = 0°, h = 90°-φ+δ); si δ > φ culmina entre P y Z (A = 180°, h = 90°+φ-δ). La culminación inferior siempre tiene A = 180° en el hemisferio norte y h = φ+δ-90°."
+        },
+        {
+            "titulo": "Ocaso por el oeste: 90° < A_ocaso < 180°",
+            "detalle": "cos A_ocaso = -sen δ sec φ. Para δ > 0, A_ocaso está entre 90° y 180° (más cerca de W cuanto mayor es δ). El orto es simétrico: A_orto = 360° - A_ocaso, entre 270° y 360°. En los equinoccios (δ=0) salen exactos por E (270°) y W (90°)."
+        },
+        {
+            "titulo": "Hora sidérea de las culminaciones",
+            "detalle": "Culminación superior de una estrella: θ = α (H = 0h). Culminación inferior: θ = α + 12h (H = 12h). Mediodía = culminación superior del Sol; medianoche = la inferior. La diferencia entre culminaciones es siempre 12h sidéreas."
+        },
+        {
+            "titulo": "Duración del día según δ",
+            "detalle": "Duración del día (orto a ocaso) = 2·H_ocaso. Si δ > 0 (hemisferio norte) es mayor que 12h sidéreas; si δ < 0, menor; si δ = 0 (equinoccios), exactamente 12h. cos H_ocaso = -tg φ tg δ lo resume todo."
+        }
+    ],
     "Tema B · El Sistema Solar": [
         {
             "titulo": "Los nodos están EN la eclíptica",
@@ -11456,7 +12839,7 @@ const CHULETA = {
     "Tema C · Las estrellas": [
         {
             "titulo": "Las dos preguntas gemelas del brillo real",
-            "detalle": "«El brillo real es una medida de su TEMPERATURA» (Test I, clave oficial) frente a «para determinar su brillo real necesitas su DISTANCIA» (Test II). La primera es de naturaleza física; la segunda es el cálculo m − M. No se contradicen: léelas despacio."
+            "detalle": "«El brillo real es una medida de su TEMPERATURA» (Test I, clave oficial) frente a «para determinar su brillo real necesitas su DISTANCIA» (Test II). La primera es de naturaleza física; la segunda es el cálculo m - M. No se contradicen: léelas despacio."
         },
         {
             "titulo": "Catálogo de nebulosas = Herschel",
@@ -11488,7 +12871,7 @@ const CHULETA = {
         },
         {
             "titulo": "Hemisferio sur: declinaciones",
-            "detalle": "«Se ven TODAS las de declinación negativa y ALGUNAS positivas». Ni «solo negativas» ni «nunca positivas»: desde latitud |φ| se ve hasta +(90−|φ|)."
+            "detalle": "«Se ven TODAS las de declinación negativa y ALGUNAS positivas». Ni «solo negativas» ni «nunca positivas»: desde latitud |φ| se ve hasta +(90-|φ|)."
         },
         {
             "titulo": "Cenit del Sol: cuenta los DÍAS",
@@ -11512,7 +12895,7 @@ const CHULETA = {
         },
         {
             "titulo": "AR Espiga-Betelgeuse",
-            "detalle": "La resta real (13h25m − 5h55m) da ~7h30m, pero la clave oficial es «entre 3 y 7 horas». Tal cual: la clave manda sobre la calculadora."
+            "detalle": "La resta real (13h25m - 5h55m) da ~7h30m, pero la clave oficial es «entre 3 y 7 horas». Tal cual: la clave manda sobre la calculadora."
         },
         {
             "titulo": "Eclipse de agosto y «anular»",
@@ -11577,7 +12960,7 @@ const CHULETA = {
             detalle: "Los enunciados y manuscritos escaneados traen erratas de reconocimiento de texto: «alminantarad» es almicantarad, «señalan» por señalaban, factores sueltos mal copiados (0,99269 y similares por 0,9972696). Ante una cifra que no cuadra con las tablas del tema, sospechar primero del escaneo y después del propio cálculo."
         }
     ],
-"Tema 5 · Geodesia": [
+    "Tema 5 · Geodesia": [
         {
             titulo: "El truco del «adjetivo corrompido»",
             detalle: "El profesor repite la misma pregunta entre controles cambiando un solo adjetivo para desplazar la clave: astronómicas→geodésicas, exteriores→centrífugas, regionales→globales, directa→«indirecta y constante», ortométrica→elipsódica, no lineal→lineal, gravífico→gravitatorio, terrestres→globales. Lee despacio el adjetivo: la clave se mueve con él."
@@ -12149,7 +13532,7 @@ Object.assign(NOMBRES_GRUPOS, {
 FICHAS["Tema 5 · Geodesia"].push(
     {
         anverso: "¿Cuáles son las cuatro constantes fundamentales del GRS80 y qué sale de ellas?",
-        reverso: "Definición (Canberra 1979): a = 6378137 m, GM = 398600,5×10⁹ m³/s², J2 = 1082,63×10⁻⁶ y ω = 7,292115×10⁻⁵ rad/s. Derivados: f = 1/298,2572, b = 6356752,3 m, e² = 0,00669438, U0 = 6,2636861×10⁷ m²/s², m = 0,00344998 y γ0 = 9,7803327·(1 + 0,00530024·sin²φ − 0,0000058·sin²2φ) m/s²."
+        reverso: "Definición (Canberra 1979): a = 6378137 m, GM = 398600,5×10⁹ m³/s², J2 = 1082,63×10⁻⁶ y ω = 7,292115×10⁻⁵ rad/s. Derivados: f = 1/298,2572, b = 6356752,3 m, e² = 0,00669438, U0 = 6,2636861×10⁷ m²/s², m = 0,00344998 y γ0 = 9,7803327·(1 + 0,00530024·sin²φ - 0,0000058·sin²2φ) m/s²."
     },
     {
         anverso: "¿Qué elipsoides de referencia se comparan con el GRS80?",
@@ -12157,14 +13540,14 @@ FICHAS["Tema 5 · Geodesia"].push(
     },
     {
         anverso: "Cifras de las mareas que conviene retener",
-        reverso: "La marea solar es el 46 % de la lunar. Marea de equilibrio lunar: +0,36 m (línea Tierra-Luna) y −0,18 m (perpendicular). Deformación permanente: −0,26 m en los polos y +0,13 m en el ecuador. Variación de g: −0,11 a +0,05 ×10⁻⁵ m/s²; desviación de la plomada: ±0,017″. Cartwright-Taylor: 505 ondas. Love (Tierra homogénea): k = 0,6 y h = 2l."
+        reverso: "La marea solar es el 46 % de la lunar. Marea de equilibrio lunar: +0,36 m (línea Tierra-Luna) y -0,18 m (perpendicular). Deformación permanente: -0,26 m en los polos y +0,13 m en el ecuador. Variación de g: -0,11 a +0,05 ×10⁻⁵ m/s²; desviación de la plomada: ±0,017″. Cartwright-Taylor: 505 ondas. Love (Tierra homogénea): k = 0,6 y h = 2l."
     }
 );
 
 CHULETA["Tema 5 · Geodesia"].push(
     {
         titulo: "El compendio es el documento principal: lee sus números",
-        detalle: "Las preguntas tipo test del compendio atacan cifras concretas: estadio de 157,5 m, radio 6267 km (−2 %) de Eratóstenes, día sidéreo 86164,10 s, G = 6,672×10⁻¹¹ m³ kg⁻¹ s⁻², 1 mgal = 10⁻⁵ m/s², 1 E = 10⁻⁹ s⁻², ω = 7,292115×10⁻⁵ rad/s, GM = 398600,5×10⁹ m³/s², a = 6378137 m, f = 1/298,2572, 0,00530024 (GRS80) frente a 0,0052884 (Cassinis 1930), J2 ≈ 1,08263×10⁻³, 505 ondas, a1−a2 = 69 m. Si dudas entre dos opciones, descarta la que tenga la cifra del otro modelo."
+        detalle: "Las preguntas tipo test del compendio atacan cifras concretas: estadio de 157,5 m, radio 6267 km (-2 %) de Eratóstenes, día sidéreo 86164,10 s, G = 6,672×10⁻¹¹ m³ kg⁻¹ s⁻², 1 mgal = 10⁻⁵ m/s², 1 E = 10⁻⁹ s⁻², ω = 7,292115×10⁻⁵ rad/s, GM = 398600,5×10⁹ m³/s², a = 6378137 m, f = 1/298,2572, 0,00530024 (GRS80) frente a 0,0052884 (Cassinis 1930), J2 ≈ 1,08263×10⁻³, 505 ondas, a1-a2 = 69 m. Si dudas entre dos opciones, descarta la que tenga la cifra del otro modelo."
     }
 );
 
@@ -12406,7 +13789,7 @@ function normalizarMatematica(texto) {
         .replace(/π/g, "pi")
         .replace(/[·×∗⋅]/g, "*")
         .replace(/÷/g, "/")
-        .replace(/[−–—]/g, "-")
+        .replace(/[---]/g, "-")
         .replace(/→/g, "->")
         .replace(/≤|⩽/g, "<=")
         .replace(/≥|⩾/g, ">=")
