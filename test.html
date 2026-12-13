@@ -16,11 +16,13 @@
 
  Cómo usarlo (sustituir el contenido de ejemplo)
      1.  Abre este archivo con un editor de texto y busca el bloque
-         marcado como «BANCO DE PREGUNTAS - EDITA SOLO ESTA PARTE»,
+         marcado como «BANCO DE PREGUNTAS — EDITA SOLO ESTA PARTE»,
          al principio del script (dentro de la etiqueta script).
-     2.  Cambia ASIGNATURA, SUBTITULO (que debe listar los TEMAS que
-         contiene el test), FAVICON, NOMBRES_GRUPOS, BANCO, FICHAS,
-         CHULETA, ERRATAS y RESUMENES.
+     2.  Cambia ASIGNATURA (es el título de la página: pestaña del
+         navegador y cabecera), FAVICON, NOMBRES_GRUPOS, BANCO, FICHAS,
+         CHULETA, ERRATAS y RESUMENES. El subtítulo de la cabecera se
+         genera solo: los nombres de los temas de BANCO sin numeración,
+         separados por «·».
          La sintaxis exacta está documentada con comentarios dentro
          del propio bloque de edición.
      3.  No toques nada por debajo de la línea «FIN DEL BLOQUE
@@ -65,9 +67,12 @@
          «x^{2}», «a/b» = «\frac{a}{b}», «m·V» = «m*V» = «m×V»… El
          mismo contenido puede existir en varios tipos para
          estudiarlo de formas distintas.
-     ·   Temas y grupos (profesor, predicción y cualquier otro grupo
-         que añadas al banco) se eligen en la pantalla «Contenido»,
-         juntos, por separado o cambiándolos entre intentos.
+     ·   En la pantalla «Contenido» cada tema es un título y bajo él van
+         sus grupos de preguntas (profesor, predicción y cualquier otro
+         grupo que añadas al banco): los grupos son una partición del tema.
+         Pills para elegir cada grupo, y pulsar el título del tema alterna
+         todos sus grupos de golpe. Todo activo por defecto y cambiable
+         entre intentos.
      ·   Cinco pestañas se reparten a lo ancho de la página dentro
          de una pill contenedora, todas del mismo tamaño: «Test»,
          «Fichas», «Errores comunes», «Erratas» y «Resumen». En
@@ -94,7 +99,7 @@
          MCQ/V/F/múltiple, «diagnostico» singular en huecos): al
          fallar, el feedback nombra la confusión típica que lleva a
          ese error, no solo la solución. El interruptor «Preguntar mi
-         seguridad» (activado por defecto) obliga a marcar un nivel
+         seguridad» (desactivado por defecto; quien quiera calibrarse la activa) obliga a marcar un nivel
          (Segura/Dudosa/Al azar) para ver la corrección y avanzar cada
          respuesta: en «una correcta» y V/F la opción no corrige al
          tocarla, se queda señalada y es «Siguiente» el que evalúa; y
@@ -465,15 +470,6 @@
         margin: 0;
     }
 
-    /* Ayuda en línea: mismo tamaño que el título, pero peso normal y
-       color suave para que se distinga de él sin ocupar otra línea. */
-    .ayuda-inline {
-        margin: 0;
-        font-size: 1.05rem;
-        font-weight: 400;
-        color: var(--texto-suave);
-    }
-
     .tarjeta h3 {
         margin: 18px 0 8px;
         font-size: 0.95rem;
@@ -550,6 +546,55 @@
         opacity: 0.75;
     }
 
+    /* Contenido: cada tema es un título que agrupa sus grupos (partición
+       del tema); pulsar el título alterna todos sus grupos de golpe. */
+    .tema-bloque {
+        margin-top: 14px;
+    }
+    .tema-bloque:first-child {
+        margin-top: 4px;
+    }
+    .tema-titulo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        border: none;
+        background: none;
+        color: var(--texto-suave);
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        text-align: left;
+        cursor: pointer;
+        padding: 6px 2px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+    .tema-titulo .pill-conteo {
+        margin-left: 8px;
+        font-size: 0.78rem;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0;
+        opacity: 0.75;
+    }
+    .tema-titulo.activo {
+        color: var(--principal);
+    }
+    .tema-titulo.parcial {
+        color: var(--principal);
+        opacity: 0.6;
+    }
+    .tema-bloque .pills {
+        margin-top: 4px;
+        margin-left: 2px;
+    }
+
     /* ── Botones ───────────────────────────────────────────────────── */
     .boton {
         display: inline-block;
@@ -624,30 +669,97 @@
         margin: 0;
     }
 
-    /* Los interruptores (feedback, pistas, cronómetro y seguridad) en horizontal,
-       todos en una misma línea; el botón «Empezar test» va SIEMPRE debajo. */
+    /* Los interruptores (feedback, pistas, cronómetro y seguridad) viven dentro del
+       desplegable «Más ajustes», OCULTO por defecto para no saturar la vista;
+       el botón «Empezar test» va SIEMPRE visible debajo. */
     .acciones-config {
         display: flex;
-        flex-direction: column;    /* primero la fila de interruptores… */
+        flex-direction: column;    /* primero «Más ajustes»… */
         align-items: stretch;
         gap: 12px;
         margin-top: 12px;
     }
 
-    .fila-interruptores {
-        display: flex;            /* …los cuatro, alineados en horizontal */
-        flex-wrap: wrap;          /* en pantallas mínimas pueden plegarse */
-        gap: 10px 24px;
-        margin: 0;
+    .mas-ajustes {
+        border: 1px solid var(--borde);
+        border-radius: 8px;
+        background: var(--superficie);
     }
 
-    .fila-check {
-        flex: 0 1 auto;           /* cada interruptor solo ocupa lo suyo */
+    .mas-ajustes summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        list-style: none;
+        cursor: pointer;
+        padding: 10px 16px;
+        font-size: 0.92rem;
+        color: var(--texto);
+        border-radius: 8px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+    .mas-ajustes summary::-webkit-details-marker { display: none; }
+    .mas-ajustes summary::after {    /* flechita hecha con bordes CSS: ni glyphs ni emojis */
+        content: "";
+        width: 0;
+        height: 0;
+        border-left: 6px solid currentColor;
+        border-top: 4px solid transparent;
+        border-bottom: 4px solid transparent;
+        transition: transform 0.15s ease;
+        flex-shrink: 0;
+    }
+    .mas-ajustes[open] summary { border-bottom: 1px solid var(--borde); border-radius: 8px 8px 0 0; }
+    .mas-ajustes[open] summary::after { transform: rotate(90deg); }
+    .mas-ajustes .fila-interruptores { padding: 6px 16px 10px; }
+
+    /* Los cuatro ajustes, uno por fila (texto a la izquierda e interruptor a
+       la derecha), como en los ajustes de un móvil. Con ancho máximo y
+       centrados: en pantallas muy anchas las filas no se estiran hasta el
+       borde ni quedan el texto y el toggle demasiado lejos. */
+    .fila-interruptores {
+        display: flex;
+        flex-direction: column;   /* cada ajuste en su propia fila */
+        gap: 2px;
+        margin: 0 auto;           /* centrados dentro del desplegable */
+        width: 100%;
+        max-width: 440px;          /* tope de ancho para pantallas muy anchas */
+    }
+
+    .fila-interruptores .fila-check {
+        width: 100%;
+        justify-content: space-between;   /* texto a la izquierda, toggle a la derecha */
+        gap: 12px;
+    }
+
+    .fila-interruptores .fila-check > span:last-child {
+        order: -1;                 /* el texto de la opción, primero (a la izquierda) */
     }
 
     #btn-empezar {
         width: 100%;              /* CTA a lo ancho, debajo de los toggles */
         flex-shrink: 0;
+    }
+
+    /* En pantallas ANCHAS, con «Más ajustes» CONTRAÍDO, el desplegable se
+       coloca a la izquierda de «Empezar test» (cada uno la mitad del ancho);
+       al desplegarlo vuelve a ocupar toda la fila de arriba, como en
+       pantallas estrechas. La clase «en-fila» la pone el JS al conmutar el
+       <details>, con animación FLIP de posición y tamaño. En estrecho
+       (≤640px) esto no aplica: siempre apilados. Los anchos van explícitos
+       (calc(50% - 6px), la mitad del gap de 12px) con flex-basis auto para
+       que la animación de «width» del JS mueva de verdad el layout. */
+    @media (min-width: 641px) {
+        .acciones-config.en-fila {
+            flex-direction: row;
+            align-items: center;   /* centrado, no estirado: el alto del botón es siempre el suyo */
+        }
+        .acciones-config.en-fila .mas-ajustes { flex: 0 0 auto; width: calc(50% - 6px); }
+        .acciones-config.en-fila #btn-empezar { flex: 0 0 auto; width: calc(50% - 6px); }
     }
 
     .fila-check .interruptor {
@@ -1309,12 +1421,8 @@
         <div class="tarjeta">
             <div class="titulo-tarjeta">
                 <h2>Contenido</h2>
-                <p class="ayuda-inline">Combina los temas y los grupos como quieras</p>
             </div>
-            <h3>Temas</h3>
-            <div class="pills" id="lista-temas"></div>
-            <h3>Grupos de preguntas</h3>
-            <div class="pills" id="lista-grupos"></div>
+            <div id="lista-contenido"></div>
         </div>
 
         <div class="tarjeta">
@@ -1329,6 +1437,8 @@
             </div>
             <p class="ayuda" id="conteo-disponible"></p>
             <div class="acciones-config">
+                <details class="mas-ajustes">
+                <summary title="Muestra u oculta los ajustes extra del intento: feedback inmediato, pistas, cronómetro y «Preguntar mi seguridad» (oculto por defecto)" aria-label="Mostrar u ocultar más ajustes del intento">Más ajustes</summary>
                 <div class="fila-interruptores">
                     <label class="fila-check" title="Corrige al instante cada respuesta y explica el porqué; apágalo para entrenar el examen real, sin pistas hasta el final">
                         <input type="checkbox" id="check-feedback" class="check-oculto" checked />
@@ -1346,11 +1456,12 @@
                         <span>Mostrar cronómetro</span>
                     </label>
                     <label class="fila-check" title="Marca el nivel de seguridad de cada pregunta (segura, dudosa o al azar); sin nada marcado por defecto: en «una correcta» y V/F la opción se queda señalada y «Siguiente» evalúa con el nivel ya marcado, y al final comprueba si te calibras bien: detecta lo que crees saber y no sabes">
-                        <input type="checkbox" id="check-seguridad" class="check-oculto" checked />
+                        <input type="checkbox" id="check-seguridad" class="check-oculto" />
                         <span class="interruptor" aria-hidden="true"></span>
                         <span>Preguntar mi seguridad</span>
                     </label>
                 </div>
+                </details>
                 <button class="boton" id="btn-empezar" type="button" title="Arranca el test con las preguntas que salgan de la selección de arriba (temas, grupos, tipos y cantidad)" aria-label="Arranca el test con las preguntas que salgan de la selección de arriba (temas, grupos, tipos y cantidad)">Empezar test</button>
             </div>
         </div>
@@ -1446,7 +1557,7 @@
 "use strict";
 
 // ╔══════════════════════════════════════════════════════════════════╗
-// ║      BANCO DE PREGUNTAS - EDITA SOLO ESTA PARTE                   ║
+// ║      BANCO DE PREGUNTAS — EDITA SOLO ESTA PARTE                   ║
 // ╚══════════════════════════════════════════════════════════════════╝
 //
 // ────────────────────────────────────────────────────────────────────
@@ -1602,9 +1713,6 @@
 
 // ── Ajustes generales ─────────────────────────────────────────────────
 const ASIGNATURA = "Astronomía y Geodesia";
-// Subtítulo de la cabecera: debe LISTAR LOS TEMAS que contiene el
-// test, para saber de un vistazo qué abarca.
-const SUBTITULO = "Tema 0 · Introducción · Tema 1 · Trigonometría esférica · Tema 2 · Sistemas de coordenadas · Tema 3 · Movimiento diurno · Tema 4 · La medida del tiempo · Tema 5 · Geodesia · Tema A · Historia de la astronomía · Tema B · El Sistema Solar · Tema C · Las estrellas";
 
 // Emoji característico de la asignatura: se usa como favicon (el icono
 // de la pestaña del navegador). Elige UN emoji que represente el
@@ -1615,41 +1723,20 @@ const FAVICON = "✨";
 // Nombre visible de cada grupo. Los grupos que no estén en esta lista
 // se muestran con su clave literal (p. ej. «mi-grupo»).
 const NOMBRES_GRUPOS = {
-    "TA-test": "TA · Test",
-    "TA-manual": "TA · Del manual",
-    "TB-test": "TB · Test",
-    "TB-otras": "TB · Otras preguntas",
-    "TC-test-1": "TC · Test I (clave oficial)",
-    "TC-test-2": "TC · Test II (claves deducidas)",
-    "TC-otras": "TC · Otras preguntas",
-    "T4-conceptos": "T4 · Teoría y conceptos",
-    "T4-conversiones": "T4 · Cambios de hora",
-    "T4-problemas": "T4 · Cadenas de examen",
-    "T5-test-1": "T5 · Test I",
-    "T5-test-2": "T5 · Test II",
-    "T5-test-3": "T5 · Test III",
-    "T5-compendio": "T5 · Compendio (Torge y Heiskanen-Moritz)",
-    "T5-apuntes": "T5 · Apuntes complementarios",
-    "T5-otras": "T5 · Otras preguntas",
-    "T0-teoria": "T0 · Teoría",
-    "T0-otras": "T0 · Otras preguntas",
-    "T1-control": "T1 · Control",
-    "T1-teoria": "T1 · Teoría",
-    "T1-problemas": "T1 · Problemas",
-    "T1-otras": "T1 · Otras preguntas",
-    "T2-teoria": "T2 · Teoría",
-    "T2-problemas": "T2 · Problemas",
-    "T2-otras": "T2 · Otras preguntas",
-    "T3-teoria": "T3 · Teoría",
-    "T3-problemas": "T3 · Problemas",
-    "T3-otras": "T3 · Otras preguntas"
+    "teoria": "Teoría",
+    "problemas": "Problemas",
+    "conceptos": "Teoría y conceptos",
+    "conversiones": "Cambios de hora",
+    "compendio": "Compendio (Torge y Heiskanen-Moritz)",
+    "apuntes": "Apuntes complementarios",
+    "manual": "Del manual"
 };
 
 
 // ── Banco de preguntas de ejemplo ─────────────────────────────────────
 const BANCO = {
     "Tema 0 · Introducción": {
-        "T0-teoria": [
+        "teoria": [
             {
                 "pregunta": "Un sistema de coordenadas celestes queda definido, además del origen, por...",
                 "opciones": [
@@ -1772,7 +1859,7 @@ const BANCO = {
                 "explicacion": "En una proyección conforme las deformaciones son las mismas en todas direcciones en cada punto, de modo que los ángulos se conservan y las figuras pequeñas guardan su forma. No puede ser a la vez conforme y equivalente salvo casos triviales."
             }
         ],
-        "T0-otras": [
+        "prediccion": [
             {
                 "pregunta": "El Tiempo Universal (TU) se define como...",
                 "opciones": [
@@ -1815,7 +1902,7 @@ const BANCO = {
         ]
     },
     "Tema 1 · Trigonometría esférica": {
-        "T1-control": [
+        "profesor": [
             {
                 "pregunta": "En el problema del control consistente en calcular los elementos de un triángulo esférico ABC del que se conocen el lado a, el arco perpendicular p y la mediana m trazados desde el vértice A, el procedimiento consiste en...",
                 "opciones": [
@@ -1873,7 +1960,7 @@ const BANCO = {
                 "explicacion": "Arco lineal = velocidad × tiempo (aquí, de 9h del día 11 a 14h del día 14 son 77 h, es decir 1540 millas = 25°40′ de arco), y ese arco se pasa a ángulo central con 1′ = 1 milla."
             }
         ],
-        "T1-teoria": [
+        "teoria": [
             {
                 "tipo": "vf",
                 "pregunta": "Tres planos que concurren en un punto sin pasar por una misma recta dividen el espacio en ocho triedros.",
@@ -2031,7 +2118,7 @@ const BANCO = {
                 "explicacion": "Por definición, 1′ de arco de círculo máximo = 1 milla náutica (1852 m). Por eso los arcos medidos en grados se convierten directamente a millas multiplicando por 60."
             }
         ],
-        "T1-problemas": [
+        "problemas": [
             {
                 "pregunta": "Dos móviles parten simultáneamente de dos puntos A y B del mismo meridiano y hemisferio, separados 800 km, recorriendo cada uno su paralelo a 100 km/h en el mismo sentido. Si el paralelo de A mide 2000 km más que el de B, ¿a qué distancia se encuentran tras 3 días de marcha (con R = 6370 km)?",
                 "opciones": [
@@ -2143,7 +2230,7 @@ const BANCO = {
                 "explicacion": "Del 11 a las 9h al 14 a las 14h han pasado 77 horas; a 20 millas/h son 1540 millas, y como 1′ = 1 milla, el arco es 1540′ = 25°40′ de círculo máximo."
             }
         ],
-        "T1-otras": [
+        "prediccion": [
             {
                 "tipo": "vf",
                 "pregunta": "Entre dos puntos de la misma latitud, la derrota por el paralelo (loxodrómica) nunca es más corta que la ortodrómica, salvo en el Ecuador, donde ambas coinciden.",
@@ -2215,7 +2302,7 @@ const BANCO = {
         ]
     },
     "Tema 2 · Sistemas de coordenadas": {
-        "T2-teoria": [
+        "teoria": [
             {
                 "pregunta": "La esfera celeste se define como...",
                 "opciones": [
@@ -2373,7 +2460,7 @@ const BANCO = {
                 "explicacion": "El polo norte galáctico está en (12h49m, +27°24′). El centro galáctico celeste C se sitúa a 123° sobre el ecuador galáctico desde el meridiano galáctico que pasa por el polo norte celeste, medido en sentido retrógrado."
             }
         ],
-        "T2-problemas": [
+        "problemas": [
             {
                 "pregunta": "Desde Neuchâtel (φ = 46°59′51″N) se observa una estrella a las 10h43m08s de tiempo sidéreo local con ángulo horario H = 7h00m44s y declinación δ = +47°45′51″. ¿Qué ascensión recta tiene la estrella en ese instante?",
                 "opciones": [
@@ -2463,7 +2550,7 @@ const BANCO = {
                 "explicacion": "Al mediodía h = 90° - φ + δ; en el solsticio de junio δ = +ε y en el Trópico φ = ε, así que h = 90° - ε + ε = 90°: el Sol culmina en el cénit."
             }
         ],
-        "T2-otras": [
+        "prediccion": [
             {
                 "tipo": "vf",
                 "pregunta": "Las coordenadas horizontales de un astro dependen del lugar de observación y del instante, mientras que su declinación es, en primera aproximación, la misma para cualquier lugar de la Tierra y cualquier instante (para una estrella).",
@@ -2518,7 +2605,7 @@ const BANCO = {
         ]
     },
     "Tema 3 · Movimiento diurno": {
-        "T3-teoria": [
+        "teoria": [
             {
                 "tipo": "vf",
                 "pregunta": "El movimiento diurno consiste en que los astros describen círculos paralelos al ecuador celeste en sentido retrógrado, movimiento aparente producido por la rotación real de la Tierra en sentido directo alrededor de su eje.",
@@ -2670,7 +2757,7 @@ const BANCO = {
                 "explicacion": "En los equinoccios δ_Sol = 0, así que cos H_ocaso = 0, H_ocaso = 6h, A_ocaso = 90° exacto (W) y A_orto = 270° (E); el día dura 12h sidéreas. Fuera de los equinoccios, no."
             }
         ],
-        "T3-problemas": [
+        "problemas": [
             {
                 "pregunta": "La estrella β-Oph (α = 17h, δ = 4°) culmina superiormente al sur del cénit con altura h = 47° en cierto lugar. ¿Qué latitud tiene ese lugar?",
                 "opciones": [
@@ -2771,7 +2858,7 @@ const BANCO = {
                 "explicacion": "Al mediodía h = 90° - z = 89°33′ y δ = +ε; como h = 90° - φ + δ, φ = ε + z = 23°26′ + 27′ ≈ 23°53′N: el lugar está 27′ al norte del Trópico de Cáncer."
             }
         ],
-        "T3-otras": [
+        "prediccion": [
             {
                 "tipo": "vf",
                 "pregunta": "En el ecuador terrestre (φ = 0°) todos los astros salen y se ponen cada día, describiendo semicírculos por encima y por debajo del horizonte.",
@@ -2826,7 +2913,7 @@ const BANCO = {
         ]
     },
     "Tema A · Historia de la astronomía": {
-        "TA-test": [
+        "profesor": [
             {
                 "pregunta": "El «movimiento retrógrado» de un planeta significa que…",
                 "opciones": [
@@ -3626,7 +3713,7 @@ const BANCO = {
                 "explicacion": "Kant describió las manchas elípticas del telescopio como sistemas parecidos a la Vía Láctea."
             }
         ],
-        "TA-manual": [
+        "manual": [
             {
                 "pregunta": "El movimiento anual del Sol por el zodiaco es…",
                 "opciones": [
@@ -4444,7 +4531,7 @@ const BANCO = {
         ]
     },
     "Tema B · El Sistema Solar": {
-        "TB-test": [
+        "profesor": [
             {
                 "pregunta": "Los planetas interiores",
                 "opciones": [
@@ -5217,7 +5304,7 @@ const BANCO = {
                 "explicacion": "La inclinación respecto a la eclíptica es constante. En el equinoccio el eje es perpendicular a la línea Tierra-Sol (día = noche), pero su inclinación sigue siendo 23° 27'. Idéntica estructura a la 24."
             }
         ],
-        "TB-otras": [
+        "prediccion": [
             {
                 "pregunta": "El mes sinódico se define como el tiempo entre dos…",
                 "opciones": [
@@ -5573,7 +5660,7 @@ const BANCO = {
         ]
     },
     "Tema C · Las estrellas": {
-        "TC-test-1": [
+        "profesor": [
             {
                 "pregunta": "El brillo real de una estrella es una medida de:",
                 "opciones": [
@@ -5983,7 +6070,7 @@ const BANCO = {
                 "pista": "Es la simétrica de la de otoño: hacia qué polo celeste encara el Sol en primavera boreal."
             }
         ],
-        "TC-test-2": [
+        "profesor-2": [
             {
                 "pregunta": "El equinoccio de Primavera es el día del año en que:",
                 "opciones": [
@@ -6369,7 +6456,7 @@ const BANCO = {
                 "pista": "Ubícala en su constelación y en las numeraciones de Bayer y Flamsteed del manual."
             }
         ],
-        "TC-otras": [
+        "prediccion": [
             {
                 "pregunta": "La primera clasificación de las estrellas por su brillo se debe a:",
                 "opciones": [
@@ -7315,7 +7402,7 @@ const BANCO = {
     "Tema 4 · La medida del tiempo": {
 
         // Teoría y conceptos del tema: escalas, definiciones y porqués.
-        "T4-conceptos": [
+        "conceptos": [
             {
                 id: "t4-c1",
                 pregunta: "En Astronomía de Posición, una escala de tiempo responde a cuáles dos problemas fundamentales?",
@@ -7599,7 +7686,7 @@ const BANCO = {
         ],
 
         // Cambios de hora: las cinco herramientas de conversión y su uso.
-        "T4-conversiones": [
+        "conversiones": [
             {
                 id: "t4-k1",
                 pregunta: "El tiempo civil se define desplazando doce horas al tiempo medio. Con qué propósito se hace ese desplazamiento?",
@@ -7782,7 +7869,7 @@ const BANCO = {
         ],
 
         // Cadenas de examen: el puente con la esfera celeste, sin cálculos.
-        "T4-problemas": [
+        "problemas": [
             {
                 id: "t4-p1",
                 pregunta: "La relación fundamental que ata la hora sidérea local de un astro con su ángulo horario es cuál?",
@@ -7962,7 +8049,7 @@ const BANCO = {
         // preguntas del original son diagramas conceptuales a dibujar
         // y se han sustituido por preguntas de relación de conceptos
         // en el banco predictivo.
-        "T5-test-1": [
+        "profesor": [
             {
                 id: "g5-a01",
                 pregunta: "Las coordenadas naturales de un punto sobre la superficie terrestre:",
@@ -8558,7 +8645,7 @@ const BANCO = {
         // Control de examen B: las claves venían escritas en rojo (y dos
         // en verde) sobre la propia hoja. En varias preguntas hay doble
         // marca roja: se anota en cada explicación.
-        "T5-test-2": [
+        "profesor-2": [
             {
                 id: "g5-b01",
                 pregunta: "Entre los principales objetivos perseguidos por la Geodesia destacamos:",
@@ -9040,7 +9127,7 @@ const BANCO = {
         // sobre la hoja (el subrayado suele arrancar en el final de la
         // opción anterior y terminar en la clave). Dos preguntas son de
         // selección múltiple y una es de verdadero o falso.
-        "T5-test-3": [
+        "profesor-3": [
             {
                 id: "g5-c01",
                 pregunta: "La Geodesia es la ciencia que estudia:",
@@ -9530,7 +9617,7 @@ const BANCO = {
                 explicacion: "Ninguna es correcta. La versión buena de la opción del campo gravitatorio (la influencia del campo gravitatorio, del potencial centrífugo y del potencial de marea en la determinación de las superficies de representación) aparece en otro control y sí es la clave; aquí se corrompe con «modelos atmosféricos». Las opciones de los elipsoides globales y de los quásares describen el ámbito de los sistemas espaciales."
             }
         ],
-        "T5-compendio": [
+        "compendio": [
             {
                 id: "g5-cmp01",
                 pregunta: "En la medida de Eratóstenes, el ángulo que formaban los rayos del Sol en Alejandría respecto de la vertical en el solsticio de verano era:",
@@ -10385,7 +10472,7 @@ const BANCO = {
         // Las 14 parejas del capítulo 9 de los apuntes, tal cual van allí
         // (dos opciones por pregunta), más preguntas extraídas de sus cajas
         // «NO CONFUNDIR», «IDEAS CLAVE» y «RECORDATORIO» y de su formulario.
-        "T5-apuntes": [
+        "apuntes": [
             {
                 id: "g5-ap01",
                 pregunta: "Arcos. En el elipsoide oblato, un grado de meridiano es más largo:",
@@ -10745,7 +10832,7 @@ const BANCO = {
         // que el profesor construye sus distractores y la doctrina de
         // Torge y Heiskanen-Moritz que el solucionario de cuestiones
         // enuncia mal (ver la pestaña de Erratas).
-        "T5-otras": [
+        "prediccion": [
             {
                 id: "g5-p01",
                 pregunta: "El geoide se define como:",
@@ -13522,12 +13609,6 @@ CHULETA["Tema 5 · Geodesia"].push({
 
 
 
-// ── V3: jerarquía de importancia: compendio principal, apuntes complementario ──
-// Nombres de los grupos nuevos y material de apoyo adicional.
-Object.assign(NOMBRES_GRUPOS, {
-    "T5-compendio": "T5 · Compendio (Torge y Heiskanen-Moritz)",
-    "T5-apuntes": "T5 · Apuntes complementarios"
-});
 
 FICHAS["Tema 5 · Geodesia"].push(
     {
@@ -13577,6 +13658,7 @@ ERRATAS.push(
         comentario: "El solucionario confunde las letras entre sí: h, N y C son magnitudes distintas (altura, ondulación del geoide N = T/γ, número geopotencial C). La doctrina correcta está en Torge cap. 2 y Heiskanen-Moritz: N = T/γ es la fórmula de Bruns, no un cociente W/g."
     }
 );
+
 
 // ╔══════════════════════════════════════════════════════════════════╗
 // ║                    FIN DEL BLOQUE EDITABLE                        ║
@@ -13665,9 +13747,55 @@ function nombreTemaCorto(tema) {
     return String(tema).split("·")[0].trim();
 }
 
-// Nombre visible de un grupo de preguntas.
-function nombreGrupo(grupo) {
-    return NOMBRES_GRUPOS[grupo] || grupo;
+// Nombre de un tema SIN la numeración («Tema 1 · X» → «X», «Tema A: Y» →
+// «Y», «Unidad 3. Z» → «Z», «2) W» → «W»): para el subtítulo de la
+// cabecera. En la tarjeta «Contenido» el tema se muestra completo.
+function nombreTemaSinNumero(tema) {
+    const original = String(tema);
+    // Si hay un separador («·», «:», «.», «-», «)»…) tras una cabeza que sea
+    // solo numeración («Tema 1», «Tema A», «Tema IV», «Unidad 3», «2»…),
+    // el nombre es lo que viene después; si no, el tema va tal cual.
+    const m = original.match(/^([^·:.\-–—)]+?)\s*[·:.\-–—)]\s*(.+)$/);
+    if (m) {
+        const cabeza = m[1].trim();
+        const resto = m[2].trim();
+        const esNumeracion = /^(tema|unidad|bloque|lección|leccion|sección|seccion|parte)\s+(\d+|[a-z]|[ivxlcdm]+)$/i.test(cabeza)
+            || /^\d+$/.test(cabeza)
+            || /^[IVXLCDM]+$/.test(cabeza);
+        if (esNumeracion && resto) return resto;
+    }
+    return original;
+}
+
+// Subtítulo de la cabecera: los nombres de los temas de BANCO, sin
+// numeración, separados por « · ».
+function subtituloDeTemas() {
+    return Object.keys(BANCO).map(nombreTemaSinNumero).join(" · ");
+}
+
+// Número romano (para «Test I», «Test II»… cuando un tema tiene varios
+// tests del profesor).
+function aRomano(n) {
+    const tabla = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+    let out = "";
+    for (let i = 0; i < tabla.length; i++) {
+        while (n >= tabla[i][0]) { out += tabla[i][1]; n -= tabla[i][0]; }
+    }
+    return out;
+}
+
+// Nombre visible de un grupo dentro de su tema:
+// - «profesor…» son los tests del profesor: «Test» si el tema tiene uno
+//   solo, «Test I», «Test II»… si tiene varios (en el orden de BANCO);
+// - «prediccion» (banco predictivo) se muestra como «Otras preguntas»;
+// - el resto usa NOMBRES_GRUPOS si está mapeado y, si no, su clave literal.
+function nombreGrupo(tema, grupo) {
+    if (grupo.startsWith("profesor")) {
+        const tests = Object.keys(BANCO[tema] || {}).filter((g) => g.startsWith("profesor"));
+        if (tests.length <= 1) return "Test";
+        return "Test " + aRomano(tests.indexOf(grupo) + 1);
+    }
+    return NOMBRES_GRUPOS[grupo] || (grupo === "prediccion" ? "Otras preguntas" : grupo);
 }
 
 // ---------- Tipos de pregunta ----------
@@ -13789,7 +13917,7 @@ function normalizarMatematica(texto) {
         .replace(/π/g, "pi")
         .replace(/[·×∗⋅]/g, "*")
         .replace(/÷/g, "/")
-        .replace(/[---]/g, "-")
+        .replace(/[−–—]/g, "-")
         .replace(/→/g, "->")
         .replace(/≤|⩽/g, "<=")
         .replace(/≥|⩾/g, ">=")
@@ -13993,23 +14121,29 @@ const BANCO_COMPLETO = [];  // lista plana de preguntas con su tema y su grupo
 // ---------- Estado de la aplicación ----------
 
 const estado = {
-    temas: new Set(Object.keys(BANCO)),   // temas marcados (todos por defecto)
-    grupos: new Set(),                    // grupos marcados (todos por defecto)
+    contenido: new Set(),                 // pares «tema::grupo» marcados (todos por defecto)
     tipos: new Set(BANCO_COMPLETO.map((p) => p.tipo)),  // tipos marcados (los que haya)
     vista: "config",                     // vista visible
     historico: []                        // resultados de los intentos de la SESIÓN
 };
 
-// Todos los grupos que existen en el banco quedan marcados por defecto.
+// Clave compuesta de un par tema::grupo. Los grupos son SIEMPRE una
+// partición de las preguntas de su tema (cada grupo pertenece a un único
+// tema, como clave de BANCO), así que el par identifica un grupo único.
+function claveCG(tema, grupo) {
+    return tema + "::" + grupo;
+}
+
+// Todos los pares tema::grupo del banco quedan marcados por defecto.
 Object.keys(BANCO).forEach((tema) => {
-    Object.keys(BANCO[tema]).forEach((grupo) => estado.grupos.add(grupo));
+    Object.keys(BANCO[tema]).forEach((grupo) => estado.contenido.add(claveCG(tema, grupo)));
 });
 
 let sesion = null;                 // test en marcha (o el último terminado)
 let intervaloCrono = null;         // intervalo del cronómetro
 let feedbackActivo = true;         // feedback inmediato (conmutable en la selección)
 let mostrarCronometro = false;     // cronómetro oculto por defecto (conmutable); el tiempo siempre se cuenta
-let preguntarSeguridad = true;     // calibración metacognitiva (activada por defecto desde el 23/11/2026: quien no quiera calibrarse la apaga): nivel requisito para avanzar (la respuesta nunca se bloquea), SIN nivel premarcado
+let preguntarSeguridad = false;    // calibración metacognitiva (DESACTIVADA por defecto desde el 13/12/2026, a petición de Alfonso; quien quiera calibrarse la activa): nivel requisito para avanzar cuando está activa (la respuesta nunca se bloquea), SIN nivel premarcado
 let pistasActivas = true;          // interruptor de pistas (conmutable): el botón «Dame una pista» solo aparece si además el feedback está activado
 const NOMBRES_SEGURIDAD = { segura: "Segura", dudosa: "Dudosa", azar: "Al azar" };    // etiquetas legibles de los niveles
 let COPIA_ORIGINAL = "";           // copia prístina del HTML, para compartir
@@ -14033,17 +14167,8 @@ let filtroResumen = null;
 // Preguntas disponibles con la selección actual.
 function poolSeleccionado() {
     return BANCO_COMPLETO.filter(
-        (p) => estado.temas.has(p.tema) && estado.grupos.has(p.grupo) && estado.tipos.has(p.tipo)
+        (p) => estado.contenido.has(claveCG(p.tema, p.grupo)) && estado.tipos.has(p.tipo)
     );
-}
-
-// Grupos que existen en los temas marcados (para ofrecer solo esos).
-function gruposEnTemasMarcados() {
-    const grupos = new Set();
-    estado.temas.forEach((tema) => {
-        Object.keys(BANCO[tema]).forEach((g) => grupos.add(g));
-    });
-    return [...grupos];
 }
 
 function renderConfig() {
@@ -14053,62 +14178,72 @@ function renderConfig() {
         ? `<div class="aviso"><strong>Avisos del banco de preguntas:</strong><br/>${AVISOS.map((a) => `· ${esc(a)}`).join("<br/>")}</div>`
         : "";
 
-    renderTemas();
-    renderGrupos();
+    renderContenido();
     renderTipos();
     renderCantidad();
     actualizarConteo();
     renderHistorico();
 }
 
-function renderTemas() {
-    // Pills de temas: activa la elegida, con su número de preguntas.
-    const divTemas = document.getElementById("lista-temas");
-    divTemas.innerHTML = Object.keys(BANCO).map((tema) => {
+// ---------- Contenido: un bloque por tema, con sus grupos debajo ----------
+
+// Los grupos de un tema son una partición de sus preguntas: bajo el título
+// de cada tema van pills con sus grupos. Pulsar una pill alterna solo ese
+// par tema::grupo; pulsar el título del tema alterna todos sus grupos.
+// Todo activo por defecto.
+function renderContenido() {
+    const div = document.getElementById("lista-contenido");
+    div.innerHTML = Object.keys(BANCO).map((tema) => {
+        const grupos = Object.keys(BANCO[tema]);
+        const activos = grupos.filter((g) => estado.contenido.has(claveCG(tema, g))).length;
+        const claseTema = activos === grupos.length ? " activo" : activos === 0 ? "" : " parcial";
         const totalTema = BANCO_COMPLETO.filter((p) => p.tema === tema).length;
-        const activa = estado.temas.has(tema) ? " activo" : "";
-        return `<button type="button" class="pill${activa}" data-tema="${esc(tema)}" title="Incluye o excluye este tema del test" aria-label="Incluye o excluye este tema del test">
-            ${esc(tema)}<span class="pill-conteo">${totalTema} preguntas</span>
-        </button>`;
+        const pills = grupos.map((grupo) => {
+            const total = BANCO_COMPLETO.filter((p) => p.tema === tema && p.grupo === grupo).length;
+            const activa = estado.contenido.has(claveCG(tema, grupo)) ? " activo" : "";
+            const nombre = nombreGrupo(tema, grupo);
+            return `<button type="button" class="pill${activa}" data-tema="${esc(tema)}" data-grupo="${esc(grupo)}" title="Incluye o excluye el grupo «${esc(nombre)}» del tema «${esc(tema)}»" aria-label="Incluye o excluye el grupo «${esc(nombre)}» del tema «${esc(tema)}»">
+                ${esc(nombre)}<span class="pill-conteo">${total} preguntas</span>
+            </button>`;
+        }).join("");
+        return `<div class="tema-bloque">
+            <button type="button" class="tema-titulo${claseTema}" data-tema="${esc(tema)}" title="Incluye o excluye TODOS los grupos del tema «${esc(tema)}»" aria-label="Incluye o excluye todos los grupos del tema «${esc(tema)}»">
+                ${esc(tema)}<span class="pill-conteo">${activos}/${grupos.length} grupos · ${totalTema} preguntas</span>
+            </button>
+            <div class="pills">${pills}</div>
+        </div>`;
     }).join("");
-    divTemas.querySelectorAll(".pill").forEach((pill) => {
+
+    // Pill de grupo: alterna solo ese par tema::grupo.
+    div.querySelectorAll(".pill").forEach((pill) => {
         pill.addEventListener("click", () => {
-            const tema = pill.dataset.tema;
-            if (estado.temas.has(tema)) {
-                estado.temas.delete(tema);
+            const clave = claveCG(pill.dataset.tema, pill.dataset.grupo);
+            if (estado.contenido.has(clave)) {
+                estado.contenido.delete(clave);
             } else {
-                estado.temas.add(tema);
+                estado.contenido.add(clave);
             }
-            renderTemas();            // refleja la pill
-            renderGrupos();           // los grupos dependen de los temas
-            renderTipos();            // los conteos de tipos dependen de ambos
+            renderContenido();     // repinta pills y títulos de tema
+            renderTipos();        // los conteos de tipos dependen del contenido
             actualizarConteo();
         });
     });
-}
 
-function renderGrupos() {
-    const divGrupos = document.getElementById("lista-grupos");
-    const grupos = gruposEnTemasMarcados();
-    divGrupos.innerHTML = grupos.map((grupo) => {
-        const total = BANCO_COMPLETO.filter(
-            (p) => p.grupo === grupo && estado.temas.has(p.tema)
-        ).length;
-        const activa = estado.grupos.has(grupo) && total > 0 ? " activo" : "";
-        return `<button type="button" class="pill${activa}" data-grupo="${esc(grupo)}" title="Incluye o excluye este grupo de preguntas del test" aria-label="Incluye o excluye este grupo de preguntas del test">
-            ${esc(nombreGrupo(grupo))}<span class="pill-conteo">${total} preguntas</span>
-        </button>`;
-    }).join("");
-    divGrupos.querySelectorAll(".pill").forEach((pill) => {
-        pill.addEventListener("click", () => {
-            const grupo = pill.dataset.grupo;
-            if (estado.grupos.has(grupo)) {
-                estado.grupos.delete(grupo);
-            } else {
-                estado.grupos.add(grupo);
-            }
-            renderGrupos();       // repinta la pill: sin esto no cambiaba de color
-            renderTipos();        // los conteos de tipos dependen de los grupos
+    // Título del tema: alterna TODOS sus grupos de golpe.
+    div.querySelectorAll(".tema-titulo").forEach((titulo) => {
+        titulo.addEventListener("click", () => {
+            const tema = titulo.dataset.tema;
+            const grupos = Object.keys(BANCO[tema]);
+            const todos = grupos.every((g) => estado.contenido.has(claveCG(tema, g)));
+            grupos.forEach((g) => {
+                if (todos) {
+                    estado.contenido.delete(claveCG(tema, g));
+                } else {
+                    estado.contenido.add(claveCG(tema, g));
+                }
+            });
+            renderContenido();
+            renderTipos();
             actualizarConteo();
         });
     });
@@ -14121,7 +14256,7 @@ function renderTipos() {
     const divTipos = document.getElementById("lista-tipos");
     const tiposPresentes = new Set(BANCO_COMPLETO.map((p) => p.tipo));
     const poolTemasGrupos = BANCO_COMPLETO.filter(
-        (p) => estado.temas.has(p.tema) && estado.grupos.has(p.grupo)
+        (p) => estado.contenido.has(claveCG(p.tema, p.grupo))
     );
     divTipos.innerHTML = TIPOS_PREGUNTA.filter((t) => tiposPresentes.has(t.clave)).map(({ clave, nombre, ayuda }) => {
         const total = poolTemasGrupos.filter((p) => p.tipo === clave).length;
@@ -14164,7 +14299,7 @@ function actualizarConteo() {
     );
     document.getElementById("conteo-disponible").textContent =
         n === 0
-            ? "No hay preguntas con esta selección: marca al menos un tema, un grupo y un tipo de pregunta."
+            ? "No hay preguntas con esta selección: marca al menos un grupo de algún tema y un tipo de pregunta."
             : `Con esta selección hay ${n} preguntas disponibles y en cada intento saldrán ${saldran}, barajadas.`;
     document.getElementById("btn-empezar").disabled = n === 0;
 }
@@ -14381,7 +14516,7 @@ function renderPregunta() {
 
     // Insignias de tema, grupo y tipo de pregunta.
     document.getElementById("insignias").innerHTML =
-        `<span class="insignia">${esc(p.base.tema)}</span><span class="insignia">${esc(nombreGrupo(p.base.grupo))}</span><span class="insignia">${esc(nombreTipo(p.base.tipo))}</span>`;
+        `<span class="insignia">${esc(p.base.tema)}</span><span class="insignia">${esc(nombreGrupo(p.base.tema, p.base.grupo))}</span><span class="insignia">${esc(nombreTipo(p.base.tipo))}</span>`;
 
     // Enunciado y zona de respuesta, según el tipo de pregunta.
     document.getElementById("texto-pregunta").textContent = p.base.pregunta;
@@ -15794,16 +15929,64 @@ function ponerFavicon() {
     document.head.appendChild(enlace);
 }
 
+// Pantalla ancha (≥641px): umbral que decide si «Más ajustes» contraído
+// va a la izquierda de «Empezar test» (mitad y mitad) o no.
+const MQ_ANCHO = window.matchMedia("(min-width: 641px)");
+
+// ¿Toca poner «Más ajustes» y «Empezar test» en fila (mitad cada uno)?
+// Solo en pantallas anchas y con el desplegable CONTRAÍDO.
+function filaAjustesActiva() {
+    const detalles = document.querySelector(".mas-ajustes");
+    return MQ_ANCHO.matches && !detalles.open;
+}
+
+// Conmuta la clase «en-fila» del contenedor. Con animar=true, el cambio de
+// sitio se anima con un FLIP simple y natural: se fotografían los rects
+// antes y después de conmutar la clase y se anima SOLO el desplazamiento
+// (translate) y el ancho (width). El alto no se anima nunca: en modo fila
+// los elementos van centrados (align-items: center), así que el alto del
+// botón «Empezar test» es siempre el suyo, constante.
+function actualizarFilaAjustes(animar) {
+    const contenedor = document.querySelector(".acciones-config");
+    const detalles = document.querySelector(".mas-ajustes");
+    const boton = document.getElementById("btn-empezar");
+    const enFila = filaAjustesActiva();
+    const cambia = contenedor.classList.contains("en-fila") !== enFila;
+    if (animar && cambia) {
+        const antesD = detalles.getBoundingClientRect();
+        const antesB = boton.getBoundingClientRect();
+        contenedor.classList.toggle("en-fila", enFila);
+        const despuesD = detalles.getBoundingClientRect();
+        const despuesB = boton.getBoundingClientRect();
+        [[detalles, antesD, despuesD], [boton, antesB, despuesB]].forEach(([el, a, b]) => {
+            const dx = a.left - b.left;
+            const dy = a.top - b.top;
+            const dw = a.width - b.width;
+            if (dx === 0 && dy === 0 && dw === 0) return;
+            el.animate(
+                [
+                    { transform: `translate(${dx}px, ${dy}px)`, width: `${a.width}px` },
+                    { transform: "translate(0px, 0px)", width: `${b.width}px` }
+                ],
+                { duration: 280, easing: "ease-out" }
+            );
+        });
+    } else {
+        contenedor.classList.toggle("en-fila", enFila);
+    }
+}
+
 function init() {
     // Copia prístina del HTML, capturada antes de renderizar nada: es lo
     // que envía el botón «Compartir», así quien reciba el archivo se lleva
     // la plantilla completa con sus comentarios, y no el estado actual.
     COPIA_ORIGINAL = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 
-    // Título de la asignatura y subtítulo.
-    document.title = `Test de estudio · ${ASIGNATURA}`;
-    document.getElementById("titulo-asignatura").textContent = `Test de estudio · ${ASIGNATURA}`;
-    document.getElementById("subtitulo-asignatura").textContent = SUBTITULO;
+    // Título de la página: el nombre de la asignatura. Subtítulo: los
+    // nombres de los temas de BANCO, sin numeración, separados por « · ».
+    document.title = ASIGNATURA;
+    document.getElementById("titulo-asignatura").textContent = ASIGNATURA;
+    document.getElementById("subtitulo-asignatura").textContent = subtituloDeTemas();
 
     // Favicon: el emoji de la asignatura en la pestaña del navegador.
     ponerFavicon();
@@ -15906,6 +16089,12 @@ function init() {
         aplicarTema();
     });
     aplicarTema();
+
+    // «Más ajustes» contraído en pantallas anchas: a la izquierda de
+    // «Empezar test» (mitad y mitad), con animación al cambiar de sitio.
+    document.querySelector(".mas-ajustes").addEventListener("toggle", () => actualizarFilaAjustes(true));
+    MQ_ANCHO.addEventListener("change", () => actualizarFilaAjustes(true));
+    actualizarFilaAjustes(false);
 
     mostrarVista("config");
 }
