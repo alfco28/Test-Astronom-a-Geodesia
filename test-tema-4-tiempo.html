@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+═══════════════════════════════════════════════════════════════════════════
+ TEST DE ESTUDIO · PLANTILLA GENÉRICA DE UNA SOLA PÁGINA
+═══════════════════════════════════════════════════════════════════════════
+ Qué es
+     Un trainer interactivo autocontenido: un ÚNICO archivo .html que
+     funciona sin internet (sin CDNs, sin archivos externos, sin
+     dependencias), pensado para enviarse por WhatsApp y abrirse en
+     cualquier navegador, móvil o escritorio.
+
+ Cómo usarlo (sustituir el contenido de ejemplo)
+     1.  Abre este archivo con un editor de texto y busca el bloque
+         marcado como «BANCO DE PREGUNTAS — EDITA SOLO ESTA PARTE»,
+         al principio del script (dentro de la etiqueta script).
+     2.  Cambia ASIGNATURA, NOMBRES_GRUPOS, BANCO, FICHAS y CHULETA.
+         La sintaxis exacta está documentada con comentarios dentro
+         del propio bloque de edición.
+     3.  No toques nada por debajo de la línea «FIN DEL BLOQUE
+         EDITABLE»: la aplicación (selección de temas y grupos,
+         barajado, feedback, histórico, fichas, errores comunes, tema claro y
+         oscuro) no necesita configurarse.
+
+ Reglas que la aplicación ya garantiza por diseño
+     ·   Preguntas barajadas en cada intento.
+     ·   Orden de las opciones barajado también en cada intento, así
+         que la posición de la correcta varía sola: no memorizar letras.
+     ·   Feedback inmediato con explicación razonada tras cada respuesta,
+         apagable en la pantalla de selección (modo examen: correcciones
+         solo al final). El cronómetro también es conmutable.
+     ·   Al terminar: «repetir solo las falladas», «repetir todas» y
+         «cambiar selección»; histórico de resultados de la sesión.
+     ·   Botón «Compartir» junto al botón de tema, en la cabecera: abre
+         el panel de compartir del navegador (Android e iOS) y envía
+         este mismo archivo HTML completo; si el navegador no lo admite,
+         lo descarga.
+     ·   Temas y grupos (profesor, predicción y cualquier otro grupo
+         que añadidas al banco) se eligen en la pantalla de selección,
+         juntos, por separado o cambiándolos entre intentos.
+═══════════════════════════════════════════════════════════════════════════
+-->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Test de estudio</title>
+<style>
+    /* ───────────────────────────────────────────────────────────────
+       Variables de color. Hay dos bloques de tema: claro (por defecto)
+       y oscuro. El tema inicial SIEMPRE sigue al del dispositivo
+       (prefers-color-scheme); el botón superior permite fijar oscuro o
+       claro a mano, y «auto» vuelve a seguir al dispositivo.
+       ─────────────────────────────────────────────────────────────── */
+    :root {
+        --fondo: #f4f5f7;
+        --superficie: #ffffff;
+        --texto: #1e2126;
+        --texto-suave: #5c6470;
+        --borde: #d8dce3;
+        --principal: #d9480f;          /* naranja oscuro: color de énfasis */
+        --sobre-principal: #ffffff;
+        --tinte-principal: #ffeadb;
+        --ok: #2e7d32;
+        --fondo-ok: #e8f5e9;
+        --ko: #c62828;
+        --fondo-ko: #fceced;
+        --guardado: #946200;
+        --fondo-guardado: #f8efd9;
+    }
+
+    /* Tema oscuro forzado con el botón. */
+    html[data-theme="dark"] {
+        --fondo: #14161c;
+        --superficie: #1d2027;
+        --texto: #e9ecf2;
+        --texto-suave: #a2aab8;
+        --borde: #333845;
+        --principal: #ff922b;          /* naranja: color de énfasis en oscuro */
+        --sobre-principal: #1a1206;
+        --tinte-principal: #3a2412;
+        --ok: #6fbf73;
+        --fondo-ok: #1d3322;
+        --ko: #e57373;
+        --fondo-ko: #3a2120;
+        --guardado: #d9b95c;
+        --fondo-guardado: #322b17;
+    }
+
+    /* Tema oscuro automático del dispositivo (si el botón está en «auto»). */
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) {
+            --fondo: #14161c;
+            --superficie: #1d2027;
+            --texto: #e9ecf2;
+            --texto-suave: #a2aab8;
+            --borde: #333845;
+            --principal: #ff922b;          /* naranja: color de énfasis en oscuro */
+            --sobre-principal: #1a1206;
+            --tinte-principal: #3a2412;
+            --ok: #6fbf73;
+            --fondo-ok: #1d3322;
+            --ko: #e57373;
+            --fondo-ko: #3a2120;
+            --guardado: #d9b95c;
+            --fondo-guardado: #322b17;
+        }
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* Sin destello azul al tocar en móviles (Android e iOS). */
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Evita el zoom por doble toque en botones y pills en móvil. */
+    button,
+    .pill,
+    .ficha,
+    .fila-check {
+        touch-action: manipulation;
+    }
+
+    body {
+        margin: 0;
+        background: var(--fondo);
+        color: var(--texto);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+    }
+
+    .contenedor {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 16px 16px 48px;
+    }
+
+    .oculta {
+        display: none !important;
+    }
+
+    /* ── Cabecera y pestañas ───────────────────────────────────────── */
+    .cabecera {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .cabecera-fila {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .cabecera h1 {
+        margin: 0;
+        font-size: 1.45rem;
+    }
+
+    .cabecera .subtitulo {
+        margin: 2px 0 0;
+        color: var(--texto-suave);
+        font-size: 0.9rem;
+    }
+
+    .nav {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .tab {
+        border: 1px solid var(--borde);
+        background: var(--superficie);
+        color: var(--texto);
+        padding: 8px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 0.95rem;
+    }
+
+    .tab.activo {
+        background: var(--principal);
+        border-color: var(--principal);
+        color: var(--sobre-principal);
+        font-weight: 600;
+    }
+
+    #btn-tema {
+        border: 1px solid var(--borde);
+        background: var(--superficie);
+        color: var(--texto);
+        border-radius: 999px;
+        padding: 6px 12px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    /* Botones de la cabecera (compartir y tema) juntos, a la derecha. */
+    .cabecera-botones {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    /* El botón de compartir, en la cabecera, luce como el de tema. */
+    .cabecera-botones .boton-secundario {
+        border: 1px solid var(--borde);
+        background: var(--superficie);
+        color: var(--texto);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    /* ── Tarjetas y paneles ─────────────────────────────────────────── */
+    .tarjeta {
+        background: var(--superficie);
+        border: 1px solid var(--borde);
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 14px;
+    }
+
+    .tarjeta h2 {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+    }
+
+    /* Título de tarjeta con su texto de ayuda en la misma línea. */
+    .titulo-tarjeta {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 10px;
+    }
+
+    .titulo-tarjeta h2 {
+        margin: 0;
+    }
+
+    /* Ayuda en línea: mismo tamaño que el título, pero peso normal y
+       color suave para que se distinga de él sin ocupar otra línea. */
+    .ayuda-inline {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 400;
+        color: var(--texto-suave);
+    }
+
+    .tarjeta h3 {
+        margin: 18px 0 8px;
+        font-size: 0.95rem;
+        color: var(--texto-suave);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .ayuda {
+        color: var(--texto-suave);
+        font-size: 0.85rem;
+        margin: 6px 0 0;
+    }
+
+    /* ── Casillas de selección de temas y grupos ───────────────────── */
+    .lista-check {
+        display: grid;
+        gap: 8px;
+    }
+
+    .fila-check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0;              /* sin recuadro ni borde alrededor */
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        position: relative;            /* ancla el checkbox oculto */
+    }
+
+    .fila-check input:not(.check-oculto) {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        accent-color: var(--principal);
+    }
+
+    .fila-check .conteo {
+        margin-left: auto;
+        color: var(--texto-suave);
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    /* ── Pills de selección (temas y grupos) ────────────────────────── */
+    .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .pill {
+        border: 1px solid var(--borde);
+        background: var(--superficie);
+        color: var(--texto);
+        border-radius: 999px;
+        padding: 8px 18px;
+        font-size: 0.92rem;
+        cursor: pointer;
+    }
+
+    .pill.activo {
+        background: var(--principal);
+        border-color: var(--principal);
+        color: var(--sobre-principal);
+        font-weight: 600;
+    }
+
+    .pill .pill-conteo {
+        margin-left: 8px;
+        font-size: 0.78rem;
+        opacity: 0.75;
+    }
+
+    /* ── Botones ───────────────────────────────────────────────────── */
+    .boton {
+        display: inline-block;
+        background: var(--principal);
+        color: var(--sobre-principal);
+        border: none;
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .boton:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    .boton-secundario {
+        display: inline-block;
+        background: var(--superficie);
+        color: var(--texto);
+        border: 1px solid var(--borde);
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-size: 0.92rem;
+        cursor: pointer;
+    }
+
+    .mini {
+        padding: 7px 12px;
+        font-size: 0.85rem;
+    }
+
+    /* ── Control segmentado (preguntas por intento) ─────────────────── */
+    .segmentado {
+        display: flex;
+        border: 1.5px solid var(--borde);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 4px;
+    }
+
+    .segmento {
+        flex: 1;
+        border: none;
+        background: var(--superficie);
+        color: var(--texto);
+        padding: 11px 8px;
+        font-size: 0.93rem;
+        cursor: pointer;
+    }
+
+    .segmento + .segmento {
+        border-left: 1px solid var(--borde);
+    }
+
+    .segmento.activo {
+        background: var(--principal);
+        color: var(--sobre-principal);
+        font-weight: 600;
+    }
+
+    /* ── Interruptor de feedback inmediato ───────────────────────────── */
+    /* El checkbox no usa «display: none»: se mantiene en la página,
+       invisible y sin tamaño, para que los toques del label lo activen
+       igual en navegadores de escritorio, Android e iOS. */
+    .check-oculto {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+        margin: 0;
+    }
+
+    /* Los dos interruptores (feedback y cronómetro) en horizontal. */
+    .fila-interruptores {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+        margin: 12px 0 4px;
+    }
+
+    .fila-check .interruptor {
+        width: 46px;
+        height: 26px;
+        border-radius: 999px;
+        background: var(--borde);
+        position: relative;
+        flex-shrink: 0;
+        transition: background 0.2s ease;
+    }
+
+    .fila-check .interruptor::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--superficie);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        transition: left 0.2s ease;
+    }
+
+    .fila-check .check-oculto:checked + .interruptor {
+        background: var(--principal);      /* el mismo naranja que el resto */
+    }
+
+    .fila-check .check-oculto:checked + .interruptor::after {
+        left: 23px;
+    }
+
+    .fila-botones {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;    /* botones al final, a la derecha */
+        margin-top: 14px;
+    }
+
+    /* ── Vista de test en marcha ───────────────────────────────────── */
+    .barra-superior {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        color: var(--texto-suave);
+        font-size: 0.9rem;
+    }
+
+    .barra-progreso {
+        background: var(--borde);
+        border-radius: 999px;
+        height: 8px;
+        overflow: hidden;
+        margin-bottom: 14px;
+    }
+
+    .barra-progreso .relleno {
+        height: 100%;
+        background: var(--principal);
+        width: 0%;
+        transition: width 0.25s ease;
+    }
+
+    .insignias {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+    .insignia {
+        background: var(--tinte-principal);
+        color: var(--texto);
+        border-radius: 999px;
+        padding: 3px 12px;
+        font-size: 0.78rem;
+    }
+
+    .texto-pregunta {
+        font-size: 1.12rem;
+        margin: 4px 0 16px;
+        white-space: pre-line;
+    }
+
+    .opciones {
+        display: grid;
+        gap: 10px;
+    }
+
+    .opcion {
+        text-align: left;
+        background: var(--superficie);
+        color: var(--texto);
+        border: 1.5px solid var(--borde);
+        border-radius: 10px;
+        padding: 13px 16px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: border-color 0.15s ease;
+    }
+
+    .opcion:hover:not(:disabled) {
+        border-color: var(--principal);
+    }
+
+    .opcion:disabled {
+        cursor: default;
+    }
+
+    .opcion.correcta {
+        border-color: var(--ok);
+        background: var(--fondo-ok);
+        font-weight: 600;
+    }
+
+    .opcion.incorrecta {
+        border-color: var(--ko);
+        background: var(--fondo-ko);
+    }
+
+    .opcion.apagada {
+        opacity: 0.5;
+    }
+
+    .feedback {
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-top: 14px;
+        font-size: 0.95rem;
+    }
+
+    .feedback-ok {
+        background: var(--fondo-ok);
+        border: 1px solid var(--ok);
+    }
+
+    .feedback-ko {
+        background: var(--fondo-ko);
+        border: 1px solid var(--ko);
+    }
+
+    .feedback .veredicto {
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    /* ── Resultado ─────────────────────────────────────────────────── */
+    .nota-final {
+        text-align: center;
+        padding: 22px;
+    }
+
+    .nota-final .cifra {
+        font-size: 2.2rem;
+        font-weight: 700;
+    }
+
+    .nota-final .detalle {
+        color: var(--texto-suave);
+        margin-top: 4px;
+    }
+
+    .resumen-tema-linea {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--borde);
+        font-size: 0.92rem;
+    }
+
+    .fallo-item {
+        border: 1px solid var(--borde);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+    }
+
+    .fallo-item .pregunta-fallada {
+        font-weight: 600;
+        margin: 0 0 6px;
+    }
+
+    .fallo-item .respuesta-correcta {
+        color: var(--ok);
+        margin: 0 0 6px;
+        font-size: 0.92rem;
+    }
+
+    .fallo-item .explicacion-fallo {
+        color: var(--texto-suave);
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    /* ── Histórico de la sesión ─────────────────────────────────────── */
+    .historico-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 9px 0;
+        border-bottom: 1px dashed var(--borde);
+        font-size: 0.9rem;
+    }
+
+    .historico-item:last-child {
+        border-bottom: none;
+    }
+
+    /* ── Fichas ─────────────────────────────────────────────────────── */
+    .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+
+    .chip {
+        border: 1px solid var(--borde);
+        background: var(--superficie);
+        color: var(--texto);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        cursor: pointer;
+    }
+
+    .chip.activo {
+        background: var(--principal);
+        border-color: var(--principal);
+        color: var(--sobre-principal);
+    }
+
+    .contadores-fichas {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+        font-size: 0.88rem;
+        color: var(--texto-suave);
+    }
+
+    .contadores-fichas strong {
+        color: var(--texto);
+    }
+
+    .rejilla-fichas {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+    }
+
+    .ficha {
+        border: 1.5px solid var(--borde);
+        border-radius: 12px;
+        background: var(--superficie);
+        padding: 14px;
+        min-height: 150px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .ficha.sabe {
+        border-color: var(--ok);
+    }
+
+    .ficha.nosabe {
+        border-color: var(--guardado);
+    }
+
+    .ficha .ficha-ayuda {
+        margin: 10px 0 0;
+        color: var(--texto-suave);
+        font-size: 0.78rem;
+    }
+
+    .ficha .ficha-ancla {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .ficha .ficha-explica {
+        margin: 0;
+        font-size: 0.92rem;
+        white-space: pre-line;
+    }
+
+    .ficha .ficha-botones {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .ficha .boton-mini {
+        border: 1px solid var(--borde);
+        background: var(--superficie);
+        color: var(--texto);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 0.8rem;
+        cursor: pointer;
+    }
+
+    .ficha .boton-mini.la-se {
+        border-color: var(--ok);
+        color: var(--ok);
+    }
+
+    .ficha .boton-mini.no-la-se {
+        border-color: var(--guardado);
+        color: var(--guardado);
+    }
+
+    /* ── Errores comunes (trampas) ───────────────────────────────────── */
+    .chuleta-item {
+        border: 1px solid var(--borde);
+        border-left: 4px solid var(--principal);
+        border-radius: 10px;
+        background: var(--superficie);
+        padding: 12px 16px;
+        margin-bottom: 10px;
+    }
+
+    .chuleta-item h4 {
+        margin: 0 0 6px;
+        font-size: 0.98rem;
+    }
+
+    .chuleta-item p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--texto-suave);
+    }
+
+    .aviso {
+        border: 1px solid var(--ko);
+        border-radius: 10px;
+        background: var(--fondo-ko);
+        padding: 10px 14px;
+        font-size: 0.88rem;
+        margin-bottom: 14px;
+    }
+
+    .pie {
+        text-align: center;
+        color: var(--texto-suave);
+        font-size: 0.78rem;
+        margin-top: 30px;
+    }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+    <!-- ── Cabecera ─────────────────────────────────────────────── -->
+    <header class="cabecera">
+        <div class="cabecera-fila">
+            <div>
+                <h1 id="titulo-asignatura">Test de estudio</h1>
+                <p class="subtitulo" id="subtitulo-asignatura"></p>
+            </div>
+            <div class="cabecera-botones">
+                <button class="boton-secundario" id="btn-compartir" type="button" title="Enviar este mismo archivo HTML con el panel de compartir del navegador">📤 Compartir</button>
+                <button id="btn-tema" type="button">🌓 Tema: auto</button>
+            </div>
+        </div>
+        <nav class="nav" id="nav"></nav>
+    </header>
+
+    <!-- ── Vista: pantalla de selección ──────────────────────────── -->
+    <section class="vista" id="vista-config">
+        <div id="avisos-banco"></div>
+
+        <div class="tarjeta">
+            <div class="titulo-tarjeta">
+                <h2>Temas y grupos</h2>
+                <p class="ayuda-inline">Combina los temas y los grupos como quieras.</p>
+            </div>
+            <h3>Temas</h3>
+            <div class="pills" id="lista-temas"></div>
+            <h3>Grupos de preguntas</h3>
+            <div class="pills" id="lista-grupos"></div>
+        </div>
+
+        <div class="tarjeta">
+            <h2>Opciones del test</h2>
+            <div class="segmentado" id="grupo-cantidad">
+                <button type="button" class="segmento" data-valor="10">10 preguntas</button>
+                <button type="button" class="segmento" data-valor="20">20 preguntas</button>
+                <button type="button" class="segmento activo" data-valor="todas">Todas</button>
+            </div>
+            <p class="ayuda" id="conteo-disponible"></p>
+            <div class="fila-interruptores">
+                <label class="fila-check">
+                    <input type="checkbox" id="check-feedback" class="check-oculto" checked />
+                    <span class="interruptor" aria-hidden="true"></span>
+                    <span>Feedback inmediato</span>
+                </label>
+                <label class="fila-check">
+                    <input type="checkbox" id="check-cronometro" class="check-oculto" checked />
+                    <span class="interruptor" aria-hidden="true"></span>
+                    <span>Mostrar cronómetro</span>
+                </label>
+            </div>
+            <div class="fila-botones">
+                <button class="boton" id="btn-empezar" type="button">Empezar test</button>
+            </div>
+        </div>
+
+        <div class="tarjeta" id="tarjeta-historico">
+            <h2>Historial de la sesión</h2>
+            <p class="ayuda">Resultados de los intentos de esta visita. Se borran al cerrar la página.</p>
+            <div id="historico"></div>
+        </div>
+    </section>
+
+    <!-- ── Vista: test en marcha ──────────────────────────────────── -->
+    <section class="vista oculta" id="vista-test">
+        <div class="barra-superior">
+            <span id="progreso-texto"></span>
+            <span id="cronometro">⏱ 00:00</span>
+        </div>
+        <div class="barra-progreso"><div class="relleno" id="barra-relleno"></div></div>
+        <div class="tarjeta">
+            <div class="insignias" id="insignias"></div>
+            <p class="texto-pregunta" id="texto-pregunta"></p>
+            <div class="opciones" id="contenedor-opciones"></div>
+            <div id="contenedor-feedback"></div>
+            <div class="fila-botones">
+                <button class="boton oculta" id="btn-siguiente" type="button">Siguiente</button>
+                <button class="boton-secundario oculta" id="btn-abandonar" type="button">Abandonar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Vista: resultado ──────────────────────────────────────── -->
+    <section class="vista oculta" id="vista-resultado">
+        <div class="tarjeta nota-final">
+            <div class="cifra" id="nota-cifra"></div>
+            <div class="detalle" id="nota-detalle"></div>
+        </div>
+        <div class="tarjeta">
+            <h2>Por tema</h2>
+            <div id="resumen-temas"></div>
+        </div>
+        <div class="tarjeta" id="tarjeta-fallos">
+            <h2>Falladas</h2>
+            <div id="lista-fallos"></div>
+        </div>
+        <div class="fila-botones">
+            <button class="boton" id="btn-repetir-falladas" type="button">Repetir solo las falladas</button>
+            <button class="boton-secundario" id="btn-repetir-todas" type="button">Repetir todas</button>
+            <button class="boton-secundario" id="btn-volver-config" type="button">Cambiar selección</button>
+        </div>
+    </section>
+
+    <!-- ── Vista: fichas ─────────────────────────────────────────── -->
+    <section class="vista oculta" id="vista-fichas">
+        <div class="chips" id="chips-temas-fichas"></div>
+        <div class="contadores-fichas" id="contadores-fichas"></div>
+        <button class="boton-secundario mini" id="btn-reiniciar-fichas" type="button">Reiniciar contadores</button>
+        <div class="rejilla-fichas" id="rejilla-fichas" style="margin-top: 14px;"></div>
+    </section>
+
+    <!-- ── Vista: errores comunes y trampas ─────────────────────────── -->
+    <section class="vista oculta" id="vista-chuleta">
+        <div class="chips" id="chips-temas-chuleta"></div>
+        <div id="lista-chuleta"></div>
+    </section>
+
+    <p class="pie">Para hacer más tests como este de otras asignaturas, dile a tu LLM preferido que te genere uno siguiendo el modelo de <a href="https://gitlab.com/alfco_28/test-de-estudio" rel="noopener noreferrer">gitlab.com/alfco_28/test-de-estudio</a> (el README tiene las instrucciones), enviándole tu material de la asignatura.</p>
+</div>
+
+<script>
+"use strict";
+
+// ╔══════════════════════════════════════════════════════════════════╗
+// ║      BANCO DE PREGUNTAS — EDITA SOLO ESTA PARTE                   ║
+// ╚══════════════════════════════════════════════════════════════════╝
+//
+// ────────────────────────────────────────────────────────────────────
+// CÓMO SE ESCRIBE UNA PREGUNTA (sintaxis)
+// ────────────────────────────────────────────────────────────────────
+//   {
+//       id: "t1-pro-1",          // OPCIONAL. Identificador único de la
+//                                // pregunta. Si lo omites, se genera
+//                                // uno automáticamente.
+//       pregunta: "Texto de la pregunta",
+//       opciones: [
+//           "Primera opción",
+//           "Segunda opción",
+//           "Tercera opción",
+//           "Cuarta opción"
+//       ],
+//       correcta: 2,              // Índice (empezando en 0) de la
+//                                 // opción correcta DENTRO de la lista,
+//                                 // tal y como la has escrito arriba.
+//       explicacion: "Por qué es correcta, razonado. Siempre."
+//   }
+//
+//   Pregunta de verdadero / falso:
+//       opciones: ["Verdadero", "Falso"]
+//       con correcta: 0 (Verdadero) o correcta: 1 (Falso).
+//
+// ────────────────────────────────────────────────────────────────────
+// REGLAS DE REDACCIÓN (para que el test estudie de verdad)
+// ────────────────────────────────────────────────────────────────────
+//   ·  Todas las opciones de una pregunta deben ser APARENTAMENTE
+//      IGUALES: longitud parecida y cantidad de información parecida.
+//      La correcta nunca debe destacarse por ser más corta o más larga.
+//   ·  Distractores plausibles: errores comunes y confusiones típicas,
+//      nunca opciones absurdas ni «todas las anteriores».
+//   ·  Explicación razonada SIEMPRE: el porqué, no solo el acierto.
+//   ·  Nada de datos personales y nada de referencias por número ni por
+//      letra («la opción c», «como en la pregunta 12», «el teorema 3»):
+//      preguntas y opciones se barajan solas en cada intento y esas
+//      referencias quedarían rotas. Cita conceptos por su nombre.
+//   ·  Da igual en qué posición escribas la opción correcta: la app la
+//      baraja en cada intento, así que su posición varía sola.
+// ────────────────────────────────────────────────────────────────────
+// CÓMO SE ORGANIZA EL BANCO
+// ────────────────────────────────────────────────────────────────────
+//   const BANCO = {
+//       "Nombre del tema 1": {
+//           "profesor":   [ /* preguntas del test del profesor, si existe */ ],
+//           "prediccion": [ /* banco predictivo: crear SIEMPRE */ ],
+//           "mi-grupo":   [ /* cualquier grupo extra que quieras: los
+//                               grupos nuevos aparecen solos en la
+//                               pantalla de selección, con el nombre
+//                               que les des en NOMBRES_GRUPOS */ ]
+//       },
+//       "Nombre del tema 2": { /* ... */ }
+//   };
+//
+//   Un tema puede tener todos los grupos que quieras, y no todos los
+//   temas necesitan los mismos grupos (si un tema no tiene «profesor»,
+//   ese grupo simplemente no se ofrece para ese tema).
+
+// ── Ajustes generales ─────────────────────────────────────────────────
+const ASIGNATURA = "Astronomía y Geodesia · Tema 4: La medida del tiempo";
+const SUBTITULO = "Escalas de tiempo, herramientas de conversión y cadenas de examen";
+
+// Nombre visible de cada grupo. Los grupos que no estén en esta lista
+// se muestran con su clave literal.
+const NOMBRES_GRUPOS = {
+    "conceptos": "Teoría y conceptos",
+    "conversiones": "Cambios de hora",
+    "problemas": "Cadenas de examen"
+};
+
+// ── Banco de preguntas ─────────────────────────────────────────────────
+const BANCO = {
+
+    "Tema 4 · La medida del tiempo": {
+
+        // Teoría y conceptos del tema: escalas, definiciones y porqués.
+        "conceptos": [
+            {
+                id: "t4-c1",
+                pregunta: "En Astronomía de Posición, una escala de tiempo responde a cuáles dos problemas fundamentales?",
+                opciones: [
+                    "Medir la posición de los astros (astrometría) y su variación de unas a otras (cinemática)",
+                    "Fijar los meridianos de referencia (geodesia) y las alturas del terreno (topografía)",
+                    "Contar los ciclos astronómicos (periodicidad) y predecirlos con tablas (efemérides)",
+                    "Ordenar los sucesos en el tiempo (cronología) y medir su duración (cronometría)"
+                ],
+                correcta: 3,
+                explicacion: "Una escala de tiempo sirve para dos cosas: la cronología (qué suceso va antes o después, o si son simultáneos) y la cronometría (cuánto dura el intervalo entre dos sucesos). Las demás opciones describen otras tareas astronómicas, importantes pero distintas de la medida del tiempo."
+            },
+            {
+                id: "t4-c2",
+                pregunta: "Además del fenómeno periódico de referencia (el tiempo físico), una escala completa exige fijar qué dos cosas más?",
+                opciones: [
+                    "La unidad (intervalo entre dos sucesos fijos) y el origen (época en que la cuenta vale cero)",
+                    "El calendario (subdivisiones civiles del año) y la era cronológica (suceso histórico de partida)",
+                    "El reloj materializador (patrón que la reproduce) y la red internacional de husos horarios",
+                    "Las constantes de integración (coeficientes de las efemérides) y el año patrón de referencia"
+                ],
+                correcta: 2,
+                explicacion: "Toda escala de tiempo se determina con tres definiciones: el tiempo físico (un sistema dinámico con fenómenos periódicos que sirven de patrón), la unidad (intervalo entre dos sucesos fijos de la escala) y el origen (la época a partir de la cual se cuentan las unidades). El calendario y la era son organizaciones posteriores de la escala, no partes de su definición."
+            },
+            {
+                id: "t4-c3",
+                pregunta: "Cuándo se dice que una escala de tiempo es «uniforme»?",
+                opciones: [
+                    "Cuando un mismo fenómeno, repetido en idénticas condiciones, dura lo mismo cada vez que ocurre",
+                    "Cuando la duración de sus unidades sucesivas coincide con la definición adoptada de la unidad",
+                    "Cuando cualquier observatorio puede conocer su valor al instante mediante señales horarias",
+                    "Cuando sus valores se publican y revisan cada año en los almanaques astronómicos"
+                ],
+                correcta: 0,
+                explicacion: "Una escala es uniforme si un fenómeno idéntico dura lo mismo cada vez que se repite: la escala es homogénea, reproducible e invariable. La uniformidad es siempre relativa a un tipo de fenómenos, no existe un tiempo absoluto uniforme. La opción de la duración que coincide con la definición es la de «exacta», y la de conocer el valor al instante mediante señales es la «accesibilidad»."
+            },
+            {
+                id: "t4-c4",
+                pregunta: "Y cuándo se dice que la escala es «estable», que no es lo mismo que uniforme?",
+                opciones: [
+                    "Cuando las unidades sucesivas de la escala tienen la misma duración entre sí",
+                    "Cuando la duración de sus unidades coincide exactamente con el tiempo atómico internacional",
+                    "Cuando los errores de uniformidad absoluta y relativa se mantienen por debajo del segundo",
+                    "Cuando el origen de la escala no se desplaza con el movimiento del polo ni la nutación"
+                ],
+                correcta: 0,
+                explicacion: "Estable significa que las unidades sucesivas duran lo mismo unas que otras. Es un matiz distinto de «exacta», que exige además que esa duración coincida con la definición adoptada de la unidad: una escala puede ser estable y aun así estar midiendo una unidad que no es la que dice medir."
+            },
+            {
+                id: "t4-c5",
+                pregunta: "Las escalas de tiempo rotacionales se construyen a partir de qué fenómeno físico?",
+                opciones: [
+                    "La traslación de la Tierra alrededor del Sol, medida en longitud eclíptica",
+                    "Las transiciones atómicas de frecuencia, contadas por patrones de cesio",
+                    "La rotación de la Tierra, medida como ángulos horarios de un punto de la esfera celeste",
+                    "El balanceo del eje terrestre por la atracción combinada de la Luna y del Sol"
+                ],
+                correcta: 2,
+                explicacion: "En las escalas rotacionales la Tierra es el reloj: su rotación se traduce en medidas angulares, el ángulo horario de un punto elegido de la esfera celeste. Con el punto Aries se obtiene el tiempo sidéreo y con el Sol (verdadero o medio) los tiempos solares. La traslación del Sol corresponde a las escalas traslacionales, y las transiciones atómicas de frecuencia a las físicas o atómicas."
+            },
+            {
+                id: "t4-c6",
+                pregunta: "El día sidéreo se define como el intervalo entre qué dos sucesos?",
+                opciones: [
+                    "Dos culminaciones superiores sucesivas del centro del Sol verdadero en el meridiano del lugar",
+                    "Dos pasos consecutivos del Sol medio por el meridiano inferior de Greenwich",
+                    "Dos culminaciones del punto Aries separadas exactamente un año trópico completo",
+                    "Dos pasos consecutivos del punto Aries por el meridiano superior del lugar de observación"
+                ],
+                correcta: 3,
+                explicacion: "Cada escala rotacional toma su día del astro patrón que la define: el día sidéreo es el intervalo entre dos pasos consecutivos del punto Aries por el meridiano superior del lugar. El intervalo entre culminaciones del Sol verdadero es el día verdadero, y el del Sol medio es el día medio. Además el día sidéreo es unos cuatro minutos más corto que el solar."
+            },
+            {
+                id: "t4-c7",
+                pregunta: "Aun tomando el tiempo sidéreo como perfectamente uniforme, el tiempo solar verdadero no lo es. Por qué?",
+                opciones: [
+                    "Porque la rotación terrestre sufre variaciones imprevisibles que el sidéreo no sufre",
+                    "Porque la ascensión recta del Sol verdadero varía de forma no uniforme a lo largo del año",
+                    "Porque el punto Aries se desplaza sobre la eclíptica con el movimiento de precesión",
+                    "Porque la declinación del Sol se anula dos veces al año en los equinoccios de primavera"
+                ],
+                correcta: 1,
+                explicacion: "El tiempo verdadero vale ángulo horario del Sol verdadero, que es la hora sidérea menos la ascensión recta del Sol. Esa ascensión recta crece de forma desigual por dos causas: la velocidad del Sol sobre la eclíptica varía por la excentricidad de la órbita (ley de las áreas) y su proyección sobre el ecuador se comprime y dilata por la oblicuidad de la eclíptica. Con solo eso el verdadero ya no es uniforme."
+            },
+            {
+                id: "t4-c8",
+                pregunta: "El Sol fictivo, primer paso para construir el tiempo medio, se define cómo?",
+                opciones: [
+                    "Un Sol que recorre el ecuador con movimiento constante y coincide con el verdadero en los ápsides",
+                    "Un Sol que recorre la eclíptica con velocidad variable y coincide con el medio en los solsticios",
+                    "Un Sol que recorre el ecuador con velocidad irregular y culmina siempre a la misma hora",
+                    "Un Sol que recorre la eclíptica con velocidad constante y coincide con el verdadero en perigeo y apogeo"
+                ],
+                correcta: 3,
+                explicacion: "El Sol fictivo elimina la primera causa de irregularidad: recorre la eclíptica (el mismo camino del Sol verdadero) pero con velocidad constante, coincidiendo con el verdadero en el perigeo y en el apogeo. Aun así no basta para una escala uniforme, porque le queda la proyección oblicua sobre el ecuador: para eso hace falta el Sol medio."
+            },
+            {
+                id: "t4-c9",
+                pregunta: "Y el Sol medio, el que define el tiempo medio, se caracteriza por qué movimiento?",
+                opciones: [
+                    "Se mueve sobre la eclíptica con movimiento constante y coincide con el ficticio en los solsticios",
+                    "Se mueve sobre el ecuador celeste con aceleración secular y coincide con el verdadero en perigeo",
+                    "Se mueve sobre la eclíptica con la velocidad media del verdadero y su ascensión recta es variable",
+                    "Se mueve sobre el ecuador celeste con movimiento constante y coincide con el ficticio en los equinoccios"
+                ],
+                correcta: 3,
+                explicacion: "El Sol medio es el segundo paso de la cadena: se mueve sobre el ecuador celeste con movimiento constante, coincide con el Sol ficticio en los equinoccios y además su ascensión recta vale lo que la longitud eclíptica del ficticio. Al recorrer el ecuador (no la eclíptica) se evita la proyección oblicua, y con las dos irregularidades eliminadas su ángulo horario sí crece uniformemente."
+            },
+            {
+                id: "t4-c10",
+                pregunta: "La ecuación de tiempo es la suma algebraica de correcciones que, aplicadas al tiempo verdadero, dan el tiempo medio.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 0,
+                explicacion: "Es exactamente su definición: la ecuación de tiempo es la diferencia entre el tiempo medio y el verdadero (los ángulos horarios del Sol medio y del Sol verdadero). Con la tabla del anuario se suma al tiempo verdadero para obtener el medio; y a la inversa, para obtener el verdadero desde el medio, se resta."
+            },
+            {
+                id: "t4-c11",
+                pregunta: "La ecuación de tiempo puede descomponerse como la diferencia entre qué dos correcciones?",
+                opciones: [
+                    "La ecuación de los equinoccios y la corrección del movimiento del polo terrestre",
+                    "La ecuación de centro y la reducción al ecuador del Sol verdadero",
+                    "La hora sidérea de Greenwich y la hora sidérea local del mismo instante",
+                    "La corrección de la refracción astronómica y la paralaje ecuatorial del Sol"
+                ],
+                correcta: 1,
+                explicacion: "La ecuación de centro mide el desvío elíptico (la longitud del Sol verdadero menos la del ficticio, por la ley de las áreas) y la reducción al ecuador mide el desvío de la proyección (la longitud del Sol verdadero menos su ascensión recta, por la oblicuidad). La ecuación de tiempo es precisamente la primera menos la segunda."
+            },
+            {
+                id: "t4-c12",
+                pregunta: "La diferencia entre el tiempo sidéreo verdadero y el tiempo sidéreo medio se llama ecuación de los equinoccios y se debe a la nutación.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 0,
+                explicacion: "El equinoccio verdadero se separa del medio por la nutación, de periodo corto, y esa diferencia entre ambos tiempos sidéreos es la ecuación de los equinoccios (también llamada nutación en ascensión recta). Es un desplazamiento pequeño pero real del punto de referencia del que depende toda la escala."
+            },
+            {
+                id: "t4-c13",
+                pregunta: "La diferencia entre el tiempo sidéreo verdadero y el tiempo sidéreo medio se debe a la precesión, que desplaza lentamente el equinoccio medio.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 1,
+                explicacion: "Aquí está la trampa de la pareja: la precesión es un movimiento secular de periodo larguísimo que ya está absorbido en la definición del equinoccio medio (por eso existe el «medio»). Lo que separa el sidéreo verdadero del medio es la nutación, de corto periodo, no la precesión. Distinguir qué movimiento causa cada diferencia es clásico de este tema."
+            },
+            {
+                id: "t4-c14",
+                pregunta: "El tiempo universal se define, con todas sus palabras, como qué tiempo?",
+                opciones: [
+                    "El tiempo solar medio de Greenwich aumentado en doce horas, es decir, el tiempo civil de Greenwich",
+                    "El tiempo civil del meridiano central del huso horario cero, corregido de la hora legal",
+                    "El tiempo sidéreo de Greenwich menos la ecuación de los equinoccios de ese mismo instante",
+                    "El tiempo verdadero de Greenwich interpolado con la ecuación de tiempo del almanaque"
+                ],
+                correcta: 0,
+                explicacion: "El tiempo universal es el tiempo civil de Greenwich, que equivale al tiempo solar medio de Greenwich más doce horas (para que el día empiece a medianoche). Sobre esa definición se montan las correcciones que dan el TU1 y el TU2. Confundirlo con el tiempo medio sin las doce horas es uno de los fallos típicos de las conversiones."
+            },
+            {
+                id: "t4-c15",
+                pregunta: "El TU1 es el TU0 corregido de qué efecto?",
+                opciones: [
+                    "De las irregularidades periódicas del movimiento de rotación de la Tierra",
+                    "Del movimiento del polo, con las coordenadas del polo instantáneo publicadas por el BIH",
+                    "De la ecuación de tiempo interpolada al instante exacto de la observación",
+                    "De la nutación en ascensión recta que desplaza al equinoccio verdadero"
+                ],
+                correcta: 1,
+                explicacion: "El TU0 es el que determina un observatorio concreto a partir de estrellas fundamentales; el TU1 lo corrige del movimiento del polo instantáneo (cuyas coordenadas rectangulares publica el Bureau International de l'Heure); y el TU2 corrige además las irregularidades periódicas de la rotación. Es decir: polo en el TU1, rotación periódica en el TU2."
+            },
+            {
+                id: "t4-c16",
+                pregunta: "El año trópico se define como el intervalo entre dos pasos consecutivos del Sol por qué punto, y cómo resulta frente al sidéreo?",
+                opciones: [
+                    "Por el perigeo de su órbita aparente, y es el más largo de los tres años astronómicos",
+                    "Por un punto fijo de la eclíptica, y su duración coincide con la del año sidéreo",
+                    "Por el equinoccio (punto Aries), y es algo más corto que el año sidéreo",
+                    "Por el punto de Cáncer, y es algo más largo que el año anomalístico"
+                ],
+                correcta: 2,
+                explicacion: "El año trópico mide el retorno del Sol al equinoccio, que retrograda sobre la eclíptica unos cincuenta segundos de arco al año por la precesión: al moverse el punto de partida al encuentro del Sol, el año trópico resulta más corto que el sidéreo (unos veinte minutos menos). Y el anomalístico, medido sobre el perigeo (que avanza), es el más largo de los tres."
+            },
+            {
+                id: "t4-c17",
+                pregunta: "El año anomalístico dura más que el año sidéreo porque el perigeo avanza en sentido directo sobre la eclíptica.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 0,
+                explicacion: "Como la línea de ábsides gira en sentido directo unos once segundos y fracción al año, el perigeo va saliendo al encuentro del Sol y este tarda algo más en volver a encontrarlo: el anomalístico supera al sidéreo en unos cinco minutos. El trío completo queda ordenado así: trópico (el más corto), sidéreo y anomalístico (el más largo)."
+            },
+            {
+                id: "t4-c18",
+                pregunta: "Una escala local de tiempo atómico se materializa cómo, según la definición del tema?",
+                opciones: [
+                    "Como la numeración correlativa de los días solares medios desde un origen clásico de la cronología",
+                    "Como el desarrollo en serie de la longitud eclíptica media del Sol en potencias del tiempo",
+                    "Como la observación del paso de estrellas fundamentales por el meridiano con un círculo meridiano",
+                    "Como la integración numérica de la frecuencia de un patrón atómico (reloj de cesio)"
+                ],
+                correcta: 3,
+                explicacion: "La escala local de tiempo atómico es la integración numérica de la frecuencia patrón: el reloj cuenta oscilaciones y las convierte en unidades de tiempo desde un origen elegido. Cada reloj materializa la suya y el promedio ponderado de la red mundial es el tiempo atómico internacional (TAI). Las otras opciones describen, respectivamente, el periodo juliano, el tiempo de efemérides y el tiempo sidéreo de un observatorio."
+            },
+            {
+                id: "t4-c19",
+                pregunta: "El tiempo universal coordinado (UTC) lleva saltos de un segundo exacto. Con qué objeto se dan esos saltos?",
+                opciones: [
+                    "Para que la diferencia entre el UTC y el TU1 no llegue nunca a nueve décimas de segundo",
+                    "Para que la diferencia entre el UTC y el tiempo dinámico terrestre se mantenga en cero",
+                    "Para que la rotación de la Tierra se acelere hasta ajustarse a los relojes atómicos",
+                    "Para que las emisiones horarias no necesiten correcciones más de una vez por siglo"
+                ],
+                correcta: 0,
+                explicacion: "El UTC camina con el TAI (del que difiere en un número exacto de segundos), pero como la rotación terrestre se va frenando respecto de los relojes atómicos, se insertan saltos exactos de un segundo cuando la diferencia con el TU1 amenaza con alcanzar las nueve décimas de segundo. Así el UTC sigue siendo, a efectos prácticos, un tiempo de rotación."
+            },
+            {
+                id: "t4-c20",
+                pregunta: "El segundo de efemérides se definió como fracción de un año trópico concreto (el de 1900). Por qué hubo que fijar un año concreto y no el año trópico en general?",
+                opciones: [
+                    "Porque las observaciones disponibles terminaban en 1900 y el convenio posterior no podía ir más allá",
+                    "Porque el año trópico de 1900 coincidió por fin con el año gregoriano y la fracción salió exacta",
+                    "Porque las constantes de Newcomb solo son válidas en siglos posteriores a esa fecha de referencia",
+                    "Porque el año trópico varía de forma secular (la precesión lo acorta) y había que congelar una unidad constante"
+                ],
+                correcta: 3,
+                explicacion: "El año trópico no es constante: la variación secular de la precesión lo acorta (del orden de medio segundo por siglo), así que una unidad definida sobre «el año trópico» a secas iría variando de duración. Al fijar la fracción sobre el año trópico 1900 la unidad queda congelada y la escala puede ser exacta. Por eso el segundo de efemérides es una fracción fija de aquel año concreto."
+            },
+            {
+                id: "t4-c21",
+                pregunta: "Según la regla del calendario gregoriano, el año 2100 será bisiesto o común, y por qué?",
+                opciones: [
+                    "Bisiesto, porque todo año divisible por cuatro es bisiesto sin excepción alguna",
+                    "Común, porque los años seculares solo son bisiestos cuando además se dividen por cuatrocientos",
+                    "Bisiesto, porque en el calendario gregoriano los años seculares se intercambian con los comunes",
+                    "Común, porque desde la reforma los años seculares se suprimieron todos sin excepción"
+                ],
+                correcta: 1,
+                explicacion: "La regla gregoriana mantiene los bisiestos de los años divisibles por cuatro, pero suprime tres de cada cuatro seculares: 1700, 1800, 1900 y 2100 son comunes, mientras que 1600 y 2000 fueron bisiestos por dividirse entre cuatrocientos. Con eso el año medio del calendario queda en 365,2425 días, mucho más cerca del año trópico que el 365,25 juliano."
+            },
+            {
+                id: "t4-c22",
+                pregunta: "La fecha juliana de los almanaques cambia de día a mediodía (y no a medianoche). Por qué se eligió ese origen tan raro?",
+                opciones: [
+                    "Para que una noche entera de observación tenga la misma fecha, sin cambiarla a mitad del trabajo",
+                    "Para que el día juliano comience en el mismo instante que el día sidéreo de Greenwich",
+                    "Para que los cálculos de Pascua de Resurrección se ajusten al ciclo lunar de diecinueve años",
+                    "Para que los múltiplos de 365,25 días caigan siempre en fechas del calendario fácilmente recordables"
+                ],
+                correcta: 0,
+                explicacion: "La fecha juliana cuenta días desde el mediodía medio de Greenwich del cero de enero del año 4713 antes de Cristo, y el cambio a mediodía es deliberado: los astrónomos trabajan de noche, y así toda una sesión nocturna queda fechada con un solo número. El día del calendario civil, en cambio, cambia a medianoche, y por eso a la hora de enlazar ambas fechas aparecen las sumas y restas de medio día."
+            },
+            {
+                id: "t4-c23",
+                pregunta: "En el cómputo astronómico, que inserta un año cero, el año 50 antes de Cristo se designa por qué número?",
+                opciones: [
+                    "El año menos cincuenta, restando la cifra tal cual a la era cristiana",
+                    "El año menos cincuenta y uno, corriendo un puesto toda la cuenta hacia atrás",
+                    "El año menos cuarenta y nueve, porque el año cero ocupa el sitio del uno antes de Cristo",
+                    "El año cero, porque los años negativos no existen en ese sistema de cómputo"
+                ],
+                correcta: 2,
+                explicacion: "La era cristiana no tiene año cero: pasa del uno antes de Cristo al uno después. El cómputo astronómico inserta el año cero (identificado con el uno antes de Cristo) y así las restas de intervalos salen bien: entre el año 50 antes de Cristo y el 50 después de Cristo hay 99 años, no 100, y en cómputo astronómico el 50 antes de Cristo se escribe menos 49."
+            },
+            {
+                id: "t4-c24",
+                pregunta: "Por efecto de la precesión lunisolar, el punto Aries se desplaza sobre la eclíptica de qué manera?",
+                opciones: [
+                    "En sentido directo, unos cincuenta segundos de arco al año, describiendo el cono de precesión",
+                    "Permanece fijo, mientras el ecuador medio retrograda con el periodo del nodo de la Luna",
+                    "En sentido retrógrado, unos cincuenta segundos de arco al año, describiendo el cono de precesión",
+                    "En sentido retrógrado, recorriendo cada año una elipse pequeña de semieje mayor de nueve segundos"
+                ],
+                correcta: 2,
+                explicacion: "El abultamiento ecuatorial de la Tierra unido a la atracción del Sol y la Luna hace que el eje describa un cono retrógrado de periodo de 26 000 años alrededor del eje de la eclíptica; en la eclíptica eso se traduce en que el punto Aries retrograda unos cincuenta segundos de arco al año. La elipse de semieje de nueve segundos que menciona una de las opciones es la de la nutación, que es el fenómeno que va encima de la precesión, no el que la define."
+            },
+            {
+                id: "t4-c25",
+                pregunta: "La nutación del eje de rotación terrestre se describe como qué tipo de movimiento?",
+                opciones: [
+                    "Un movimiento secular en el que el polo medio describe el cono de precesión completo",
+                    "Una oscilación anual de la oblicuidad sincronizada con el ciclo de las estaciones del año",
+                    "Una deriva continua del meridiano de Greenwich arrastrada por el movimiento del polo",
+                    "Un movimiento de corto periodo en el que el polo verdadero describe una elipse alrededor del polo medio"
+                ],
+                correcta: 3,
+                explicacion: "Sobre el movimiento de precesión se superpone la nutación, de corto periodo (18,66 años), que hace que el polo verdadero describa la elipse de nutación (su semieje mayor, de unos nueve segundos de arco, es la constante de nutación) alrededor del polo medio, que es el que recorre el círculo de precesión. La composición de ambos hace describir al polo verdadero una línea sinuosa."
+            }
+        ],
+
+        // Cambios de hora: las cinco herramientas de conversión y su uso.
+        "conversiones": [
+            {
+                id: "t4-k1",
+                pregunta: "El tiempo civil se define desplazando doce horas al tiempo medio. Con qué propósito se hace ese desplazamiento?",
+                opciones: [
+                    "Para que el cambio de fecha caiga en la medianoche media, cuando la actividad humana disminuye",
+                    "Para que el cambio de fecha caiga en la culminación del Sol medio, observable con el círculo meridiano",
+                    "Para que el día civil empiece a la vez que el día sidéreo y las dos escalas se sincronicen",
+                    "Para que la ecuación de tiempo se anule en el origen y las tablas salgan más redondas"
+                ],
+                correcta: 0,
+                explicacion: "El tiempo medio empezaba su día al mediodía (culminación del Sol medio), lo que obligaría a cambiar de fecha en plena actividad. Corriendo el origen doce horas, el día civil empieza a la medianoche media, y de ahí en adelante el tiempo civil es el tiempo medio más o menos doce horas según convenga a la fecha."
+            },
+            {
+                id: "t4-k2",
+                pregunta: "Para pasar la hora civil de un lugar a la hora civil de otro lugar basta con qué operación?",
+                opciones: [
+                    "Sumar o restar la ecuación de tiempo interpolada a la hora del instante considerado",
+                    "Multiplicar la hora por el factor de conversión sidéreo y descontar doce horas",
+                    "Sumar o restar la diferencia de longitudes, según el segundo lugar esté al este o al oeste",
+                    "Restar el número del huso horario de cada país y promediar los dos resultados"
+                ],
+                correcta: 2,
+                explicacion: "Dentro de una misma escala, dos lugares solo difieren en su meridiano: como una hora equivale a quince grados de longitud, basta sumar la diferencia de longitudes si el destino está al este (sus relojes van adelantados) o restarla si está al oeste. Este es el corolario de los apuntes y el fundamento del problema de la determinación de longitudes."
+            },
+            {
+                id: "t4-k3",
+                pregunta: "Los relojes van adelantados hacia el este: para llevar la hora de un lugar a otro situado al este del primero se suma la diferencia de longitudes.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 0,
+                explicacion: "La Tierra gira hacia el este, así que el amanecer (y todos los sucesos celestes) llega antes a los lugares orientales: a igualdad de suceso, sus agujas marcan más. La regla general: al este se suma, al oeste se resta, y vale por igual para el tiempo sidéreo, el medio, el verdadero y el civil, porque todos son escalas locales."
+            },
+            {
+                id: "t4-k4",
+                pregunta: "Para llevar la hora de un lugar a otro situado al oeste del primero, se suma igualmente la diferencia de longitudes entre ambos lugares.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 1,
+                explicacion: "Es la trampa de la pareja anterior: hacia el oeste la diferencia de longitudes se resta, no se suma. Los lugares occidentales ven los sucesos más tarde y sus relojes van atrasados; sumarles la diferencia los adelantaría todavía más. Recordar la regla completa: se suma hacia el este y se resta hacia el oeste."
+            },
+            {
+                id: "t4-k5",
+                pregunta: "El tiempo oficial de un lugar se define, en términos de husos horarios, como qué tiempo?",
+                opciones: [
+                    "El tiempo civil del propio lugar, publicado por su instituto nacional de metrología",
+                    "El tiempo medio del meridiano de Greenwich menos doce horas para todo el huso",
+                    "El tiempo legal que aprueba el gobierno del país al que pertenece el lugar",
+                    "El tiempo civil del meridiano central del huso horario al que pertenece el lugar"
+                ],
+                correcta: 3,
+                explicacion: "Cada lugar toma como hora oficial el tiempo civil del meridiano central de su huso, de modo que dentro de cada franja de quince grados todos los relojes marcan lo mismo. La hora legal es una convención posterior del país que se añade a la oficial, como el adelanto de verano: son dos cosas distintas."
+            },
+            {
+                id: "t4-k6",
+                pregunta: "La hora oficial de la España peninsular coincide con qué tiempo, y por qué razón?",
+                opciones: [
+                    "Con el tiempo civil del meridiano de Madrid, por ser la capital de referencia del Estado",
+                    "Con el tiempo civil de Greenwich más una hora, por pertenecer la península al huso primero",
+                    "Con el tiempo civil de Greenwich, porque la longitud peninsular cae dentro del huso cero",
+                    "Con el tiempo medio de Greenwich, porque la ecuación de tiempo se desprecia en el huso cero"
+                ],
+                correcta: 2,
+                explicacion: "El huso cero se extiende media hora a cada lado del meridiano de Greenwich, y las longitudes peninsulares españolas caen dentro: su hora oficial es el tiempo civil de Greenwich, es decir, el propio tiempo universal. El reloj civil español real marca la hora legal (una o dos horas más según la estación), que es una convención distinta y no hay que mezclarla en los problemas."
+            },
+            {
+                id: "t4-k7",
+                pregunta: "La hora oficial de Canarias es una hora menos que la de la España peninsular, porque el archipiélago cae un huso más al oeste.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 0,
+                explicacion: "Las longitudes canarias rondan los quince grados oeste, que es el meridiano central del huso inmediatamente occidental al cero. Al pertenecer a un huso más al oeste, su hora oficial es una hora menor que la peninsular, exactamente como marca la regla de los husos y como recuerdan los apuntes al hablar de la Convención de Washington."
+            },
+            {
+                id: "t4-k8",
+                pregunta: "El dato tabulado «hora sidérea a las 0h de tiempo universal» que traen los almanaques es exactamente qué ángulo?",
+                opciones: [
+                    "El ángulo horario del punto Aries respecto del meridiano de Greenwich a la medianoche media de Greenwich",
+                    "El ángulo horario del punto Aries respecto del meridiano local a la medianoche media del lugar",
+                    "El ángulo horario del Sol medio respecto del meridiano de Greenwich a la medianoche civil local",
+                    "La ascensión recta del Sol medio referida al equinoccio medio del instante de medianoche"
+                ],
+                correcta: 0,
+                explicacion: "Es la posición del punto Aries cuando en Greenwich son las cero horas de tiempo universal: el ángulo horario de Aries respecto del meridiano de Greenwich en ese instante. Ese valor, sumado al intervalo sidéreo transcurrido desde las 0h, da la hora sidérea de Greenwich a cualquier hora del día, y de ahí se baja a cualquier lugar con la longitud: es la bisagra entre el reloj civil y el sidéreo."
+            },
+            {
+                id: "t4-k9",
+                pregunta: "El factor 1,0027379 que relaciona el tiempo medio con el sidéreo tiene una regla de uso estricta. Cuál es?",
+                opciones: [
+                    "Solo se aplica a intervalos de tiempo, nunca a horas absolutas completas",
+                    "Solo se aplica a horas absolutas, porque los intervalos ya salen convertidos",
+                    "Solo se aplica a días completos, por lo que las horas sueltas hay que acumularlas",
+                    "Solo se aplica a la hora civil, porque la media no admite decimales en la práctica"
+                ],
+                correcta: 0,
+                explicacion: "El factor convierte duraciones: un intervalo de tiempo medio equivale a ese intervalo por 1,0027379 en tiempo sidéreo (y el factor inverso, 0,9972696, al revés). Las horas absolutas nunca se multiplican: la cadena correcta es el valor tabulado a las 0h más el intervalo convertido, y después los ajustes de lugar. Multiplicar una hora completa por el factor es el error clásico de este tema."
+            },
+            {
+                id: "t4-k10",
+                pregunta: "El factor sidéreo existe porque cada día la ascensión recta del Sol medio avanza unos cuatro minutos. En concreto, veinticuatro horas de tiempo medio equivalen a qué cantidad de tiempo sidéreo?",
+                opciones: [
+                    "A veintitrés horas, cincuenta y seis minutos y unos cuatro segundos de tiempo sidéreo",
+                    "A veinticuatro horas, tres minutos y unos cincuenta y siete segundos de tiempo sidéreo",
+                    "A veinticuatro horas exactas de tiempo sidéreo, porque el día no cambia de longitud",
+                    "A veinticuatro horas y cuatro minutos redondos de tiempo sidéreo, sin segundos de ajuste"
+                ],
+                correcta: 1,
+                explicacion: "El Sol medio adelanta cada día unos 3m56s,55 en ascensión recta, así que en veinticuatro horas medias el punto Aries ha girado algo más de una vuelta completa: veinticuatro horas, tres minutos y cincuenta y siete segundos sidéreos (por eso el factor es 1,0027379, mayor que la unidad). La opción de las veintitrés horas cincuenta y seis minutos es la conversión inversa, las veinticuatro horas sidéreas medidas con el reloj medio, que da veintitrés horas cincuenta y seis minutos y unos cuatro segundos."
+            },
+            {
+                id: "t4-k11",
+                pregunta: "Al convertir una hora sidérea de Greenwich en tiempo universal, el resultado sale menor que la hora sidérea tabulada a las 0h. Qué significa y qué se hace?",
+                opciones: [
+                    "Que el instante pertenece al mismo día, porque el valor tabulado ya incorpora el cambio de fecha",
+                    "Que el cálculo está mal planteado, y hay que convertir primero la hora a tiempo medio en el propio lugar",
+                    "Que el instante es del día siguiente, y la hora sidérea tabulada que toca es la de ese día siguiente",
+                    "Que el instante es del día anterior, y hay que sumar veinticuatro horas a la diferencia para seguir la cadena"
+                ],
+                correcta: 3,
+                explicacion: "La hora sidérea de Greenwich crece a razón de unas veinticuatro horas y cuatro minutos al día civil, así que si al restar el valor tabulado de las 0h sale un número negativo, el instante pertenece al día anterior: se le suman las veinticuatro horas (la diferencia ahora vale casi veinticuatro) y se prosigue la cadena con la fecha del día anterior. Dejar el signo negativo sin corregir arrastra un error de un día entero."
+            },
+            {
+                id: "t4-k12",
+                pregunta: "La ecuación de tiempo viene tabulada a las 0h de tiempo universal de cada día. Cómo se usa su valor para un instante cualquiera del día?",
+                opciones: [
+                    "Se toma directamente el valor tabulado de ese día, porque la corrección diaria es siempre pequeña",
+                    "Se interpola linealmente con la variación entre los valores de ese día y del día siguiente",
+                    "Se multiplica el valor tabulado por el factor sidéreo del intervalo transcurrido desde las 0h",
+                    "Se promedia el valor del día anterior con el del día siguiente en partes iguales sin más"
+                ],
+                correcta: 1,
+                explicacion: "La ecuación de tiempo cambia a diario en cantidades de segundos a decenas de segundos, así que el valor que toca usar en un instante intermedio es el interpolado linealmente entre las 0h del día y las 0h del día siguiente (la variación diaria, prorrateada a la hora pedida). Usar el valor a las 0h sin interpolar es correcto solo si el instante cae a esa hora exacta."
+            },
+            {
+                id: "t4-k13",
+                pregunta: "Con la tabla del almanaque, que es «(Medio menos Verdadero)», la hora verdadera se obtiene desde la media restando la ecuación de tiempo.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 0,
+                explicacion: "La convención de la tabla es la clave: la ecuación de tiempo es el valor que añadido al tiempo verdadero produce el tiempo medio (ecuación de tiempo igual a tiempo medio menos tiempo verdadero). Por tanto, para ir en el sentido contrario, de la media a la verdadera, la corrección se resta. Una comprobación rápida: en la culminación del Sol verdadero el tiempo verdadero vale cero horas, no la hora media que marque el reloj."
+            },
+            {
+                id: "t4-k14",
+                pregunta: "Las longitudes de las ciudades españolas vienen en las tablas referidas al meridiano de Madrid. Cómo se enlazan con el sistema de Greenwich?",
+                opciones: [
+                    "Restando a todas las longitudes el valor del meridiano de Madrid, por estar este al oeste",
+                    "Dividiendo la longitud de Madrid entre el factor sidéreo y sumando el cociente",
+                    "Ignorando la de Madrid, porque ambas redes de referencia son en realidad la misma",
+                    "Combinando ambos tramos con la longitud de Madrid, que está a unos catorce minutos y cuarenta y cinco segundos al oeste"
+                ],
+                correcta: 3,
+                explicacion: "Para trabajar con las tablas del almanaque (todas de Greenwich) hay que componer las longitudes: el tramo ciudad hasta Madrid más el tramo Madrid hasta Greenwich, que vale unos catorce minutos y cuarenta y cinco segundos de arco hacia el oeste. Sumando módulos si los tramos apuntan al mismo lado y restando si apuntan a lados opuestos. Olvidar este paso desplaza todas las conversiones casi un cuarto de hora."
+            },
+            {
+                id: "t4-k15",
+                pregunta: "Un lugar tiene longitud 6h37m oeste de Greenwich. Con la regla de los husos, qué meridiano central le corresponde y por qué?",
+                opciones: [
+                    "El de 6h oeste, porque siempre manda la parte entera de la longitud del lugar",
+                    "El de 7h oeste, porque los minutos superan el umbral de media hora del huso en curso",
+                    "El de 6h30m oeste, porque el umbral se sitúa en la mitad exacta del huso horario",
+                    "No puede asignarse sin conocer además la latitud del lugar y su hora legal vigente"
+                ],
+                correcta: 1,
+                explicacion: "La regla de los ejemplos del material: se toma la parte entera de la longitud para el meridiano central del huso, y si los minutos llegan a media hora o la pasan, el huso es el siguiente. Con 6h37m oeste, treinta y siete minutos superan el umbral, así que el meridiano central es el de 7h oeste. Un lugar de 5h13m oeste, en cambio, se queda en el huso de 5h oeste."
+            },
+            {
+                id: "t4-k16",
+                pregunta: "Una diferencia de longitud de treinta grados entre dos lugares equivale a dos horas de diferencia entre sus relojes locales.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 0,
+                explicacion: "Los ángulos y las horas de este tema van ligados: una hora equivale a quince grados (la Tierra gira quince grados por hora), de modo que treinta grados son dos horas, un minuto de tiempo son quince minutos de arco y un segundo de tiempo son quince segundos de arco. Esa correspondencia justifica que las longitudes puedan sumarse y restarse directamente como horas."
+            },
+            {
+                id: "t4-k17",
+                pregunta: "Para pasar de la hora oficial de una ciudad extranjera al tiempo universal, el paso directo correcto es cuál?",
+                opciones: [
+                    "Restarle doce horas si la hora supera el mediodía, como en el paso del tiempo medio al civil",
+                    "Restarle las horas de su huso si está al este de Greenwich, y sumárselas si está al oeste",
+                    "Interpolar la ecuación de tiempo del país a la hora indicada antes de cualquier otro ajuste",
+                    "Multiplicar la hora por el factor inverso sidéreo y corregir la fecha si el resultado excede"
+                ],
+                correcta: 1,
+                explicacion: "El tiempo universal es la hora del huso cero, así que para llegar a él desde la hora oficial de un lugar se deshace el huso: restando sus horas si el lugar es oriental (husos numerados hacia el este) y sumándolas si es occidental. Las doce horas del tiempo medio solo aparecen si la escala de partida o de llegada es tiempo medio o civil, y la ecuación de tiempo o el factor solo entran si en la cadena hay tiempo verdadero o sidéreo."
+            }
+        ],
+
+        // Cadenas de examen: el puente con la esfera celeste, sin cálculos.
+        "problemas": [
+            {
+                id: "t4-p1",
+                pregunta: "La relación fundamental que ata la hora sidérea local de un astro con su ángulo horario es cuál?",
+                opciones: [
+                    "El ángulo horario es la suma de la hora sidérea y la ascensión recta del astro",
+                    "La hora sidérea es la suma del ángulo horario del astro y su ascensión recta",
+                    "La hora sidérea es la diferencia entre el ángulo horario y la declinación del astro",
+                    "La ascensión recta es la suma del ángulo horario y de la hora sidérea local"
+                ],
+                correcta: 3,
+                explicacion: "La relación fundamental dice que la hora sidérea local es el ángulo horario más la ascensión recta (todos medidos en horas, de cero a veinticuatro). Es un puente bidireccional: con la hora sidérea y la ascensión recta se obtiene la posición del astro por su ángulo horario, y con la posición (ocaso, culminación, máxima digresión) se obtiene la hora sidérea del suceso para seguir hacia el reloj."
+            },
+            {
+                id: "t4-p2",
+                pregunta: "Un astro está en su culminación superior. En ese instante, la hora sidérea local coincide con qué magnitud?",
+                opciones: [
+                    "Con doce horas más su ascensión recta, porque el meridiano que importa es el inferior",
+                    "Con su declinación, porque el acimut se anula sobre el horizonte del lugar",
+                    "Con su distancia cenital medida desde el polo elevado del observatorio",
+                    "Con su ascensión recta, porque su ángulo horario vale cero en ese instante"
+                ],
+                correcta: 3,
+                explicacion: "En la culminación superior el astro pasa por el meridiano superior: su ángulo horario vale cero, y la relación fundamental deja la hora sidérea igual a la ascensión recta. Eso convierte cualquier culminación en un dato horario inmediato, y explica que con el reloj de tiempo universal y el valor tabulado se pueda atar el paso por el meridiano con la longitud del lugar."
+            },
+            {
+                id: "t4-p3",
+                pregunta: "La fórmula que iguala el coseno del ángulo horario a menos la tangente de la latitud por la tangente de la declinación traduce qué condición del astro?",
+                opciones: [
+                    "La del paso por el primer vertical, con acimut de noventa o doscientos setenta grados",
+                    "La del orto o del ocaso, es decir, altura nula sobre el horizonte del lugar",
+                    "La de la máxima digresión, con el ángulo paraláctico recto en el triángulo de posición",
+                    "La del paso por un almicantarad, es decir, por un círculo de altura constante"
+                ],
+                correcta: 1,
+                explicacion: "Al poner la altura en cero en la fórmula del seno de la altura (seno de la altura igual a seno de latitud por seno de declinación más coseno de latitud por coseno de declinación por coseno del ángulo horario) queda esa ecuación, que da el ángulo horario del orto y del ocaso. La solución positiva es el ocaso (hacia el oeste) y la negativa el orto. Las condiciones de las otras opciones son otras tantas fórmulas distintas, cada una con su suceso propio."
+            },
+            {
+                id: "t4-p4",
+                pregunta: "El tiempo que un astro pasa sobre el horizonte es el doble de su ángulo horario de ocaso, porque su orto y su ocaso son simétricos respecto a la culminación.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 0,
+                explicacion: "Pasado el meridiano, el astro recorre el mismo camino angular que recorrió hasta él: el ángulo horario del ocaso es el mismo que el del orto con signo contrario, de modo que todo el tiempo sobre el horizonte es dos veces ese semidiurno. Así, con una sola aplicación de la fórmula del ocaso se responde también por la duración completa de la estrella sobre el horizonte."
+            },
+            {
+                id: "t4-p5",
+                pregunta: "El paso de un astro por el primer vertical cumple qué condición sobre su ángulo horario?",
+                opciones: [
+                    "El coseno del ángulo horario es la tangente de la declinación por la cotangente de la latitud del lugar",
+                    "El coseno del ángulo horario es la tangente de la latitud del lugar por la cotangente de la declinación",
+                    "El coseno del ángulo horario es menos la tangente de la latitud por la tangente de la declinación",
+                    "El seno de la altura es el seno de la declinación partido por el seno de la latitud del lugar"
+                ],
+                correcta: 0,
+                explicacion: "El primer vertical es el vertical de acimut noventa o doscientos setenta grados; al aplicarlo al triángulo de posición queda que el coseno del ángulo horario vale la tangente de la declinación por la cotangente de la latitud (y la altura cumple que su seno es el seno de la declinación entre el seno de la latitud). Ojo con la fórmula de la máxima digresión con los papeles intercambiados: ahí la tangente es la de la latitud y la cotangente la de la declinación: es la trampa favorita de este bloque de fórmulas."
+            },
+            {
+                id: "t4-p6",
+                pregunta: "La máxima digresión de una estrella hacia el este o el oeste existe bajo qué condición, y con qué fórmula?",
+                opciones: [
+                    "Para toda estrella observable, con el coseno del ángulo horario igual a la tangente de la declinación por la cotangente de la latitud",
+                    "Solo para estrellas que culminan por el norte del cenit, con el coseno del ángulo horario igual a la tangente de la latitud por la cotangente de la declinación",
+                    "Solo para estrellas que nacen y se ponen cada día, con el seno de la altura igual al seno de la declinación partido por el seno de la latitud",
+                    "Para toda estrella del hemisferio celeste norte, con el coseno del ángulo horario igual a menos la tangente de la latitud por la tangente de la declinación"
+                ],
+                correcta: 1,
+                explicacion: "En la máxima digresión el azimut alcanza su extremo: el ángulo paraláctico es recto, y el coseno del ángulo horario queda como la tangente de la latitud por la cotangente de la declinación (el seno de la altura, como el seno de la latitud entre el seno de la declinación). Esa fórmula solo da valor posible si la estrella culmina por el norte del cenit (declinación mayor que la latitud, en el hemisferio norte); a las latitudes españolas toda estrella circumpolar cumple esa condición, pero a latitudes altas una circumpolar que culmine al sur del cenit no tiene máxima digresión: cruza el primer vertical en su lugar."
+            },
+            {
+                id: "t4-p7",
+                pregunta: "Una estrella pasa por el cenit de un lugar. Qué dos condiciones se cumplen en ese instante?",
+                opciones: [
+                    "Su declinación iguala a la latitud del lugar, y su ángulo horario es nulo",
+                    "Su declinación iguala al complemento de la latitud, y su acimut es nulo",
+                    "Su ascensión recta iguala a la hora media local, y su altura es de noventa grados menos la refracción",
+                    "Su ángulo horario vale doce horas, y su distancia cenital iguala a la colatitud"
+                ],
+                correcta: 0,
+                explicacion: "Solo pueden pasar por el cenit los astros cuya declinación coincide con la latitud del lugar, y en el instante del paso están sobre el meridiano: ángulo horario nulo y hora sidérea igual a la ascensión recta. Por eso un solo paso por el cenit con reloj de tiempo universal permite atacar a la vez la latitud (es la declinación de la estrella) y la longitud (comparando la hora sidérea de Greenwich con la local)."
+            },
+            {
+                id: "t4-p8",
+                pregunta: "Un problema pide la hora oficial del ocaso del Sol en una ciudad española, dando la ascensión recta del Sol, la oblicuidad, las coordenadas del lugar y la hora sidérea a las 0h de tiempo universal. Cuál es la cadena correcta, paso a paso?",
+                opciones: [
+                    "La ecuación de tiempo interpolada al mediodía; la ascensión recta con la declinación; la hora verdadera del ocaso; y doce horas para terminar en la oficial",
+                    "La hora sidérea local con la ascensión recta; el ángulo horario con la declinación; la hora media con la ecuación de tiempo; y el huso para terminar",
+                    "La declinación solar con la oblicuidad; el ángulo horario del ocaso con la latitud; la hora sidérea local sumando la ascensión recta; la subida a Greenwich con la longitud; y el tiempo universal con el valor tabulado y el factor",
+                    "El tiempo universal con el valor tabulado; la declinación con la latitud del lugar; la hora civil restando doce horas; y el huso horario de la ciudad para terminar"
+                ],
+                correcta: 2,
+                explicacion: "La cadena canónica del ocaso: de la ascensión recta del Sol (o de su longitud eclíptica) se deduce la declinación con la oblicuidad; la condición de altura nula con la latitud da el ángulo horario del ocaso; la relación fundamental convierte ese ángulo en hora sidérea local; la longitud la sube a Greenwich; el valor tabulado de las 0h y el factor inverso del intervalo dan el tiempo universal, que en España es directamente la hora oficial. Cada flecha usa un solo instrumento: triángulo del Sol, ocaso, relación fundamental, longitud y valor tabulado con factor."
+            },
+            {
+                id: "t4-p9",
+                pregunta: "El Sol culmina en un observatorio con distancia cenital grande, hacia el sur del cenit y con latitud norte baja (el caso clásico de un observatorio tropical). Su declinación es qué cuenta en términos de la latitud y de la distancia cenital?",
+                opciones: [
+                    "La declinación es la latitud más la distancia cenital, con independencia del lado de la culminación",
+                    "La declinación es la latitud menos la distancia cenital, porque culmina al sur del cenit",
+                    "La declinación es la distancia cenital menos la latitud, porque la distancia cenital se mide desde el sur",
+                    "La declinación es el complemento de la distancia cenital, porque la culminación se toma sobre el meridiano principal"
+                ],
+                correcta: 1,
+                explicacion: "En la culminación superior al sur del cenit vale la distancia cenital igual a latitud menos declinación, así que la declinación es la latitud menos la distancia cenital observada. En un observatorio tropical con el Sol de diciembre esa resta da una declinación negativa (sol de invierno del norte), que es exactamente lo que sale en el problema resuelto del tema. Si culminase al norte del cenit, la cuenta sería la suma, y ese cambio de signo es la trampa."
+            },
+            {
+                id: "t4-p10",
+                pregunta: "Para determinar la longitud geográfica de un observatorio, qué par de horas del mismo instante se compara?",
+                opciones: [
+                    "La hora civil local y la hora oficial española del instante de la observación",
+                    "La declinación deducida de la observación y la declinación tabulada del almanaque",
+                    "La hora sidérea que da el reloj de tiempo universal (con el valor tabulado y el factor) y la hora sidérea local deducida de la observación",
+                    "La hora verdadera deducida de un reloj de sol y la hora media interpolada de la ecuación de tiempo"
+                ],
+                correcta: 2,
+                explicacion: "Las longitudes nacen de comparar relojes: la hora sidérea de Greenwich (construida con el valor tabulado de las 0h y el intervalo con su factor) menos la hora sidérea local del mismo instante (deducida de la observación del suceso: ángulo horario más ascensión recta) es justamente la diferencia de meridianos. Con el signo se decide si el lugar está al este o al oeste de Greenwich. Es el fundamento que usaba la navegación con cronómetros."
+            },
+            {
+                id: "t4-p11",
+                pregunta: "Si en el problema de la longitud la estrella observada estaba pasando por el cenit, la hora sidérea local de ese instante se identifica directamente con qué dato?",
+                opciones: [
+                    "Con la declinación de la estrella, que también da la latitud del observatorio",
+                    "Con doce horas menos la ascensión recta, por tratarse del meridiano inferior",
+                    "Con la ascensión recta de la estrella, porque su ángulo horario es nulo",
+                    "Con el complemento de su distancia cenital, que en el cenit vale la colatitud"
+                ],
+                correcta: 2,
+                explicacion: "En el cenit el astro está sobre el meridiano del lugar: ángulo horario nulo, y la hora sidérea local vale su ascensión recta, sin más. Por eso ese problema concreto encadena tan corto: hora sidérea de Greenwich (del reloj y el valor tabulado) menos ascensión recta de la estrella es ya la longitud del observatorio. La declinación, por su parte, entrega la latitud: un solo suceso, las dos coordenadas."
+            },
+            {
+                id: "t4-p12",
+                pregunta: "La oblicuidad de la eclíptica se deduce de una observación del Sol combinando qué par de datos y con qué fórmula?",
+                opciones: [
+                    "Su longitud eclíptica y su ecuación de centro, con el desarrollo en serie de las efemérides",
+                    "Su ascensión recta y su declinación, con la tangente de la oblicuidad igual a la tangente de la declinación entre el seno de la ascensión recta",
+                    "Su ascensión recta y su ángulo horario, con la ecuación de tiempo interpolada a la hora",
+                    "Su declinación y su distancia cenital, con el seno de la latitud del observatorio del instante"
+                ],
+                correcta: 1,
+                explicacion: "Del triángulo rectángulo que forman el Sol, el punto Aries y el pie de su meridiano sobre el ecuador salen las relaciones entre ascensión recta, declinación y oblicuidad; la que aquí interesa dice que el seno de la ascensión recta es la cotangente de la oblicuidad por la tangente de la declinación, es decir, tangente de la oblicuidad igual a tangente de la declinación partido por seno de la ascensión recta. La observación da la posición (y con la hora, la ascensión recta por ángulo horario y hora sidérea), y esa fórmula cierra la oblicuidad."
+            },
+            {
+                id: "t4-p13",
+                pregunta: "Un problema parte de la hora verdadera local y pide la hora universal. Cuál es la cadena mínima, en orden?",
+                opciones: [
+                    "Restar doce horas en el propio lugar, aplicar la ecuación de los equinoccios y subir después a Greenwich con el huso horario",
+                    "Aplicar el factor sidéreo en el lugar, interpolar la hora sidérea resultante y bajar después a Greenwich con la longitud",
+                    "Subir la hora verdadera a Greenwich con la longitud del lugar, aplicar la ecuación de tiempo interpolada y pasar del tiempo medio al civil con las doce horas",
+                    "Subir a Greenwich con el huso horario del país, restar la ecuación de tiempo y ajustar al final las doce horas del origen"
+                ],
+                correcta: 2,
+                explicacion: "La ecuación de tiempo es la herramienta que enlaza verdadero y medio; para usarla con las tablas (tabuladas a las 0h de tiempo universal) conviene manejar la hora en Greenwich, así que: primero la longitud lleva la hora verdadera local a Greenwich; la ecuación de tiempo interpolada la convierte en tiempo medio; y las doce horas completan el tiempo civil de Greenwich, que es el universal. El huso del país solo entra cuando la hora de partida o de llegada es oficial."
+            },
+            {
+                id: "t4-p14",
+                pregunta: "En las cadenas de conversión del examen, el orden exacto de los pasos da igual mientras se usen las tablas correctas: cualquier orden conduce al mismo resultado.",
+                opciones: ["Verdadero", "Falso"],
+                correcta: 1,
+                explicacion: "El orden importa, y mucho: cada herramienta necesita sus datos en el momento adecuado. El valor tabulado de las 0h pertenece al día del instante en tiempo universal (y puede cambiar de día a mitad de la cadena), la ecuación de tiempo debe interpolarse a la hora del instante una vez conocida en la escala adecuada, y los saltos de fecha al cruzar mediodías y medianoches hay que rastrearlos paso a paso. Cambiar el orden no cambia las herramientas, pero sí puede cambiar el día con el que se trabaja y el resultado."
+            },
+            {
+                id: "t4-p15",
+                pregunta: "El paso de una estrella por un almicantarad de altura dada se resuelve despejando el ángulo horario de qué fórmula?",
+                opciones: [
+                    "De la fórmula general del seno de la altura: seno de la altura igual a seno de latitud por seno de declinación más coseno de latitud por coseno de declinación por coseno del ángulo horario",
+                    "De la fórmula del acimut nulo: coseno del ángulo horario igual a menos la tangente de la latitud por la tangente de la declinación de la estrella",
+                    "De la fórmula del ángulo paraláctico recto: coseno del ángulo horario igual a la tangente de la declinación por la cotangente de la latitud del lugar",
+                    "De la fórmula del cenit: seno de la altura igual a seno de la declinación dividido entre el seno de la latitud del observatorio"
+                ],
+                correcta: 0,
+                explicacion: "El almicantarad es un círculo de altura constante, así que el dato fija la altura y la fórmula general del triángulo de posición (seno de la altura con los tres factores de latitud, declinación y coseno del ángulo horario) se despeja en el coseno del ángulo horario. Las otras tres opciones son las condiciones particulares de ocaso (altura nula), primer vertical y máxima digresión: cada suceso impone su condición, y el almicantarad impone la altura."
+            }
+        ]
+    }
+};
+
+// ── Fichas (tarjetas de repaso) ────────────────────────────────────────
+// Sintaxis: { "tema": [ { anverso: "ancla de razonamiento",
+//                         reverso: "explicación" }, ... ] }
+// Las fichas se repasan en la pestaña «Fichas», girándose al tocarlas.
+const FICHAS = {
+    "Tema 4 · La medida del tiempo": [
+        {
+            anverso: "Los tres ingredientes de una escala de tiempo",
+            reverso: "Un fenómeno físico periódico de referencia (el tiempo físico: la rotación de la Tierra o un átomo), la unidad (intervalo entre dos sucesos fijos) y el origen (época en que la cuenta vale cero). La escala responde a la cronología (el orden de los sucesos) y a la cronometría (la duración de los intervalos)."
+        },
+        {
+            anverso: "Las seis escalas en una línea",
+            reverso: "TS: ángulo horario del punto Aries. TV: ángulo horario del Sol verdadero. TM: ángulo horario del Sol medio. TC: el TM corrido doce horas (día desde la medianoche media). TU: el TC de Greenwich. TO: el TC del meridiano central del huso del lugar."
+        },
+        {
+            anverso: "Las cinco herramientas de conversión",
+            reverso: "Más o menos doce horas (TM y TC). Más o menos la diferencia de longitudes (cambio de lugar en la misma escala: este suma, oeste resta). El huso (TO igual a TU más o menos las horas de huso). El valor tabulado a las 0h junto al factor 1,0027379 (TU y TS, siempre vía Greenwich y solo con intervalos). La ecuación de tiempo (TM igual a TV más su valor tabulado e interpolado)."
+        },
+        {
+            anverso: "El factor sidéreo y su origen",
+            reverso: "Un intervalo medio por 1,0027379 da el sidéreo; un intervalo sidéreo por 0,9972696 da el medio. Cada día el Sol medio adelanta su ascensión recta unos 3m56s,55: veinticuatro horas medias valen veinticuatro horas, tres minutos y cincuenta y siete segundos sidéreas; y en un año trópico (365,2422 días medios) la Tierra da una vuelta más respecto de Aries que respecto del Sol medio."
+        },
+        {
+            anverso: "La ecuación de tiempo y los tres Soles",
+            reverso: "Sol verdadero: eclíptica, irregular (ley de las áreas). Sol ficticio: eclíptica, uniforme, coincide en perigeo y apogeo. Sol medio: ecuador, uniforme, coincide con el ficticio en los equinoccios y su ascensión recta vale la longitud del ficticio. La ecuación de tiempo es TM menos TV, o sea la ecuación de centro (desvío elíptico) menos la reducción al ecuador (desvío de la proyección). Se tabula a las 0h de TU del día, interpolando para otro instante."
+        },
+        {
+            anverso: "TU y sus versiones corregidas",
+            reverso: "TU: tiempo civil de Greenwich. TU0: el que determina cada observatorio con estrellas fundamentales a su paso por el meridiano. TU1: el TU0 corregido del movimiento del polo (coordenadas del polo instantáneo del BIH). TU2: el TU1 corregido de las irregularidades periódicas de la rotación."
+        },
+        {
+            anverso: "Husos y la hora oficial española",
+            reverso: "Veinticuatro husos de quince grados (una hora), numerados del cero (Greenwich, de menos a más media hora) hacia el este. Huso de un lugar: la parte entera de su longitud, y si los minutos llegan a media hora, el siguiente. España peninsular está en el huso cero: su hora oficial es el tiempo civil de Greenwich (el TU mismo), y Canarias una hora menos. La hora legal (el reloj real español, con una o dos horas más) es una convención distinta y no se usa en los problemas."
+        },
+        {
+            anverso: "Relación fundamental y equivalencias de unidades",
+            reverso: "Hora sidérea local igual a ángulo horario más ascensión recta. Culminación superior: ángulo horario nulo, hora sidérea igual a la ascensión recta; culminación inferior: ángulo horario de doce horas. Una hora son quince grados, un minuto de tiempo son quince minutos de arco y un segundo de tiempo son quince segundos de arco."
+        },
+        {
+            anverso: "El cenit como dador de coordenadas",
+            reverso: "Si la estrella pasa por el cenit: su declinación es la latitud del lugar y su ángulo horario es cero. Así un solo suceso fechado da la latitud (la declinación) y la longitud (la hora sidérea de Greenwich menos la local, que aquí es la ascensión recta)."
+        },
+        {
+            anverso: "Orto y ocaso",
+            reverso: "Altura nula: coseno del ángulo horario igual a menos la tangente de la latitud por la tangente de la declinación. El valor positivo es el ocaso (oeste) y el negativo el orto (este). El tiempo sobre el horizonte es dos veces el ángulo horario de ocaso; el acimut del ocaso cumple que su coseno es el seno de la declinación entre el coseno de la latitud."
+        },
+        {
+            anverso: "Primer vertical y máxima digresión (la pareja tramposa)",
+            reverso: "Primer vertical (acimut de noventa o doscientos setenta grados): coseno del ángulo horario igual a la tangente de la declinación por la cotangente de la latitud; el seno de la altura es el seno de la declinación entre el seno de la latitud. Máxima digresión: coseno del ángulo horario igual a la tangente de la latitud por la cotangente de la declinación (ángulos intercambiados respecto del vertical); solo existe si la estrella culmina por el norte del cenit (a las latitudes españolas, toda circumpolar). No hay que intercambiarlas."
+        },
+        {
+            anverso: "Almicantarad de altura dada",
+            reverso: "Seno de la altura igual a seno de la latitud por seno de la declinación más coseno de la latitud por coseno de la declinación por coseno del ángulo horario. Con la altura y las coordenadas dadas se despeja el coseno del ángulo horario, y de ahí la hora sidérea del paso por ese círculo de altura."
+        },
+        {
+            anverso: "El Sol, su triángulo y la oblicuidad",
+            reverso: "Del triángulo Sol, Aries y pie del meridiano: tangente de la ascensión recta igual a tangente de la longitud por coseno de la oblicuidad; seno de la declinación igual a seno de la longitud por seno de la oblicuidad. Y para deducir la oblicuidad: su tangente igual a la tangente de la declinación entre el seno de la ascensión recta. En culminación al sur: declinación igual a latitud menos distancia cenital (al norte, la suma)."
+        },
+        {
+            anverso: "Precesión y nutación en una línea cada una",
+            reverso: "Precesión: el abultamiento ecuatorial arrastrado por Sol y Luna hace describir al eje un cono retrógrado de 26 000 años; el punto Aries retrograda unos cincuenta segundos de arco al año (equinoccio medio), y por eso el año trópico es más corto que el sidéreo, que a su vez es más corto que el anomalístico (el perigeo avanza). Nutación: movimiento corto de 18,66 años; el polo verdadero describe la elipse de nutación (semieje mayor de unos nueve segundos de arco) alrededor del polo medio; su efecto sobre el sidéreo es la ecuación de los equinoccios (medio menos verdadero)."
+        }
+    ]
+};
+
+// ── Errores comunes y trampas (sección «Errores comunes» de la app;
+//    la variable se sigue llamando CHULETA para abreviar) ──────────────
+// Sintaxis: { "tema": [ { titulo: "aviso corto", detalle: "explicación de
+//                          la trampa" }, ... ] }
+const CHULETA = {
+    "Tema 4 · La medida del tiempo": [
+        {
+            titulo: "El factor sidéreo nunca toca horas absolutas",
+            detalle: "Solo convierte intervalos: la cadena es valor tabulado a las 0h más el intervalo convertido (hora sidérea de Greenwich igual a valor tabulado más intervalo por 1,0027379). Multiplicar una hora completa por el factor, o por 0,9972696, es el error clásico del tema. Los manuscritos de soluciones traen factores sueltos mal copiados: los buenos son 1,0027379 y 0,9972696."
+        },
+        {
+            titulo: "La envoltura de las veinticuatro horas",
+            detalle: "Si la hora sidérea de Greenwich sale menor que el valor tabulado de las 0h, el instante es del día anterior: se suman veinticuatro horas a la diferencia y la fecha retrocede. Y al revés: los orígenes de día son el mediodía (tiempos verdadero y medio) y la medianoche (civil, universal y oficial); cruzarlos cambia la fecha aunque la hora parezca no moverse. No se recorta nada módulo veinticuatro hasta el final."
+        },
+        {
+            titulo: "España es huso cero, no huso uno",
+            detalle: "La hora oficial española de los problemas es el tiempo civil de Greenwich (el mismo TU), porque la longitud peninsular cae dentro del huso cero; Canarias, un huso al oeste, una hora menos. El reloj civil real marca la hora legal (una o dos horas más según la estación): convención distinta que no hay que sumar en los problemas."
+        },
+        {
+            titulo: "Las longitudes españolas pasan por Madrid",
+            detalle: "Las tablas de posiciones geográficas dan las longitudes españolas respecto del meridiano de Madrid, que está a unos catorce minutos y cuarenta y cinco segundos de arco al oeste de Greenwich. Antes de cualquier conversión con datos de Greenwich hay que componer los dos tramos (sumando módulos si apuntan al mismo lado del meridiano)."
+        },
+        {
+            titulo: "El signo de la ecuación de tiempo",
+            detalle: "La tabla es «(Medio menos Verdadero)»: el valor es lo que se suma al tiempo verdadero para obtener el medio; para bajar del medio al verdadero se resta. Y no vale el valor a las 0h sin más: se interpola linealmente con la variación entre dos días consecutivos, a la hora del instante. Comprobación de bolsillo: en la culminación del Sol verdadero el tiempo verdadero vale cero."
+        },
+        {
+            titulo: "TU no es el tiempo medio de Greenwich",
+            detalle: "TU es el tiempo civil de Greenwich: el tiempo medio de Greenwich más doce horas. Los enunciados que dicen «hora media de Greenwich» hablan del tiempo medio, sin las doce horas. En las cadenas, no restar o sumar las doce horas dos veces (una al pasar de medio a civil y otra por confusión con el origen del día)."
+        },
+        {
+            titulo: "La regla de los treinta minutos del huso",
+            detalle: "El huso de un lugar sale de la parte entera de su longitud; si los minutos llegan a treinta o más, el huso es el siguiente. Ejemplos del material: una longitud de una hora y cinco minutos este (huso uno), una hora y cuarenta y un minutos este (huso dos) y cinco horas y trece minutos oeste (se queda en el meridiano central de cinco horas oeste)."
+        },
+        {
+            titulo: "Las parejas verdadero y falso del sidéreo y de los años",
+            detalle: "La ecuación de los equinoccios (sidéreo verdadero menos medio) se debe a la nutación, no a la precesión (el equinoccio medio ya la tiene absorbida). Y el orden de los años es trópico (el más corto, porque Aries retrograda a su encuentro), sidéreo y anomalístico (el más largo, porque el perigeo avanza): invertir el orden o las causas es la trampa doble típica."
+        },
+        {
+            titulo: "Primer vertical y máxima digresión no se intercambian",
+            detalle: "Primer vertical: coseno del ángulo horario igual a tangente de la declinación por cotangente de la latitud. Máxima digresión: los dos papeles intercambiados (tangente de la latitud por cotangente de la declinación). La máxima digresión exige culminar por el norte del cenit (a las latitudes españolas, toda circumpolar lo hace); si la fórmula da un coseno mayor que la unidad, el suceso no existe y esa es la señal."
+        },
+        {
+            titulo: "La distancia cenital de culminación lleva signo",
+            detalle: "Culminando al sur del cenit: declinación igual a latitud menos distancia cenital (en un observatorio tropical, con el Sol de diciembre, el resultado sale negativo: sol de invierno del norte). Culminando al norte: declinación igual a latitud más distancia cenital. Aplicar la misma resta en los dos lados es lo que tuerce el resultado."
+        },
+        {
+            titulo: "Una hora son quince grados (y los manuscritos, en decimales)",
+            detalle: "Los ángulos del tema (distancias cenitales, ángulos horarios, diferencias de longitud) se convierten a horas dividiendo por quince. Las soluciones de clase trabajan en horas decimales y al final se re-expresa en horas, minutos y segundos: no asustarse al ver una hora como 20,589."
+        },
+        {
+            titulo: "Erratas de los materiales escaneados",
+            detalle: "Los enunciados y manuscritos escaneados traen erratas de reconocimiento de texto: «alminantarad» es almicantarad, «señalan» por señalaban, factores sueltos mal copiados (0,99269 y similares por 0,9972696). Ante una cifra que no cuadra con las tablas del tema, sospechar primero del escaneo y después del propio cálculo."
+        }
+    ]
+};
+
+
+// ╔══════════════════════════════════════════════════════════════════╗
+// ║                    FIN DEL BLOQUE EDITABLE                        ║
+// ╚══════════════════════════════════════════════════════════════════╝
+// A partir de aquí está la aplicación: no hace falta tocar nada.
+
+// ---------- Utilidades ----------
+
+// Escapa texto para inyectarlo sin riesgos en el HTML.
+function esc(texto) {
+    return String(texto)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+}
+
+// Baraja una copia de la lista (Fisher-Yates) y la devuelve.
+function barajar(lista) {
+    const copia = [...lista];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+}
+
+// Formatea segundos como mm:ss.
+function formatearTiempo(segundos) {
+    const m = Math.floor(segundos / 60);
+    const s = Math.floor(segundos % 60);
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+// Nombre corto de un tema: la parte antes del separador «·».
+function nombreTemaCorto(tema) {
+    return String(tema).split("·")[0].trim();
+}
+
+// Nombre visible de un grupo de preguntas.
+function nombreGrupo(grupo) {
+    return NOMBRES_GRUPOS[grupo] || grupo;
+}
+
+// ---------- Construcción del banco y validaciones ----------
+
+const AVISOS = [];      // avisos de validación del banco (ids duplicados, etc.)
+const BANCO_COMPLETO = [];  // lista plana de preguntas con su tema y su grupo
+
+(function construirBanco() {
+    const vistos = new Set();
+    Object.keys(BANCO).forEach((tema) => {
+        const grupos = BANCO[tema];
+        if (!grupos || typeof grupos !== "object") {
+            AVISOS.push(`El tema «${tema}» no tiene grupos de preguntas.`);
+            return;
+        }
+        Object.keys(grupos).forEach((grupo) => {
+            const preguntas = grupos[grupo];
+            if (!Array.isArray(preguntas)) {
+                AVISOS.push(`El grupo «${grupo}» del tema «${tema}» no es una lista de preguntas.`);
+                return;
+            }
+            preguntas.forEach((p, i) => {
+                // Validación mínima de cada pregunta.
+                if (!p || typeof p.pregunta !== "string" || !Array.isArray(p.opciones) || p.opciones.length < 2) {
+                    AVISOS.push(`Pregunta ${i + 1} del grupo «${grupo}» del tema «${tema}»: falta «pregunta» o «opciones».`);
+                    return;
+                }
+                if (!Number.isInteger(p.correcta) || p.correcta < 0 || p.correcta >= p.opciones.length) {
+                    AVISOS.push(`Pregunta ${i + 1} del grupo «${grupo}» del tema «${tema}»: «correcta» debe ser un índice entre 0 y ${p.opciones.length - 1}.`);
+                    return;
+                }
+                // Id único: si el autor no puso «id», se genera uno automático.
+                const id = p.id || `${nombreTemaCorto(tema)}-${grupo}-${i + 1}`;
+                if (vistos.has(id)) {
+                    AVISOS.push(`Id de pregunta duplicado: «${id}». Usa ids distintos o quita el campo «id».`);
+                }
+                vistos.add(id);
+                BANCO_COMPLETO.push({
+                    id,
+                    tema,
+                    grupo,
+                    pregunta: p.pregunta,
+                    opciones: [...p.opciones],
+                    correcta: p.correcta,
+                    explicacion: typeof p.explicacion === "string" ? p.explicacion : ""
+                });
+            });
+        });
+    });
+})();
+
+// ---------- Estado de la aplicación ----------
+
+const estado = {
+    temas: new Set(Object.keys(BANCO)),   // temas marcados (todos por defecto)
+    grupos: new Set(),                    // grupos marcados (todos por defecto)
+    vista: "config",                     // vista visible
+    historico: []                        // resultados de los intentos de la SESIÓN
+};
+
+// Todos los grupos que existen en el banco quedan marcados por defecto.
+Object.keys(BANCO).forEach((tema) => {
+    Object.keys(BANCO[tema]).forEach((grupo) => estado.grupos.add(grupo));
+});
+
+let sesion = null;                 // test en marcha (o el último terminado)
+let intervaloCrono = null;         // intervalo del cronómetro
+let feedbackActivo = true;         // feedback inmediato (conmutable en la selección)
+let mostrarCronometro = true;      // cronómetro visible durante el test (conmutable)
+let COPIA_ORIGINAL = "";           // copia prístina del HTML, para compartir
+
+// Fichas: filtro de tema activo y contadores «la sé / no la sé».
+let filtroFichas = null;
+const fichasContadas = new Map();  // clave "tema::indice" → "sabe" | "nosabe"
+
+// Errores comunes: filtro de tema activo.
+let filtroChuleta = null;
+
+// ---------- Selección (pantalla de configuración) ----------
+
+// Preguntas disponibles con la selección actual.
+function poolSeleccionado() {
+    return BANCO_COMPLETO.filter((p) => estado.temas.has(p.tema) && estado.grupos.has(p.grupo));
+}
+
+// Grupos que existen en los temas marcados (para ofrecer solo esos).
+function gruposEnTemasMarcados() {
+    const grupos = new Set();
+    estado.temas.forEach((tema) => {
+        Object.keys(BANCO[tema]).forEach((g) => grupos.add(g));
+    });
+    return [...grupos];
+}
+
+function renderConfig() {
+    // Avisos de validación del banco, si los hay.
+    const divAvisos = document.getElementById("avisos-banco");
+    divAvisos.innerHTML = AVISOS.length
+        ? `<div class="aviso"><strong>Avisos del banco de preguntas:</strong><br/>${AVISOS.map((a) => `· ${esc(a)}`).join("<br/>")}</div>`
+        : "";
+
+    renderTemas();
+    renderGrupos();
+    renderCantidad();
+    actualizarConteo();
+    renderHistorico();
+}
+
+function renderTemas() {
+    // Pills de temas: activa la elegida, con su número de preguntas.
+    const divTemas = document.getElementById("lista-temas");
+    divTemas.innerHTML = Object.keys(BANCO).map((tema) => {
+        const totalTema = BANCO_COMPLETO.filter((p) => p.tema === tema).length;
+        const activa = estado.temas.has(tema) ? " activo" : "";
+        return `<button type="button" class="pill${activa}" data-tema="${esc(tema)}">
+            ${esc(tema)}<span class="pill-conteo">${totalTema} preguntas</span>
+        </button>`;
+    }).join("");
+    divTemas.querySelectorAll(".pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+            const tema = pill.dataset.tema;
+            if (estado.temas.has(tema)) {
+                estado.temas.delete(tema);
+            } else {
+                estado.temas.add(tema);
+            }
+            renderTemas();            // refleja la pill
+            renderGrupos();           // los grupos dependen de los temas
+            actualizarConteo();
+        });
+    });
+}
+
+function renderGrupos() {
+    const divGrupos = document.getElementById("lista-grupos");
+    const grupos = gruposEnTemasMarcados();
+    divGrupos.innerHTML = grupos.map((grupo) => {
+        const total = BANCO_COMPLETO.filter(
+            (p) => p.grupo === grupo && estado.temas.has(p.tema)
+        ).length;
+        const activa = estado.grupos.has(grupo) && total > 0 ? " activo" : "";
+        return `<button type="button" class="pill${activa}" data-grupo="${esc(grupo)}">
+            ${esc(nombreGrupo(grupo))}<span class="pill-conteo">${total} preguntas</span>
+        </button>`;
+    }).join("");
+    divGrupos.querySelectorAll(".pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+            const grupo = pill.dataset.grupo;
+            if (estado.grupos.has(grupo)) {
+                estado.grupos.delete(grupo);
+            } else {
+                estado.grupos.add(grupo);
+            }
+            renderGrupos();       // repinta la pill: sin esto no cambiaba de color
+            actualizarConteo();
+        });
+    });
+}
+
+// Cantidad de preguntas por intento elegida: «10», «20» o «todas».
+let cantidadElegida = "todas";
+
+// Resalta el segmento activo del selector de cantidad.
+function renderCantidad() {
+    document.querySelectorAll("#grupo-cantidad .segmento").forEach((b) => {
+        b.classList.toggle("activo", b.dataset.valor === cantidadElegida);
+    });
+}
+
+function actualizarConteo() {
+    const n = poolSeleccionado().length;
+    const saldran = Math.min(
+        cantidadElegida === "todas" ? n : Number(cantidadElegida),
+        n
+    );
+    document.getElementById("conteo-disponible").textContent =
+        n === 0
+            ? "No hay preguntas con esta selección: marca al menos un tema y un grupo."
+            : `Con esta selección hay ${n} preguntas disponibles y en cada intento saldrán ${saldran}, barajadas.`;
+    document.getElementById("btn-empezar").disabled = n === 0;
+}
+
+// ---------- Sesión de test ----------
+
+function construirSesion(bases, n) {
+    // Muestreo: si se piden más de las que hay, entran todas.
+    const elegidas = n >= bases.length ? barajar(bases) : barajar(bases).slice(0, n);
+    // Preparación de cada pregunta: se barajan SUS opciones también,
+    // marcando cuál es la correcta; así su posición varía en cada intento.
+    const preparadas = elegidas.map((p) => {
+        const ops = p.opciones.map((texto, i) => ({ texto, esCorrecta: i === p.correcta }));
+        return { base: p, ops: barajar(ops) };
+    });
+    sesion = {
+        preparadas,
+        indice: 0,
+        aciertos: 0,
+        resultados: new Map(),       // id → { acierto, elegida }
+        contestada: false,           // guard contra dobles toques en modo examen
+        terminada: false
+    };
+    mostrarVista("test");
+    renderPregunta();
+    iniciarCrono();
+}
+
+function iniciarCrono() {
+    detenerCrono();
+    const inicio = Date.now();
+    sesion.inicioCrono = inicio;    // el tiempo se cuenta siempre, se muestre o no
+    const cronometro = document.getElementById("cronometro");
+    cronometro.classList.toggle("oculta", !mostrarCronometro);
+    if (mostrarCronometro) {
+        cronometro.textContent = "⏱ 00:00";
+        intervaloCrono = setInterval(() => {
+            cronometro.textContent = `⏱ ${formatearTiempo((Date.now() - inicio) / 1000)}`;
+        }, 1000);
+    }
+}
+
+function detenerCrono() {
+    if (intervaloCrono !== null) {
+        clearInterval(intervaloCrono);
+        intervaloCrono = null;
+    }
+}
+
+function renderPregunta() {
+    const s = sesion;
+    const p = s.preparadas[s.indice];
+    s.contestada = false;      // cada nueva pregunta vuelve a admitir respuesta
+
+    // Barra superior y progreso.
+    document.getElementById("progreso-texto").textContent = `Pregunta ${s.indice + 1} de ${s.preparadas.length}`;
+    document.getElementById("barra-relleno").style.width = `${((s.indice) / s.preparadas.length) * 100}%`;
+
+    // Insignias de tema y grupo.
+    document.getElementById("insignias").innerHTML =
+        `<span class="insignia">${esc(p.base.tema)}</span><span class="insignia">${esc(nombreGrupo(p.base.grupo))}</span>`;
+
+    // Enunciado y opciones.
+    document.getElementById("texto-pregunta").textContent = p.base.pregunta;
+    const contenedor = document.getElementById("contenedor-opciones");
+    contenedor.innerHTML = p.ops.map((op, i) =>
+        `<button type="button" class="opcion" data-pos="${i}">${esc(op.texto)}</button>`
+    ).join("");
+    contenedor.querySelectorAll(".opcion").forEach((boton) => {
+        boton.addEventListener("click", () => responder(Number(boton.dataset.pos)));
+    });
+
+    // Reset de feedback y botones.
+    document.getElementById("contenedor-feedback").innerHTML = "";
+    document.getElementById("btn-siguiente").classList.add("oculta");
+    document.getElementById("btn-abandonar").classList.remove("oculta");
+}
+
+function responder(pos) {
+    const s = sesion;
+    if (!s || s.terminada || s.contestada) {
+        return;
+    }
+    s.contestada = true;
+    const p = s.preparadas[s.indice];
+    const elegida = p.ops[pos];
+
+    // Registro del resultado (por id, no por posición: al barajarse de
+    // nuevo las posiciones dejarían de coincidir).
+    s.resultados.set(p.base.id, { acierto: elegida.esCorrecta, elegida: elegida.texto });
+    if (elegida.esCorrecta) {
+        s.aciertos += 1;
+    }
+
+    // Modo examen (feedback apagado): sin colores ni explicaciones; se
+    // pasa a la siguiente pregunta y las correcciones llegan al final.
+    if (!feedbackActivo) {
+        if (s.indice === s.preparadas.length - 1) {
+            finalizar();
+        } else {
+            s.indice += 1;
+            renderPregunta();
+        }
+        return;
+    }
+
+    // Estilo de las opciones tras responder: correcta en verde,
+    // elegida errónea en rojo, el resto atenuadas.
+    const botones = document.querySelectorAll("#contenedor-opciones .opcion");
+    botones.forEach((boton, i) => {
+        boton.disabled = true;
+        if (p.ops[i].esCorrecta) {
+            boton.classList.add("correcta");
+        } else if (i === pos) {
+            boton.classList.add("incorrecta");
+        } else {
+            boton.classList.add("apagada");
+        }
+    });
+
+    // Feedback inmediato con explicación razonada.
+    const esUltima = s.indice === s.preparadas.length - 1;
+    document.getElementById("contenedor-feedback").innerHTML =
+        `<div class="feedback ${elegida.esCorrecta ? "feedback-ok" : "feedback-ko"}">
+            <p class="veredicto">${elegida.esCorrecta ? "✅ ¡Correcta!" : "❌ No era esa"}</p>
+            <p>${esc(p.base.explicacion || "")}</p>
+        </div>`;
+    const btnSiguiente = document.getElementById("btn-siguiente");
+    btnSiguiente.textContent = esUltima ? "Ver resultado" : "Siguiente";
+    btnSiguiente.classList.remove("oculta");
+}
+
+function siguiente() {
+    const s = sesion;
+    if (s.indice === s.preparadas.length - 1) {
+        finalizar();
+    } else {
+        s.indice += 1;
+        renderPregunta();
+    }
+}
+
+function finalizar() {
+    const s = sesion;
+    s.terminada = true;
+    detenerCrono();
+    const segundos = (Date.now() - s.inicioCrono) / 1000;
+
+    // Entrada del historial de la sesión.
+    const temasVistos = [...new Set(s.preparadas.map((p) => p.base.tema))];
+    const gruposVistos = [...new Set(s.preparadas.map((p) => p.base.grupo))];
+    estado.historico.push({
+        hora: new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }),
+        temas: temasVistos.map(nombreTemaCorto).join(", "),
+        grupos: gruposVistos.map(nombreGrupo).join(", "),
+        aciertos: s.aciertos,
+        total: s.preparadas.length,
+        segundos
+    });
+
+    renderResultado();
+    mostrarVista("resultado");
+}
+
+function renderResultado() {
+    const s = sesion;
+    const total = s.preparadas.length;
+    const porcentaje = total > 0 ? Math.round((s.aciertos / total) * 100) : 0;
+    const segundos = (Date.now() - s.inicioCrono) / 1000;
+
+    document.getElementById("nota-cifra").textContent = `${s.aciertos} / ${total}`;
+    document.getElementById("nota-detalle").textContent = `${porcentaje} % de aciertos · ${formatearTiempo(segundos)} de test`;
+
+    // Resumen por tema.
+    const porTema = new Map();
+    s.preparadas.forEach((p) => {
+        const t = p.base.tema;
+        if (!porTema.has(t)) {
+            porTema.set(t, { total: 0, ok: 0 });
+        }
+        const datos = porTema.get(t);
+        datos.total += 1;
+        if (s.resultados.get(p.base.id).acierto) {
+            datos.ok += 1;
+        }
+    });
+    document.getElementById("resumen-temas").innerHTML = [...porTema.entries()].map(([tema, d]) =>
+        `<div class="resumen-tema-linea"><span>${esc(tema)}</span><span>${d.ok} / ${d.total}</span></div>`
+    ).join("");
+
+    // Lista de falladas con su explicación (repaso final).
+    const falladas = s.preparadas.filter((p) => !s.resultados.get(p.base.id).acierto);
+    const tarjetaFallos = document.getElementById("tarjeta-fallos");
+    const btnFalladas = document.getElementById("btn-repetir-falladas");
+    if (falladas.length === 0) {
+        tarjetaFallos.classList.add("oculta");
+        btnFalladas.classList.add("oculta");
+    } else {
+        tarjetaFallos.classList.remove("oculta");
+        btnFalladas.classList.remove("oculta");
+        document.getElementById("lista-fallos").innerHTML = falladas.map((p) => {
+            const correcta = p.ops.find((op) => op.esCorrecta).texto;
+            const resultado = s.resultados.get(p.base.id);
+            return `<div class="fallo-item">
+                <p class="pregunta-fallada">${esc(p.base.pregunta)}</p>
+                <p class="respuesta-correcta">Correcta: ${esc(correcta)} · Tú marcaste: ${esc(resultado.elegida)}</p>
+                <p class="explicacion-fallo">${esc(p.base.explicacion || "")}</p>
+            </div>`;
+        }).join("");
+    }
+}
+
+function repetirFalladas() {
+    const bases = sesion.preparadas
+        .filter((p) => !sesion.resultados.get(p.base.id).acierto)
+        .map((p) => p.base);
+    construirSesion(bases, bases.length);
+}
+
+function repetirTodas() {
+    const bases = sesion.preparadas.map((p) => p.base);
+    construirSesion(bases, bases.length);
+}
+
+function abandonarSesion() {
+    detenerCrono();
+    sesion = null;
+    mostrarVista("config");
+}
+
+// ---------- Histórico de la sesión ----------
+
+function renderHistorico() {
+    const div = document.getElementById("historico");
+    if (estado.historico.length === 0) {
+        div.innerHTML = `<p class="ayuda">Aún no hay intentos en esta sesión.</p>`;
+        return;
+    }
+    div.innerHTML = estado.historico.map((h) =>
+        `<div class="historico-item">
+            <span>🕒 ${esc(h.hora)} · ${esc(h.temas)} · ${esc(h.grupos)}</span>
+            <span><strong>${h.aciertos} / ${h.total}</strong> (${Math.round((h.aciertos / h.total) * 100)} %) · ${formatearTiempo(h.segundos)}</span>
+        </div>`
+    ).join("");
+}
+
+// ---------- Fichas ----------
+
+function listaFichas() {
+    const todas = [];
+    Object.keys(FICHAS).forEach((tema) => {
+        (FICHAS[tema] || []).forEach((f, i) => {
+            todas.push({ tema, anverso: f.anverso, reverso: f.reverso, clave: `${tema}::${i}` });
+        });
+    });
+    return todas;
+}
+
+// Actualiza solo la línea de contadores «la sé / no la sé».
+function actualizarContadoresFichas() {
+    const todas = listaFichas();
+    const sabe = [...fichasContadas.values()].filter((v) => v === "sabe").length;
+    const noSabe = [...fichasContadas.values()].filter((v) => v === "nosabe").length;
+    document.getElementById("contadores-fichas").innerHTML =
+        `<span>La sé: <strong>${sabe}</strong></span>
+         <span>No la sé: <strong>${noSabe}</strong></span>
+         <span>Sin contestar: <strong>${todas.length - sabe - noSabe}</strong></span>`;
+}
+
+function renderFichas() {
+    const fichas = listaFichas().filter((f) => filtroFichas === null || f.tema === filtroFichas);
+
+    // Chips de filtro por tema.
+    document.getElementById("chips-temas-fichas").innerHTML =
+        `<button type="button" class="chip ${filtroFichas === null ? "activo" : ""}" data-tema="__todas__">Todas</button>` +
+        Object.keys(FICHAS).map((tema) =>
+            `<button type="button" class="chip ${filtroFichas === tema ? "activo" : ""}" data-tema="${esc(tema)}">${esc(nombreTemaCorto(tema))}</button>`
+        ).join("");
+    document.querySelectorAll("#chips-temas-fichas .chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+            filtroFichas = chip.dataset.tema === "__todas__" ? null : chip.dataset.tema;
+            renderFichas();
+        });
+    });
+
+    // Contadores «la sé / no la sé».
+    actualizarContadoresFichas();
+
+    // Rejilla de fichas.
+    document.getElementById("rejilla-fichas").innerHTML = fichas.map((f) => {
+        const marcada = fichasContadas.get(f.clave);
+        const clase = marcada === "sabe" ? " sabe" : marcada === "nosabe" ? " nosabe" : "";
+        return `<div class="ficha${clase}" data-clave="${esc(f.clave)}">
+            <div class="cara-frente">
+                <p class="ficha-ancla">${esc(f.anverso)}</p>
+                <p class="ficha-ayuda">Toca la tarjeta para girarla</p>
+            </div>
+            <div class="cara-dorso oculta">
+                <p class="ficha-explica">${esc(f.reverso)}</p>
+                <div class="ficha-botones">
+                    <button type="button" class="boton-mini la-se">La sé</button>
+                    <button type="button" class="boton-mini no-la-se">No la sé</button>
+                </div>
+            </div>
+        </div>`;
+    }).join("");
+
+    // Girar la ficha al tocarla.
+    document.querySelectorAll("#rejilla-fichas .ficha").forEach((ficha) => {
+        ficha.addEventListener("click", () => {
+            ficha.querySelector(".cara-frente").classList.toggle("oculta");
+            ficha.querySelector(".cara-dorso").classList.toggle("oculta");
+        });
+    });
+
+    // Botones «la sé / no la sé» (sin propagar el giro).
+    document.querySelectorAll("#rejilla-fichas .boton-mini").forEach((boton) => {
+        boton.addEventListener("click", (evento) => {
+            evento.stopPropagation();
+            const ficha = boton.closest(".ficha");
+            ficha.classList.remove("sabe", "nosabe");
+            if (boton.classList.contains("la-se")) {
+                ficha.classList.add("sabe");
+                fichasContadas.set(ficha.dataset.clave, "sabe");
+            } else {
+                ficha.classList.add("nosabe");
+                fichasContadas.set(ficha.dataset.clave, "nosabe");
+            }
+            // Solo se refrescan los contadores: así no se reponen
+            // las demás fichas ni se pierde la que está girada.
+            actualizarContadoresFichas();
+        });
+    });
+}
+
+// ---------- Errores comunes (trampas) ----------
+
+function renderChuleta() {
+    // Chips de filtro por tema.
+    document.getElementById("chips-temas-chuleta").innerHTML =
+        `<button type="button" class="chip ${filtroChuleta === null ? "activo" : ""}" data-tema="__todas__">Todas</button>` +
+        Object.keys(CHULETA).map((tema) =>
+            `<button type="button" class="chip ${filtroChuleta === tema ? "activo" : ""}" data-tema="${esc(tema)}">${esc(nombreTemaCorto(tema))}</button>`
+        ).join("");
+    document.querySelectorAll("#chips-temas-chuleta .chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+            filtroChuleta = chip.dataset.tema === "__todas__" ? null : chip.dataset.tema;
+            renderChuleta();
+        });
+    });
+
+    // Avisos agrupados por tema.
+    const div = document.getElementById("lista-chuleta");
+    div.innerHTML = Object.keys(CHULETA).map((tema) => {
+        if (filtroChuleta !== null && filtroChuleta !== tema) {
+            return "";
+        }
+        const avisos = (CHULETA[tema] || []).map((a) =>
+            `<div class="chuleta-item">
+                <h4>${esc(a.titulo)}</h4>
+                <p>${esc(a.detalle)}</p>
+            </div>`
+        ).join("");
+        return `<div class="tarjeta"><h2>${esc(tema)}</h2>${avisos}</div>`;
+    }).join("");
+}
+
+// ---------- Compartir el test (Web Share API) ----------
+
+// Convierte un texto en un slug seguro para nombres de archivo
+// (quita acentos, mayúsculas y caracteres no alfanuméricos).
+function slug(texto) {
+    return String(texto)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        || "test-de-estudio";
+}
+
+// Abre el panel de compartir del navegador (Android e iOS) enviando el
+// propio archivo HTML completo. Si el navegador no admite compartir
+// archivos (o el usuario cancela), hace una descarga de respaldo.
+async function compartirTest() {
+    const nombre = `${slug(ASIGNATURA)}.html`;
+    const archivo = new File([COPIA_ORIGINAL], nombre, { type: "text/html" });
+    try {
+        if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+            await navigator.share({
+                title: `Test de estudio · ${ASIGNATURA}`,
+                text: `Test interactivo de ${ASIGNATURA}: ábrelo en cualquier navegador.`,
+                files: [archivo]
+            });
+            return;               // compartido (o cancelado por el usuario)
+        }
+    } catch (error) {
+        // AbortError: el usuario cerró el panel; cualquier otro fallo
+        // cae al respaldo de descarga.
+        if (error && error.name === "AbortError") {
+            return;
+        }
+        console.warn("El panel de compartir falló; se descargará el archivo.", error);
+    }
+    // Respaldo: descargar el archivo HTML.
+    const enlace = document.createElement("a");
+    enlace.href = URL.createObjectURL(new Blob([COPIA_ORIGINAL], { type: "text/html" }));
+    enlace.download = nombre;
+    document.body.appendChild(enlace);
+    enlace.click();
+    enlace.remove();
+    URL.revokeObjectURL(enlace.href);
+}
+
+// ---------- Vistas y navegación ----------
+
+function mostrarVista(vista) {
+    estado.vista = vista;
+    // Las vistas de test y resultado mantienen activa la pestaña «Test».
+    const pestana = (vista === "test" || vista === "resultado") ? "config" : vista;
+    document.querySelectorAll(".tab").forEach((t) => {
+        t.classList.toggle("activo", t.dataset.vista === pestana);
+    });
+    document.querySelectorAll(".vista").forEach((v) => {
+        v.classList.toggle("oculta", v.id !== `vista-${vista}`);
+    });
+    if (vista === "config") {
+        renderConfig();
+    }
+    if (vista === "fichas") {
+        renderFichas();
+    }
+    if (vista === "chuleta") {
+        renderChuleta();
+    }
+    window.scrollTo(0, 0);
+}
+
+function cambiarVista(vistaDestino) {
+    // Protección: no cerrar sin aviso un test con preguntas sin responder.
+    if (sesion && !sesion.terminada && vistaDestino !== "test" && vistaDestino !== "resultado") {
+        if (!window.confirm("Hay un test en marcha. ¿Abandonarlo y perder su progreso?")) {
+            return;
+        }
+        detenerCrono();
+        sesion = null;
+    }
+    mostrarVista(vistaDestino);
+}
+
+// ---------- Tema visual (claro / oscuro) ----------
+
+// Ciclo del botón: auto (sigue al dispositivo) → oscuro → claro → auto.
+const ordenTemas = ["auto", "oscuro", "claro"];
+let modoTema = 0;
+
+function aplicarTema() {
+    const modo = ordenTemas[modoTema];
+    if (modo === "auto") {
+        // Sin atributo: manda la preferencia del dispositivo.
+        document.documentElement.removeAttribute("data-theme");
+    } else {
+        // Ojo: el CSS espera «dark»/«light», no «oscuro»/«claro».
+        document.documentElement.setAttribute("data-theme", modo === "oscuro" ? "dark" : "light");
+    }
+    const icono = modo === "auto" ? "🌓" : modo === "oscuro" ? "🌙" : "☀️";
+    document.getElementById("btn-tema").textContent = `${icono} Tema: ${modo}`;
+}
+
+// ---------- Arranque ----------
+
+function init() {
+    // Copia prístina del HTML, capturada antes de renderizar nada: es lo
+    // que envía el botón «Compartir», así quien reciba el archivo se lleva
+    // la plantilla completa con sus comentarios, y no el estado actual.
+    COPIA_ORIGINAL = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+    // Título de la asignatura y subtítulo.
+    document.title = `Test de estudio · ${ASIGNATURA}`;
+    document.getElementById("titulo-asignatura").textContent = `Test de estudio · ${ASIGNATURA}`;
+    document.getElementById("subtitulo-asignatura").textContent = SUBTITULO;
+
+    // Pestañas principales.
+    const vistas = [
+        { id: "config", texto: "Test" },
+        { id: "fichas", texto: "Fichas" },
+        { id: "chuleta", texto: "Errores comunes" }
+    ];
+    document.getElementById("nav").innerHTML = vistas.map((v) =>
+        `<button type="button" class="tab" data-vista="${v.id}">${v.texto}</button>`
+    ).join("");
+    document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => cambiarVista(tab.dataset.vista));
+    });
+
+    // Botones de la pantalla de selección.
+    document.querySelectorAll("#grupo-cantidad .segmento").forEach((b) => {
+        b.addEventListener("click", () => {
+            cantidadElegida = b.dataset.valor;
+            renderCantidad();
+            actualizarConteo();
+        });
+    });
+
+    // Interruptor de feedback inmediato (activado por defecto).
+    document.getElementById("check-feedback").addEventListener("change", (evento) => {
+        feedbackActivo = evento.target.checked;
+    });
+
+    // Interruptor del cronómetro (visible por defecto).
+    document.getElementById("check-cronometro").addEventListener("change", (evento) => {
+        mostrarCronometro = evento.target.checked;
+    });
+
+    // Botón de compartir el test (Web Share API de Android e iOS).
+    document.getElementById("btn-compartir").addEventListener("click", compartirTest);
+
+    document.getElementById("btn-empezar").addEventListener("click", () => {
+        const pool = poolSeleccionado();
+        const n = cantidadElegida === "todas"
+            ? pool.length
+            : Math.min(Number(cantidadElegida), pool.length);
+        construirSesion(pool, n);
+    });
+
+    // Botones del test en marcha.
+    document.getElementById("btn-siguiente").addEventListener("click", siguiente);
+    document.getElementById("btn-abandonar").addEventListener("click", () => {
+        if (window.confirm("¿Abandonar el test y volver a la selección?")) {
+            abandonarSesion();
+        }
+    });
+
+    // Botones del resultado.
+    document.getElementById("btn-repetir-falladas").addEventListener("click", repetirFalladas);
+    document.getElementById("btn-repetir-todas").addEventListener("click", repetirTodas);
+    document.getElementById("btn-volver-config").addEventListener("click", () => {
+        sesion = null;
+        mostrarVista("config");
+    });
+
+    // Fichas: reinicio de contadores.
+    document.getElementById("btn-reiniciar-fichas").addEventListener("click", () => {
+        fichasContadas.clear();
+        renderFichas();
+    });
+
+    // Tema visual.
+    document.getElementById("btn-tema").addEventListener("click", () => {
+        modoTema = (modoTema + 1) % ordenTemas.length;
+        aplicarTema();
+    });
+    aplicarTema();
+
+    mostrarVista("config");
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
