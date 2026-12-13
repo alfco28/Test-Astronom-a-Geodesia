@@ -1604,7 +1604,7 @@
 const ASIGNATURA = "Astronomía y Geodesia";
 // Subtítulo de la cabecera: debe LISTAR LOS TEMAS que contiene el
 // test, para saber de un vistazo qué abarca.
-const SUBTITULO = "Tema C · Las estrellas · Tema 4 · La medida del tiempo · Tema 5 · Geodesia";
+const SUBTITULO = "Tema A · Historia de la astronomía · Tema B · El Sistema Solar · Tema C · Las estrellas · Tema 4 · La medida del tiempo · Tema 5 · Geodesia";
 
 // Emoji característico de la asignatura: se usa como favicon (el icono
 // de la pestaña del navegador). Elige UN emoji que represente el
@@ -1625,11 +1625,2762 @@ const NOMBRES_GRUPOS = {
     "controlB": "Control B",
     "controlC": "Control C",
     "compendio": "Compendio (Torge y Heiskanen-Moritz)",
-    "apuntes": "Apuntes complementarios"
+    "apuntes": "Apuntes complementarios",
+    "test": "Test del curso",
+    "manual": "Del manual",
+    "profesor": "Test del profesor"
 };
+
 
 // ── Banco de preguntas de ejemplo ─────────────────────────────────────
 const BANCO = {
+    "Tema A · Historia de la astronomía": {
+        "test": [
+            {
+                "pregunta": "El «movimiento retrógrado» de un planeta significa que…",
+                "opciones": [
+                    "Se mueve día tras día hacia el Oeste",
+                    "Se mueve día tras día hacia el Este",
+                    "Gira sobre sí mismo en sentido inverso a la Tierra",
+                    "Gira alrededor del Sol en sentido opuesto a la Tierra"
+                ],
+                "correcta": 0,
+                "explicacion": "Retrógrado = hacia el oeste (sentido horario). Directo = hacia el este (antihorario)."
+            },
+            {
+                "pregunta": "El movimiento DIRECTO se realiza en sentido…",
+                "opciones": [
+                    "Antihorario",
+                    "Horario",
+                    "De agujas del reloj",
+                    "Depende del planeta"
+                ],
+                "correcta": 0,
+                "explicacion": "Directo = antihorario. Retrógrado = horario. (Así lo marca el test del curso.)"
+            },
+            {
+                "pregunta": "Los eclipses totales de Sol ocurren necesariamente en…",
+                "opciones": [
+                    "Luna nueva",
+                    "Luna llena",
+                    "Cuarto creciente",
+                    "Cualquier fase"
+                ],
+                "correcta": 0,
+                "explicacion": "Sol: luna nueva. Luna: luna llena. Trampa clásica del V/F."
+            },
+            {
+                "pregunta": "La Luna siempre presenta movimiento directo",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "La Luna se mueve cada día hacia el este (directo) aunque con velocidad no constante y grandes oscilaciones de altura."
+            },
+            {
+                "pregunta": "Todas las estrellas siguen un movimiento directo",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "Sí: movimiento circular uniforme hacia el oeste cada día (y adelanto diario)."
+            },
+            {
+                "pregunta": "La estrella Polar se localiza siempre a la misma altura sobre el horizonte en cualquier punto del hemisferio Norte",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "Verdadero: su altura sobre el horizonte iguala la latitud del observador, y es fija porque el eje terrestre apunta a ella."
+            },
+            {
+                "pregunta": "El periodo sinódico de Júpiter es de cinco años",
+                "opciones": [
+                    "Falso: es de 398,88 días (~13 meses)",
+                    "Verdadero"
+                ],
+                "correcta": 0,
+                "explicacion": "Júpiter ≈ 399 días. Cinco años sería su periodo sidéreo aproximado (11,86 años tampoco). No confundas sinódico con sidéreo."
+            },
+            {
+                "pregunta": "Se puede ver a través del telescopio un Venus creciente y un Venus menguante",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "Verdadero: las fases completas de Venus solo encajan con una órbita alrededor del Sol."
+            },
+            {
+                "pregunta": "Todos los movimientos observables en el cielo son circulares y uniformes",
+                "opciones": [
+                    "Falso: los planetas forman bucles con paradas y retrogradaciones",
+                    "Verdadero"
+                ],
+                "correcta": 0,
+                "explicacion": "Falso: las irregularidades planetarias fueron EL problema de la astronomía durante 2000 años (la pregunta de Platón)."
+            },
+            {
+                "pregunta": "El calendario egipcio es…",
+                "opciones": [
+                    "Un calendario solar puro (12 meses de 30 días + festivos)",
+                    "Lunar",
+                    "Lunar-solar",
+                    "Basado en la constelación de Aries"
+                ],
+                "correcta": 0,
+                "explicacion": "Egipto: primer calendario puramente solar. Base del juliano a través de Sosígenes y Julio César."
+            },
+            {
+                "pregunta": "Las pirámides de Egipto están orientadas según…",
+                "opciones": [
+                    "Los cuatro puntos cardinales",
+                    "La salida del Sol en el solsticio de verano",
+                    "La puesta del Sol en el solsticio de invierno",
+                    "La aparición de Sirio"
+                ],
+                "correcta": 0,
+                "explicacion": "Orientadas a los cuatro puntos cardinales."
+            },
+            {
+                "pregunta": "El monumento megalítico de Stonehenge…",
+                "opciones": [
+                    "Todas son ciertas: se comenzó hace más de 4000 años, está en las llanuras de Salisbury y anuncia el solsticio de verano",
+                    "Se construyó hace 1000 años",
+                    "Está en Escocia",
+                    "Era un templo sin función astronómica"
+                ],
+                "correcta": 0,
+                "explicacion": "El manual dice «más de 4500 años»; el test acepta «más de 4000»: ambas dicen lo mismo. Posiblemente el observatorio más antiguo."
+            },
+            {
+                "pregunta": "El primer pensador que aborda la medición de distancias y tamaños de la Tierra, el Sol y la Luna es…",
+                "opciones": [
+                    "Aristarco",
+                    "Eratóstenes",
+                    "Hiparco",
+                    "Ptolomeo"
+                ],
+                "correcta": 0,
+                "explicacion": "¡Trampa! Aristarco mide tamaños y distancias RELATIVOS. Eratóstenes midió el radio de la Tierra. No los mezcles."
+            },
+            {
+                "pregunta": "El primero en medir el radio de la Tierra fue…",
+                "opciones": [
+                    "Eratóstenes",
+                    "Aristarco",
+                    "Dicearco",
+                    "Colón"
+                ],
+                "correcta": 0,
+                "explicacion": "Eratóstenes también midió la oblicuidad de la eclíptica y dirigió la Biblioteca de Alejandría."
+            },
+            {
+                "pregunta": "Aristarco propuso su sistema heliocéntrico…",
+                "opciones": [
+                    "Después de medir y comparar los tamaños relativos del Sol, la Luna y la Tierra",
+                    "Como consecuencia de observar el movimiento planetario",
+                    "Como especulación sin base empírica",
+                    "Tras observar un eclipse total de Sol"
+                ],
+                "correcta": 0,
+                "explicacion": "Primero midió (obra «Sobre las dimensiones y distancias del Sol y la Luna»), luego dedujo el heliocentrismo."
+            },
+            {
+                "pregunta": "Según Ptolomeo, los planetas…",
+                "opciones": [
+                    "Se mueven en un EPICICLO cuyo centro se mueve sobre el DEFERENTE",
+                    "Se mueven en un deferente cuyo centro se mueve sobre un epiciclo",
+                    "Se mueven en elipses",
+                    "Se mueven en esferas homocéntricas"
+                ],
+                "correcta": 0,
+                "explicacion": "⚠️ Trampa favorita del test: el enunciado INVERTIDO (deferente sobre epiciclo) es FALSO. Ptolomeo añadió el ecuante y círculos excéntricos."
+            },
+            {
+                "pregunta": "El «Almagesto» (Gran Sintaxis Matemática) de Ptolomeo fue escrito…",
+                "opciones": [
+                    "En el siglo II de nuestra era",
+                    "En la Grecia de Pericles",
+                    "Hace 4000 años",
+                    "En el califato de Córdoba"
+                ],
+                "correcta": 0,
+                "explicacion": "Ptolomeo (110–170 d.n.e.), último astrónomo alejandrino. Tras él, 1400 años sin avances significativos."
+            },
+            {
+                "pregunta": "El modelo geocéntrico estuvo en vigor…",
+                "opciones": [
+                    "Casi dos mil años",
+                    "Mil años",
+                    "Quinientos años",
+                    "Cien años"
+                ],
+                "correcta": 0,
+                "explicacion": "De Ptolomeo (~150 d.n.e.) a Copérnico (1543)."
+            },
+            {
+                "pregunta": "El «De Revolutionibus orbium caelestium» se publicó en…",
+                "opciones": [
+                    "1543, el mismo año de la muerte de Copérnico",
+                    "1500",
+                    "1510",
+                    "1600"
+                ],
+                "correcta": 0,
+                "explicacion": "1543. (Ese mismo año cayó Constantinopla.)"
+            },
+            {
+                "pregunta": "La principal «nueva idea» de Copérnico en el Revolutionibus es…",
+                "opciones": [
+                    "Todos los planetas giran alrededor del Sol",
+                    "Las órbitas son elípticas",
+                    "La Tierra está en el centro",
+                    "Los movimientos dejan de ser circulares"
+                ],
+                "correcta": 0,
+                "explicacion": "Ojo: Copérnico es revolucionario en el CENTRO, pero continuista en los MOVIMIENTOS (siguen circulares y uniformes)."
+            },
+            {
+                "pregunta": "Al proponer el heliocentrismo, Copérnico…",
+                "opciones": [
+                    "Destierra la Tierra del centro del Universo, pero mantiene los movimientos circulares",
+                    "Elimina los movimientos circulares",
+                    "Acaba con las esferas homocéntricas",
+                    "Todas las anteriores"
+                ],
+                "correcta": 0,
+                "explicacion": "Trampa: solo cambia el centro. Las elipses llegan con Kepler."
+            },
+            {
+                "pregunta": "Tycho Brahe observó una estrella nueva (nova) en 1572 en la constelación de…",
+                "opciones": [
+                    "Casiopea",
+                    "Osa Mayor",
+                    "Osa Menor",
+                    "Andrómeda"
+                ],
+                "correcta": 0,
+                "explicacion": "Era supralunar → puso en duda la incorruptibilidad de los cielos."
+            },
+            {
+                "pregunta": "El modelo del Universo de Tycho Brahe…",
+                "opciones": [
+                    "Todo gira con respecto a la Tierra (la Luna, el Sol y las estrellas alrededor de la Tierra; los planetas alrededor del Sol)",
+                    "Sitúa al Sol en su centro",
+                    "Es el primero basado en observaciones telescópicas",
+                    "Es netamente copernicano"
+                ],
+                "correcta": 0,
+                "explicacion": "Modelo de compromiso: ventajas matemáticas de Copérnico sin los problemas físicos/teológicos. Aceptado durante más de dos generaciones."
+            },
+            {
+                "pregunta": "Kepler dedujo sus leyes usando los datos observacionales de Tycho sobre…",
+                "opciones": [
+                    "Marte",
+                    "Venus",
+                    "Júpiter",
+                    "Saturno"
+                ],
+                "correcta": 0,
+                "explicacion": "Los datos de Marte no daban error mayor de 4', pero el círculo daba una discrepancia de 8'. Kepler optó por los datos."
+            },
+            {
+                "pregunta": "Kepler justificó que existieran seis (y solo seis) planetas porque…",
+                "opciones": [
+                    "Solo hay cinco poliedros regulares en los que inscribir/circunscribir esferas",
+                    "Seis son los días de la creación",
+                    "Seis es un número perfecto",
+                    "Son la mitad de las constelaciones zodiacales"
+                ],
+                "correcta": 0,
+                "explicacion": "«Mysterium Cosmographicum» (1596, Graz): el orden matemático oculto de la Naturaleza."
+            },
+            {
+                "pregunta": "Las leyes primera y segunda de Kepler están en…",
+                "opciones": [
+                    "Astronomia Nova (1609)",
+                    "Harmonice Mundi (1619)",
+                    "Mysterium Cosmographicum (1596)",
+                    "Tablas Rudolfinas (1628)"
+                ],
+                "correcta": 0,
+                "explicacion": "1ª y 2ª en Astronomia Nova (1609); la 3ª en Harmonice Mundi (1619). ⚠️ El test pregunta si las tres están en Harmonice: FALSO."
+            },
+            {
+                "pregunta": "Cuando un planeta está en su punto más alejado del Sol (afelio), se cumple que…",
+                "opciones": [
+                    "Se mueve más lento",
+                    "Tiene su mayor velocidad orbital",
+                    "Está en el nodo ascendente",
+                    "Presenta su máxima desviación de la eclíptica"
+                ],
+                "correcta": 0,
+                "explicacion": "Consecuencia de la 2ª ley: areas iguales en tiempos iguales → rápido en perihelio, lento en afelio. (El test lo pregunta etiquetándolo «tercera ley»; la idea es la 2ª.)"
+            },
+            {
+                "pregunta": "Según la segunda ley de Kepler, en el hemisferio norte…",
+                "opciones": [
+                    "El periodo primavera-verano es más largo que otoño-invierno",
+                    "El periodo otoño-invierno es más largo",
+                    "Todas las estaciones duran lo mismo",
+                    "El verano dura 93 días exactos"
+                ],
+                "correcta": 0,
+                "explicacion": "En primavera-verano la Tierra está cerca del afelio (julio) y se mueve más lenta: la mitad de la órbita dura más."
+            },
+            {
+                "pregunta": "Tercera ley de Kepler:",
+                "opciones": [
+                    "Los cuadrados de los periodos son proporcionales a los cubos de los semiejes mayores (T²/r³ igual para TODOS los planetas)",
+                    "T²/r³ es distinto para cada planeta",
+                    "Las órbitas son elipses",
+                    "El radio barre áreas iguales"
+                ],
+                "correcta": 0,
+                "explicacion": "T²/r³ = constante universal: sitúa al Sol como causa común del movimiento de todos los planetas (germen de la gravedad)."
+            },
+            {
+                "pregunta": "Las Tablas Rudolfinas (Ulm, 1628) pasaron a la historia por…",
+                "opciones": [
+                    "Predecir con precisión los tránsitos de Mercurio y Venus",
+                    "Predecir eclipses de los satélites de Júpiter",
+                    "Predecir los pasos de cometas",
+                    "Estar escritas en latín"
+                ],
+                "correcta": 0,
+                "explicacion": "Primera tablas con concepción heliocéntrica; se verificaron con el tránsito de Mercurio (Gassendi, 1631) y el de Venus (Inglaterra, 1639). Precisas durante décadas, no solo años."
+            },
+            {
+                "pregunta": "Las tres leyes de Kepler son puramente empíricas. ¿Quién las explicó después?",
+                "opciones": [
+                    "Newton, con las leyes del movimiento y la gravitación universal",
+                    "Galileo, con el telescopio",
+                    "Tycho, con nuevas observaciones",
+                    "Ptolomeo, con el ecuante"
+                ],
+                "correcta": 0,
+                "explicacion": "Kepler describió; Newton explicó. En la 3ª ley está el germen de la gravedad."
+            },
+            {
+                "pregunta": "La vieja idea platónica de los movimientos circulares y uniformes fue definitivamente arrinconada por…",
+                "opciones": [
+                    "Kepler (órbitas elípticas y velocidad variable)",
+                    "Copérnico",
+                    "Galileo",
+                    "Tycho"
+                ],
+                "correcta": 0,
+                "explicacion": "La pregunta de Platón queda sin sentido tras las dos primeras leyes."
+            },
+            {
+                "pregunta": "El «Sidereus Nuncius» de Galileo se publicó en…",
+                "opciones": [
+                    "1610",
+                    "1609",
+                    "1623",
+                    "1642"
+                ],
+                "correcta": 0,
+                "explicacion": "Primera observación de las lunas de Júpiter: 7 de enero de 1610. Las llamó «Astros Mediceos» (dedicadas a Cosme II de Médicis); los nombres Io, Europa, Ganimedes y Calixto los puso Simón Marius."
+            },
+            {
+                "pregunta": "Galileo descubrió en 1610…",
+                "opciones": [
+                    "Los satélites de Júpiter: Io, Europa, Ganimedes y Calixto",
+                    "La luna Titán de Saturno",
+                    "El satélite Amaltea",
+                    "Todos los anteriores"
+                ],
+                "correcta": 0,
+                "explicacion": "Titán fue de Huygens (1656). Ganimedes es la mayor luna del sistema solar."
+            },
+            {
+                "pregunta": "La mayor de las cuatro lunas de Júpiter es…",
+                "opciones": [
+                    "Ganimedes",
+                    "Calixto",
+                    "Io",
+                    "Europa"
+                ],
+                "correcta": 0,
+                "explicacion": "Orden de tamaño: Ganimedes > Calixto > Io > Europa."
+            },
+            {
+                "pregunta": "Las observaciones de Galileo sobre las fases de Venus probaban que…",
+                "opciones": [
+                    "Venus orbita alrededor del Sol",
+                    "Todos los planetas orbitan alrededor del Sol",
+                    "Venus tiene movimiento retrógrado",
+                    "Venus tiene el mismo tamaño que la Luna"
+                ],
+                "correcta": 0,
+                "explicacion": "⚠️ El test es muy puntual: prueban que VENUS gira alrededor del Sol, no «los planetas» en general."
+            },
+            {
+                "pregunta": "«La Naturaleza está escrita en lenguaje matemático» está en…",
+                "opciones": [
+                    "Il Saggiatore (1623)",
+                    "Sidereus Nuncius (1610)",
+                    "El Diálogo (1632)",
+                    "De Motu"
+                ],
+                "correcta": 0,
+                "explicacion": "El Saggiatore trata sobre cometas y expone el método científico de Galileo."
+            },
+            {
+                "pregunta": "En el «Diálogo sobre los sistemas máximos» (1632), los tres personajes son…",
+                "opciones": [
+                    "Salviati (copernicano), Sagredo (imparcial) y Simplicio (aristotélico)",
+                    "Salviati (aristotélico), Sagredo (copernicano) y Simplicio (imparcial)",
+                    "Los tres copernicanos",
+                    "Salviati, Maestlin y Tycho"
+                ],
+                "correcta": 0,
+                "explicacion": "Cuatro jornadas de diálogo; escrito en italiano (lengua vulgar). Su denuncia inició el proceso de Galileo."
+            },
+            {
+                "pregunta": "Galileo fue condenado por la Inquisición en…",
+                "opciones": [
+                    "1633 (abjuró el 22 de junio)",
+                    "1642",
+                    "1610",
+                    "1623"
+                ],
+                "correcta": 0,
+                "explicacion": "1642 es el año de su MUERTE (y del nacimiento de Newton). Condena: 1633; arresto domiciliario en Arcetri."
+            },
+            {
+                "pregunta": "El primer telescopio de Galileo proporcionaba 50 aumentos",
+                "opciones": [
+                    "Falso: el primero era de ~3 aumentos; el de las observaciones celestes, ~30",
+                    "Verdadero"
+                ],
+                "correcta": 0,
+                "explicacion": "El test lo marca FALSO. Recuerda: refractor (lentes), no confundir con el reflector de Newton."
+            },
+            {
+                "pregunta": "Sobre los satélites de Júpiter de Galileo…",
+                "opciones": [
+                    "Todas son ciertas: sirvieron para la 1ª medición de la velocidad de la luz (Rømer); Galileo ideó un método para medir la longitud en el mar con sus periodos; el método se ofreció a la corona española y fue rechazado",
+                    "Solo sirvieron para probar el heliocentrismo",
+                    "Solo se usaron para catalogar estrellas",
+                    "Ninguna es cierta"
+                ],
+                "correcta": 0,
+                "explicacion": "⚠️ La respuesta del test es «todas son ciertas» (aunque históricamente el rechazo fue de Felipe III, el test dice Felipe II)."
+            },
+            {
+                "pregunta": "El periodo de rotación del Sol (~28 días) fue descubierto por…",
+                "opciones": [
+                    "Galileo en 1613, mediante las manchas solares",
+                    "Lyot con el coronógrafo",
+                    "Bunsen y Kirchhoff",
+                    "El telescopio SOHO"
+                ],
+                "correcta": 0,
+                "explicacion": "Galileo siguió las manchas solares desplazándose por el disco."
+            },
+            {
+                "pregunta": "«Si he visto más lejos es porque me he subido a hombros de gigantes» es frase de…",
+                "opciones": [
+                    "Newton",
+                    "Kepler",
+                    "Galileo",
+                    "Copérnico"
+                ],
+                "correcta": 0,
+                "explicacion": "Los «gigantes»: Copérnico, Tycho, Kepler, Galileo."
+            },
+            {
+                "pregunta": "Newton calculó que la masa del Sol es…",
+                "opciones": [
+                    "330.000 veces la masa de la Tierra",
+                    "Un millón de veces",
+                    "100.000 veces",
+                    "660.000 veces"
+                ],
+                "correcta": 0,
+                "explicacion": "También: densidad media de la Tierra 5,5 g/cm³; la Tierra es un esferoide achatado por los polos."
+            },
+            {
+                "pregunta": "El telescopio de reflexión (reflector) fue inventado por…",
+                "opciones": [
+                    "Newton",
+                    "Galileo",
+                    "Herschel",
+                    "Flamsteed"
+                ],
+                "correcta": 0,
+                "explicacion": "Galileo usaba refractores (lentes); Newton diseñó el reflector con espejos."
+            },
+            {
+                "pregunta": "La comprobación experimental de la Relatividad General de Einstein (1919) se realizó observando…",
+                "opciones": [
+                    "Un eclipse total de Sol",
+                    "Un eclipse total de Luna",
+                    "Un eclipse anular",
+                    "Los tránsitos de las lunas de Júpiter"
+                ],
+                "correcta": 0,
+                "explicacion": "Se comprobó la curvatura de la luz de las estrellas junto al Sol eclipsado (Eddington)."
+            },
+            {
+                "pregunta": "Los anillos de Saturno…",
+                "opciones": [
+                    "Todas: Galileo los observó en 1610; Huygens describió su carácter de anillo (1655); Maxwell determinó su naturaleza (muchos fragmentos, 1857 según el test)",
+                    "Solo Galileo los vio",
+                    "Solo Huygens los explicó",
+                    "Son un disco sólido"
+                ],
+                "correcta": 0,
+                "explicacion": "⚠️ El manual dice Huygens 1656 y Maxwell 1855; el test usa 1655 y 1857. Y ojo: «la naturaleza y estructura fue descubierta por Huygens» es FALSA (Huygens = forma; Maxwell = naturaleza)."
+            },
+            {
+                "pregunta": "El descubridor de una discontinuidad (división) en los anillos de Saturno fue…",
+                "opciones": [
+                    "Cassini (1675)",
+                    "Galileo",
+                    "Huygens",
+                    "Maxwell"
+                ],
+                "correcta": 0,
+                "explicacion": "División de Cassini. Cassini también descubrió Japeto, Rea, Dione y Tetis."
+            },
+            {
+                "pregunta": "El primer catálogo estelar realizado con telescopio es obra de…",
+                "opciones": [
+                    "Flamsteed (Historia Coelestis Britannica, >3000 estrellas, precisión 10\")",
+                    "Halley",
+                    "Herschel",
+                    "Messier"
+                ],
+                "correcta": 0,
+                "explicacion": "Flamsteed anotó en 1690 una estrella débil, «34 Tauri»: era Neptuno aún sin descubrir."
+            },
+            {
+                "pregunta": "El primer astrónomo en observar y catalogar los cielos del hemisferio sur fue…",
+                "opciones": [
+                    "Halley (isla de Santa Elena, 1677)",
+                    "William Herschel",
+                    "Flamsteed",
+                    "Laplace"
+                ],
+                "correcta": 0,
+                "explicacion": "⚠️ El test lo pregunta esperando «Falso» si dice Herschel. Halley: catálogo austral; cometa con periodo (retorno 1758); director de Greenwich."
+            },
+            {
+                "pregunta": "El primer observatorio astronómico fundado en la era del telescopio fue…",
+                "opciones": [
+                    "El de París (1671–72); Greenwich fue después (1675)",
+                    "El de Greenwich (1675)",
+                    "El de Monte Wilson",
+                    "El de Potsdam"
+                ],
+                "correcta": 0,
+                "explicacion": "Trampa V/F: «fue Greenwich» → FALSO. París fue fundado en 1671 (Cassini director desde 1672); Greenwich, en 1675."
+            },
+            {
+                "pregunta": "La primera medición de la paralaje de Marte la realizó…",
+                "opciones": [
+                    "Cassini (París y Richer en la Guyana, 1670–73)",
+                    "Tycho",
+                    "Herschel",
+                    "Schiaparelli"
+                ],
+                "correcta": 0,
+                "explicacion": "Resultado: primeras medidas ABSOLUTAS del sistema solar. ⚠️ «El método de la paralaje fue DESCUBIERTO por Cassini» → Falso en el test."
+            },
+            {
+                "pregunta": "William Herschel descubrió Urano en 1781 en la constelación de…",
+                "opciones": [
+                    "Géminis (Gemini)",
+                    "Aries",
+                    "Orión",
+                    "Leo"
+                ],
+                "correcta": 0,
+                "explicacion": "Lo llamó «Georgium Sidus»; Bode propuso el nombre Urano."
+            },
+            {
+                "pregunta": "El gran telescopio «Leviathan» (Parson, 1847) era…",
+                "opciones": [
+                    "Un reflector (espejos), el mayor del mundo hasta el s. XX",
+                    "Un refractor",
+                    "Un radiotelescopio",
+                    "Un telescopio espacial"
+                ],
+                "correcta": 0,
+                "explicacion": "Con él se hicieron los primeros dibujos de galaxias espirales. ⚠️ El test V/F dice «era refractor»: FALSO."
+            },
+            {
+                "pregunta": "El Observatorio de Monte Wilson está en…",
+                "opciones": [
+                    "California",
+                    "Cerca de Chicago",
+                    "Arizona",
+                    "Chile"
+                ],
+                "correcta": 0,
+                "explicacion": "Monte Wilson: California (Hale, espectros estelares, telescopio de 100\" de Hubble). ⚠️ Test V/F: «cerca de Chicago» → Falso."
+            },
+            {
+                "pregunta": "Annie J. Cannon y Henrietta S. Leavitt trabajaron juntas en…",
+                "opciones": [
+                    "La Universidad de Harvard",
+                    "El Observatorio de Greenwich",
+                    "La Universidad de Chicago",
+                    "El Observatorio de París"
+                ],
+                "correcta": 0,
+                "explicacion": "Cannon: criterios de clasificación espectral (1911). Leavitt: periodo-luminosidad de las cefeidas (1912)."
+            },
+            {
+                "pregunta": "Urano, Neptuno y Plutón se descubrieron en los siglos…",
+                "opciones": [
+                    "XVIII, XIX y XX respectivamente",
+                    "Todos en el XVIII",
+                    "XVII, XVIII y XIX",
+                    "Todos en el XIX"
+                ],
+                "correcta": 0,
+                "explicacion": "Urano 1781 (Herschel), Neptuno 1846 (Le Verrier/Galle), Plutón 1930 (Tombaugh)."
+            },
+            {
+                "pregunta": "El primer asteroide (Ceres) fue descubierto por Piazzi en…",
+                "opciones": [
+                    "1801",
+                    "1800",
+                    "1846",
+                    "1901"
+                ],
+                "correcta": 0,
+                "explicacion": "Piazzi lo descubrió; GAUSS calculó su órbita (ligeramente elíptica, entre Marte y Júpiter). Eros (nº 433) llegó en 1898 (Witt)."
+            },
+            {
+                "pregunta": "Sobre el descubrimiento de Neptuno…",
+                "opciones": [
+                    "Galle fue el primero en observarlo, en Berlín (23-IX-1846), a <11' de la posición prevista por Le Verrier",
+                    "Adams lo observó primero en Inglaterra",
+                    "Le Verrier lo observó primero en Francia",
+                    "Los tres lo observaron simultáneamente"
+                ],
+                "correcta": 0,
+                "explicacion": "Adams (1845) y Le Verrier predijeron; GALLE observó. Éxito rotundo de la gravitación de Newton."
+            },
+            {
+                "pregunta": "Probablemente el mayor éxito de la Teoría de la Gravitación Universal fue…",
+                "opciones": [
+                    "El descubrimiento de Neptuno «desde una mesa de escritorio»",
+                    "El descubrimiento de Urano",
+                    "El de Ceres",
+                    "Las ondas gravitacionales"
+                ],
+                "correcta": 0,
+                "explicacion": "Urano fue un hallazgo observacional; Neptuno fue PREDICHO por cálculo a partir de las anomalías de Urano."
+            },
+            {
+                "pregunta": "La primera estrella de la que se midió la distancia (paralaje) fue…",
+                "opciones": [
+                    "61 Cygni (Bessel, 1838)",
+                    "Sirio",
+                    "Vega",
+                    "Betelgeuse"
+                ],
+                "correcta": 0,
+                "explicacion": "Bessel: 61 de Cisne (1838). Struve midió Vega poco después (1839). El tamaño del Universo creció súbitamente."
+            },
+            {
+                "pregunta": "La primera medición del diámetro de una estrella…",
+                "opciones": [
+                    "Son ciertas la primera y la tercera: la realizó A. A. Michelson con un interferómetro, con la estrella Betelgeuse (1920)",
+                    "Se hizo con Sirio",
+                    "Fue con Betelgeuse",
+                    "La hizo Struve"
+                ],
+                "correcta": 0,
+                "explicacion": "Michelson + Betelgeuse, con interferometría. ⚠️ El test escribe «Michaelson»: es Michelson (físico norteamericano)."
+            },
+            {
+                "pregunta": "Las lunas de Marte (Fobos y Deimos) fueron descubiertas por…",
+                "opciones": [
+                    "Asaph Hall (1877)",
+                    "Schiaparelli",
+                    "Kepler",
+                    "H. G. Wells"
+                ],
+                "correcta": 0,
+                "explicacion": "El mismo año del mapa de Marte de Schiaparelli (canales)."
+            },
+            {
+                "pregunta": "El origen de la idea de vida en Marte surge de las observaciones de…",
+                "opciones": [
+                    "Schiaparelli (canales, 1877)",
+                    "Asaph Hall",
+                    "Lowell",
+                    "Cassini"
+                ],
+                "correcta": 0,
+                "explicacion": "Del informe sobre los «canales» de Schiaparelli. Lowell popularizó la idea después."
+            },
+            {
+                "pregunta": "La relación periodo-luminosidad de las cefeidas…",
+                "opciones": [
+                    "Según el test son ciertas todas: la realizó Henrietta Leavitt; se publicó en 1910; permitió medir distancias a cúmulos y galaxias",
+                    "La realizó Cannon",
+                    "Solo sirvió para estrellas cercanas",
+                    "Es una teoría sin uso práctico"
+                ],
+                "correcta": 0,
+                "explicacion": "⚠️ El manual dice 1912, pero el test acepta «todas ciertas» incluyendo 1910. La usó Hubble para medir la distancia a Andrómeda."
+            },
+            {
+                "pregunta": "Hubble descubrió la primera cefeida en Andrómeda (1923) y concluyó que…",
+                "opciones": [
+                    "Era una galaxia («universo isla»), no una nebulosa de la Vía Láctea: el Universo crece enormemente",
+                    "Andrómeda estaba dentro de nuestra galaxia",
+                    "El Universo era estático",
+                    "Las galaxias se acercan"
+                ],
+                "correcta": 0,
+                "explicacion": "Con el telescopio de 100\" de Monte Wilson. En 1929: ley de Hubble (recesión de las galaxias)."
+            },
+            {
+                "pregunta": "La Teoría de la Relatividad Restringida fue enunciada por Einstein en…",
+                "opciones": [
+                    "1905 (la general, en 1916)",
+                    "1912",
+                    "1919",
+                    "1916"
+                ],
+                "correcta": 0,
+                "explicacion": "⚠️ Test V/F: «en 1912» → Falso. 1919 fue la comprobación con el eclipse total de Sol."
+            },
+            {
+                "pregunta": "Plutón fue descubierto en…",
+                "opciones": [
+                    "El Observatorio de Flagstaff (Tombaugh, 18-II-1930)",
+                    "Monte Wilson",
+                    "Greenwich",
+                    "París"
+                ],
+                "correcta": 0,
+                "explicacion": "Tombaugh, con placas fotográficas del astrográfico de Flagstaff (Arizona)."
+            },
+            {
+                "pregunta": "El primer planeta extrasolar (1995) fue descubierto por…",
+                "opciones": [
+                    "Mayor y Queloz, en la estrella 51 Pegasi",
+                    "Penzias y Wilson, en 61 Cygni",
+                    "Hubble, en Andrómeda",
+                    "Bessel, en Vega"
+                ],
+                "correcta": 0,
+                "explicacion": "Suizos, 1995, 51 Pegasi. ⚠️ No confundir con 61 Cygni (primera estrella con distancia medida)."
+            },
+            {
+                "pregunta": "Uno de los más importantes astrónomos de Al-Ándalus fue…",
+                "opciones": [
+                    "Azarquiel",
+                    "Al-Battani",
+                    "Al-Mansur",
+                    "Al-Sufi"
+                ],
+                "correcta": 0,
+                "explicacion": "Azarquiel (al-Zarqāli, Toledo, s. XI). No aparece en el manual Tema A: memorízalo como dato suelto."
+            },
+            {
+                "pregunta": "Bajo el impulso de Alfonso X el Sabio, los astrónomos de Toledo realizaron las «Tablas Alfonsíes». Esto ocurrió…",
+                "opciones": [
+                    "En 1272",
+                    "En el siglo XI",
+                    "En 1200",
+                    "En el siglo XV"
+                ],
+                "correcta": 0,
+                "explicacion": "Toledo, 1272; de gran uso en toda Europa. Dato fuera del manual: memorízalo."
+            },
+            {
+                "pregunta": "El primer Observatorio astronómico de España se fundó en…",
+                "opciones": [
+                    "Cádiz",
+                    "Madrid",
+                    "Barcelona",
+                    "Las Palmas"
+                ],
+                "correcta": 0,
+                "explicacion": "El Real Observatorio de la Armada, en San Fernando (Cádiz), fundado en 1753. (¡Su Cádiz! Dato con el que el profesor suele tener debilidad.)"
+            },
+            {
+                "pregunta": "El Real Observatorio de la Armada de San Fernando fue fundado en 1753",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "Verdadero (1753)."
+            },
+            {
+                "pregunta": "La hipótesis de los «universos-isla» fue propuesta por…",
+                "opciones": [
+                    "Immanuel Kant (1755)",
+                    "Herschel (1785)",
+                    "Laplace (1799)",
+                    "Wright"
+                ],
+                "correcta": 0,
+                "explicacion": "Kant describió las manchas elípticas del telescopio como sistemas parecidos a la Vía Láctea."
+            }
+        ],
+        "manual": [
+            {
+                "pregunta": "El movimiento anual del Sol por el zodiaco es…",
+                "opciones": [
+                    "Directo: hacia el este, en sentido antihorario",
+                    "Retrógrado: hacia el oeste, en sentido horario",
+                    "Directo: hacia el oeste",
+                    "Irregular: alterna este y oeste cada mes"
+                ],
+                "correcta": 0,
+                "explicacion": "El Sol recorre el zodiaco hacia el este (directo, antihorario) por la eclíptica, que forma 23° 27' con el ecuador."
+            },
+            {
+                "pregunta": "¿Qué es el año trópico?",
+                "opciones": [
+                    "365,2422 días",
+                    "365,25636 días",
+                    "366 días",
+                    "354 días"
+                ],
+                "correcta": 0,
+                "explicacion": "Trópico = entre dos pasos del Sol por el punto Aries: 365 d 5 h 48 min 45 s. El sidéreo (365,25636) es respecto a las estrellas."
+            },
+            {
+                "pregunta": "El mes sinódico (lunación) dura…",
+                "opciones": [
+                    "29 días 12 h 44 min",
+                    "27 días 7 h 43 min",
+                    "28 días",
+                    "30 días"
+                ],
+                "correcta": 0,
+                "explicacion": "Sinódico = entre dos fases iguales: 29,53 días. El sidéreo (27,32) es respecto a las estrellas."
+            },
+            {
+                "pregunta": "¿Por qué no hay eclipses en cada luna llena o nueva?",
+                "opciones": [
+                    "La órbita lunar está inclinada 5° 9' respecto a la eclíptica",
+                    "Porque la Luna cambia de tamaño",
+                    "Porque la velocidad de la Luna no es constante",
+                    "Porque la Tierra está inclinada 23°"
+                ],
+                "correcta": 0,
+                "explicacion": "Solo hay eclipse cuando la luna nueva o llena está exactamente en la eclíptica (nodo)."
+            },
+            {
+                "pregunta": "El saros (periodo de repetición de los eclipses) dura…",
+                "opciones": [
+                    "Cerca de 18 años",
+                    "Cerca de 19 años",
+                    "Cerca de 10 años",
+                    "Un año lunar"
+                ],
+                "correcta": 0,
+                "explicacion": "≈18 años. ⚠️ En el tema se atribuye su conocimiento al griego Metón. El ciclo lunar de 19 años también se llama ciclo metónico: no los mezcles."
+            },
+            {
+                "pregunta": "Fases del bucle de un planeta, en orden:",
+                "opciones": [
+                    "Directo → estacionario → retrógrado → estacionario → directo",
+                    "Retrógrado → directo → estacionario",
+                    "Directo → retrógrado alternando cada día",
+                    "Estacionario → retrógrado → directo"
+                ],
+                "correcta": 0,
+                "explicacion": "Directo (al este) → se frena → estacionario → retrograda (al oeste) → estacionario → directo de nuevo."
+            },
+            {
+                "pregunta": "Se denomina elongación al ángulo…",
+                "opciones": [
+                    "Medido desde la Tierra entre las visuales al astro y al Sol",
+                    "Entre el astro y el horizonte",
+                    "Entre el Sol y la eclíptica",
+                    "Medido desde el Sol entre la Tierra y el astro"
+                ],
+                "correcta": 0,
+                "explicacion": "Concepto clave del cálculo de Copérnico."
+            },
+            {
+                "pregunta": "Elongaciones máximas de Mercurio y Venus:",
+                "opciones": [
+                    "23° y 47°",
+                    "47° y 23°",
+                    "90° y 180°",
+                    "No tienen límite"
+                ],
+                "correcta": 0,
+                "explicacion": "Por eso nunca se les ve en el meridiano: solo apariciones matutinas o vespertinas. ⚠️ El manual, por errata, lo atribuye a «Marte, Júpiter y Saturno»: son Mercurio y Venus."
+            },
+            {
+                "pregunta": "En la OPOSICIÓN de un planeta exterior, la elongación es…",
+                "opciones": [
+                    "0°: sale por el este al ponerse el Sol; máxima aproximación",
+                    "90°: se ve en el sur",
+                    "180°: queda detrás del Sol, invisible",
+                    "45°"
+                ],
+                "correcta": 0,
+                "explicacion": "Conjunción = 180° (invisible, detrás del Sol); cuadratura = 90°; oposición = 0°. ⚠️ Son los valores de la diapositiva del tema (invertidos respecto al uso estándar de la astronomía): para el examen memoriza los del tema."
+            },
+            {
+                "pregunta": "En la CUADRATURA, la elongación es…",
+                "opciones": [
+                    "90° y el planeta se ve exactamente en el sur al salir o ponerse el Sol",
+                    "180°",
+                    "0°",
+                    "23°"
+                ],
+                "correcta": 0,
+                "explicacion": "Cuadratura = 90°."
+            },
+            {
+                "pregunta": "La aportación babilónica más duradera es…",
+                "opciones": [
+                    "El calendario (semana de 7 días, meses, nombres de constelaciones)",
+                    "El telescopio",
+                    "Las esferas homocéntricas",
+                    "El cálculo diferencial"
+                ],
+                "correcta": 0,
+                "explicacion": "Babilonia: lunación 29,53064 días (valor actual 29,530589) y periodo sinódico de Venus 583,91 días. Precisión asombrosa."
+            },
+            {
+                "pregunta": "Los egipcios relacionaron el orto helíaco de Sirio con…",
+                "opciones": [
+                    "La crecida anual del Nilo",
+                    "Los eclipses",
+                    "El calendario lunar",
+                    "La precesión de los equinoccios"
+                ],
+                "correcta": 0,
+                "explicacion": "Orto helíaco = aparición de Sirio en el horizonte este poco antes del amanecer."
+            },
+            {
+                "pregunta": "Filolau (escuela pitagórica) fue el primero en formular…",
+                "opciones": [
+                    "Una Tierra esférica que se movía diariamente de oeste a este",
+                    "Las esferas homocéntricas",
+                    "La precesión de los equinoccios",
+                    "El ecuante"
+                ],
+                "correcta": 0,
+                "explicacion": "Los pitagóricos: los números como modelo del universo; hermandad que admitía hombres y mujeres en pie de igualdad."
+            },
+            {
+                "pregunta": "Anaxágoras fue el primero en sugerir que…",
+                "opciones": [
+                    "La Luna brilla por luz reflejada y los eclipses son proyección de sombras",
+                    "La Tierra gira alrededor del Sol",
+                    "Las estrellas están a 61 años luz",
+                    "El Sol está en el centro"
+                ],
+                "correcta": 0,
+                "explicacion": "También decía que el Sol era una roca al rojo vivo no mayor que Grecia; fue perseguido por impiedad."
+            },
+            {
+                "pregunta": "La gran pregunta de Platón que dominó la astronomía durante dos milenios fue…",
+                "opciones": [
+                    "¿Qué movimientos circulares y uniformes siguen los planetas para producir sus movimientos aparentes?",
+                    "¿Por qué la Tierra gira?",
+                    "¿Cómo mido la paralaje estelar?",
+                    "¿Cuántas esferas hay en el cielo?"
+                ],
+                "correcta": 0,
+                "explicacion": "Platón: cuerpos celestes divinos con movimientos circulares y uniformes. El reto se lo lanzó a sus discípulos."
+            },
+            {
+                "pregunta": "Sobre el Universo de esferas de Eudoxo, ¿cuál es FALSA?",
+                "opciones": [
+                    "Imagina esferas cristalinas (físicas)",
+                    "Es la primera respuesta a la pregunta de Platón",
+                    "Usa esferas homocéntricas concéntricas con la Tierra",
+                    "Explica las detenciones y los bucles planetarios"
+                ],
+                "correcta": 0,
+                "explicacion": "Las esferas de Eudoxo son un MODELO MATEMÁTICO (3 para Sol y Luna, 4 por planeta; Calipo añadió 8). Las cristalinas y físicas son de Aristóteles."
+            },
+            {
+                "pregunta": "Aristóteles construyó su maquinaria cosmológica con…",
+                "opciones": [
+                    "55 esferas (más esferas antigiratorias entre sistemas)",
+                    "27 esferas",
+                    "8 esferas",
+                    "5 sólidos regulares"
+                ],
+                "correcta": 0,
+                "explicacion": "La esfera externa es el primer motor (la deidad). Las antigiratorias evitan que las esferas externas arrastren a las internas."
+            },
+            {
+                "pregunta": "¿Cuál de estas es una prueba de la esfericidad de la Tierra según Aristóteles?",
+                "opciones": [
+                    "La sombra circular de la Tierra en los eclipses lunares",
+                    "Que las estaciones duren lo mismo",
+                    "Que el Sol salga siempre por el este",
+                    "Que la Luna tenga fases"
+                ],
+                "correcta": 0,
+                "explicacion": "Otras dos: al viajar N-S cambia el horizonte y las estrellas del cenit; las estrellas «egipcias» no se ven más al norte."
+            },
+            {
+                "pregunta": "Hiparco de Nicea descubrió…",
+                "opciones": [
+                    "La precesión de los equinoccios (cotejando catálogos antiguos)",
+                    "La nutación",
+                    "La aberración de la luz",
+                    "La ley T²/r³"
+                ],
+                "correcta": 0,
+                "explicacion": "Hiparco: observatorio en Rodas, catálogo de ~850 estrellas con 6 magnitudes, años trópico y sideral precisos, epiciclos y deferentes. La precesión: periodo de 26.000 años, explicada por Newton."
+            },
+            {
+                "pregunta": "Las dos escuelas de la astronomía griega fueron…",
+                "opciones": [
+                    "Ateniense (especulación teórica) y alejandrina (observación y medida)",
+                    "Jonia y Esparta",
+                    "Roma y Atenas",
+                    "Babilonia y Egipto"
+                ],
+                "correcta": 0,
+                "explicacion": "Ptolomeo aúna los resultados de ambas escuelas."
+            },
+            {
+                "pregunta": "Para calcular la órbita de Marte, Copérnico contó los días entre una cuadratura y la siguiente oposición. Fueron…",
+                "opciones": [
+                    "106 días",
+                    "365 días",
+                    "687 días",
+                    "58 días"
+                ],
+                "correcta": 0,
+                "explicacion": "Con los periodos sidéreos (Marte 687 d, Tierra 365,25 d) calculó el ángulo recorrido por cada uno y resolvió el triángulo Sol–Tierra–Marte, tomando la distancia Sol–Tierra = 1."
+            },
+            {
+                "pregunta": "¿Cuál NO fue una de las tres objeciones al sistema de Copérnico?",
+                "opciones": [
+                    "La ausencia de paralaje anual de las estrellas fijas",
+                    "No explica bien las variaciones de velocidad angular de los planetas",
+                    "No elabora un sistema físico viable para una Tierra en movimiento",
+                    "El Sol es demasiado grande para estar quieto"
+                ],
+                "correcta": 3,
+                "explicacion": "Las tres objeciones son: sin paralaje anual, velocidades angulares y sin física viable."
+            },
+            {
+                "pregunta": "Tycho Brahe es considerado…",
+                "opciones": [
+                    "El mejor observador de la historia antes del telescopio (precisión de 4')",
+                    "El inventor del telescopio",
+                    "El primero en usar el ecuante",
+                    "El descubridor de Urano"
+                ],
+                "correcta": 0,
+                "explicacion": "Instrumentos grandes y bien calibrados, observaciones REGULARES (no solo oposiciones): liberó a Europa de los datos antiguos."
+            },
+            {
+                "pregunta": "El cometa de 1577 observado por Tycho demostró que…",
+                "opciones": [
+                    "Era un fenómeno supralunar (sin paralaje): se desmoronan las ideas de Aristóteles",
+                    "Era una emanación terrestre",
+                    "Los cometas giran alrededor de la Tierra",
+                    "Los cielos son incorruptibles"
+                ],
+                "correcta": 0,
+                "explicacion": "Aristóteles pensaba que los cometas eran emanaciones de la superficie terrestre."
+            },
+            {
+                "pregunta": "Primera ley de Kepler:",
+                "opciones": [
+                    "Los planetas se mueven en órbitas elípticas con el Sol en un foco",
+                    "Las órbitas son circulares con el Sol en el centro",
+                    "T²/r³ = cte",
+                    "El radio barre áreas iguales en tiempos iguales"
+                ],
+                "correcta": 0,
+                "explicacion": "⚠️ Vigila la errata del tema: AFELIO = punto MÁS LEJOS del Sol; PERIHELIO = punto MÁS CERCANO. La Tierra pasa el perihelio la primera semana de enero y el afelio hacia el 7 de julio."
+            },
+            {
+                "pregunta": "La gravitación de Newton explicó, entre otros fenómenos…",
+                "opciones": [
+                    "Todas: las tres leyes de Kepler, la precesión de los equinoccios (26.000 años), las mareas (Luna+Sol), las órbitas elípticas o parabólicas de los cometas",
+                    "Solo la caída de los cuerpos",
+                    "Solo las mareas",
+                    "Ninguna"
+                ],
+                "correcta": 0,
+                "explicacion": "Una sola física para el cielo y la Tierra: cae la distinción aristotélica entre mecánica terrestre y celeste."
+            },
+            {
+                "pregunta": "La velocidad de la luz fue determinada por primera vez por…",
+                "opciones": [
+                    "Rømer (1676), con los eclipses de los satélites de Júpiter",
+                    "Cassini con los anillos",
+                    "Galileo con manchas solares",
+                    "Newton con el prisma"
+                ],
+                "correcta": 0,
+                "explicacion": "Rømer usó los periodos de las lunas de Júpiter (por eso la pregunta de «todas ciertas» de los satélites)."
+            },
+            {
+                "pregunta": "Bradley descubrió la aberración de la luz (1729), que fue…",
+                "opciones": [
+                    "La primera prueba física del movimiento de la Tierra",
+                    "La prueba del heliocentrismo por paralaje",
+                    "Una nueva estrella",
+                    "La causa de las mareas"
+                ],
+                "correcta": 0,
+                "explicacion": "Esperaba detectar el paralaje anual y encontró la aberración (y midió la velocidad de la luz). Luego la nutación (1742, balanceo de 9\" en 19 años)."
+            },
+            {
+                "pregunta": "Huygens (1656)…",
+                "opciones": [
+                    "Todas: estableció la naturaleza de los anillos de Saturno, descubrió Titán y construyó el reloj de péndulo (1 s de precisión)",
+                    "Solo descubrió Titán",
+                    "Solo el reloj de péndulo",
+                    "Solo los anillos"
+                ],
+                "correcta": 0,
+                "explicacion": "El reloj de péndulo fue clave para la precisión temporal (y para el problema de la longitud en el mar)."
+            },
+            {
+                "pregunta": "¿Cuál de estos descubrimientos NO es de W. Herschel?",
+                "opciones": [
+                    "El catálogo del cielo austral",
+                    "Las lunas de Urano (Titania y Oberón)",
+                    "Mimas y Encélado",
+                    "La radiación infrarroja del Sol"
+                ],
+                "correcta": 0,
+                "explicacion": "El cielo austral fue Halley. Herschel: también la forma de la galaxia, el movimiento del Sol hacia Hércules, ~700 estrellas dobles, >5000 nebulosas."
+            },
+            {
+                "pregunta": "Las expediciones científicas a Perú y Laponia (1743) servían para…",
+                "opciones": [
+                    "Medir el arco de meridiano y determinar la forma de la Tierra",
+                    "Observar tránsitos de Venus",
+                    "Catar estrellas del sur",
+                    "Medir la velocidad de la luz"
+                ],
+                "correcta": 0,
+                "explicacion": "Resultado: la Tierra es un esferoide achatado por los polos (como predijo Newton)."
+            },
+            {
+                "pregunta": "El tránsito de Venus de 1769 sirvió para calcular la distancia Tierra–Sol:",
+                "opciones": [
+                    "147 millones de km",
+                    "150 millones de km exactos",
+                    "1 UA = 149.597.870 km",
+                    "No se pudo observar"
+                ],
+                "correcta": 0,
+                "explicacion": "≈147 Mkm (valor de la época; el moderno es ~149,6 Mkm)."
+            },
+            {
+                "pregunta": "La hipótesis nebular (formación del sistema solar) es de…",
+                "opciones": [
+                    "Laplace (1799)",
+                    "Kant (1755)",
+                    "Herschel",
+                    "Messier"
+                ],
+                "correcta": 0,
+                "explicacion": "Laplace: estabilidad del sistema solar e interacciones gravitatorias mutuas; describió el efecto marea en las divisiones de los anillos (1785). Kant (1755): universos-isla."
+            },
+            {
+                "pregunta": "La ley de Titius–Bode (1772) y el primer catálogo de Messier (1771) se refieren a…",
+                "opciones": [
+                    "Distancias planetarias y objetos nebulosos",
+                    "Estrellas dobles y cometas",
+                    "Manchas solares y lunas",
+                    "Eclipses y calendarios"
+                ],
+                "correcta": 0,
+                "explicacion": "Titius–Bode: regularidad de las distancias planetarias (escritos de Titius de 1756). Messier: 45 objetos nebulosos (luego más)."
+            },
+            {
+                "pregunta": "El análisis químico espectroscópico (elementos en el Sol) se debe a…",
+                "opciones": [
+                    "Kirchhoff y Bunsen (1859); las líneas del espectro solar a Fraunhofer (1814)",
+                    "Fraunhofer y Bessel",
+                    "Draper y Doppler",
+                    "Olbers y Kant"
+                ],
+                "correcta": 0,
+                "explicacion": "Fraunhofer detectó las líneas negras (1814); Kirchhoff y Bunsen las identificaron con elementos químicos (media docena en el Sol)."
+            },
+            {
+                "pregunta": "La primera fotografía de la Luna (1863) es de…",
+                "opciones": [
+                    "Henry Draper",
+                    "Daguerre",
+                    "Fraunhofer",
+                    "Lyot"
+                ],
+                "correcta": 0,
+                "explicacion": "Fotografía + espectroscopía: los dos descubrimientos sensacionales del XIX que llevan «al interior de las estrellas»."
+            },
+            {
+                "pregunta": "El diagrama H–R (luminosidad vs. tipo espectral) fue establecido en…",
+                "opciones": [
+                    "1913 (Hertzsprung clasificó enanas y gigantes en 1905; Russell lo sistematizó)",
+                    "1905",
+                    "1929",
+                    "1948"
+                ],
+                "correcta": 0,
+                "explicacion": "Cannon fijó la clasificación espectral en 1911. Russell formuló además una hipótesis de evolución estelar."
+            },
+            {
+                "pregunta": "Lyot construyó el coronógrafo en…",
+                "opciones": [
+                    "1931",
+                    "1929",
+                    "1948",
+                    "1965"
+                ],
+                "correcta": 0,
+                "explicacion": "1931: también el año de la determinación de la paralaje de Eros (UA con error de 10.000 km)."
+            },
+            {
+                "pregunta": "¿Quién desarrolló los procesos nucleares que ocurren en el interior de las estrellas?",
+                "opciones": [
+                    "Bethe (1938)",
+                    "Eddington (1924)",
+                    "Einstein (1905)",
+                    "Penzias y Wilson"
+                ],
+                "correcta": 0,
+                "explicacion": "Bethe, 1938. Eddington (1924): relación luminosidad-masa."
+            },
+            {
+                "pregunta": "El fondo de radiación de microondas fue descubierto por…",
+                "opciones": [
+                    "Penzias y Wilson (1965)",
+                    "Jocelyn Bell (1967)",
+                    "Mayor y Queloz (1995)",
+                    "Hubble (1929)"
+                ],
+                "correcta": 0,
+                "explicacion": "1965 (Big Bang). Jocelyn Bell: primer púlsar (1967); cuásares: 1961; era espacial: Sputnik 1957."
+            },
+            {
+                "pregunta": "El telescopio Hubble se lanzó en…",
+                "opciones": [
+                    "1990",
+                    "1965",
+                    "1995",
+                    "1948"
+                ],
+                "correcta": 0,
+                "explicacion": "1990. El telescopio de 5 m de Monte Palomar: 1948."
+            },
+            {
+                "pregunta": "El Sol alcanza su máxima altura sobre el horizonte en el…",
+                "opciones": [
+                    "Solsticio de verano",
+                    "Solsticio de invierno",
+                    "Equinoccio de primavera",
+                    "Equinoccio de otoño"
+                ],
+                "correcta": 0,
+                "explicacion": "Mínima en el solsticio de invierno; por el este y oeste exactos solo en los equinoccios."
+            },
+            {
+                "pregunta": "¿Quién clasificó las estrellas en seis órdenes de magnitud según su brillo?",
+                "opciones": [
+                    "Hiparco",
+                    "Ptolomeo",
+                    "Eudoxo",
+                    "Aristarco"
+                ],
+                "correcta": 0,
+                "explicacion": "Hiparco: catálogo de ~850 estrellas con coordenadas eclípticas. El de Ptolomeo fue más completo: >1000 estrellas."
+            },
+            {
+                "pregunta": "La precesión de los equinoccios fue descubierta por… y explicada por…",
+                "opciones": [
+                    "Hiparco … Newton",
+                    "Ptolomeo … Galileo",
+                    "Eratóstenes … Kepler",
+                    "Aristóteles … Copérnico"
+                ],
+                "correcta": 0,
+                "explicacion": "Hiparco la descubrió (26.000 años) al cotejar catálogos antiguos; Newton la explicó por el tirón del Sol sobre el achatamiento terrestre."
+            },
+            {
+                "pregunta": "¿Quién añadió ocho esferas más al sistema de Eudoxo?",
+                "opciones": [
+                    "Calipo",
+                    "Aristóteles",
+                    "Ptolomeo",
+                    "Filolau"
+                ],
+                "correcta": 0,
+                "explicacion": "Calipo, discípulo de Eudoxo. Aristóteles convirtió todo en una maquinaria de 55 esferas."
+            },
+            {
+                "pregunta": "Las esferas «antigiratorias» de Aristóteles servían para…",
+                "opciones": [
+                    "Evitar que las esferas externas arrastren a los sistemas internos",
+                    "Impulsar el movimiento de los planetas",
+                    "Explicar las fases de la Luna",
+                    "Compensar la precesión"
+                ],
+                "correcta": 0,
+                "explicacion": "Se insertan entre un sistema planetario y el inmediatamente inferior. La esfera más externa era el «primer motor» (la deidad)."
+            },
+            {
+                "pregunta": "El catálogo estelar de Ptolomeo describe…",
+                "opciones": [
+                    "12 constelaciones zodiacales, 21 del hemisferio norte y 15 del sur (>1000 estrellas)",
+                    "Solo el zodiaco",
+                    "850 estrellas en 6 magnitudes",
+                    "Las estrellas del hemisferio sur"
+                ],
+                "correcta": 0,
+                "explicacion": "El de Hiparco: ~850. Los cielos del sur los catalogó Halley en 1677 (Santa Elena)."
+            },
+            {
+                "pregunta": "La «astronomía de posición», considerada el primer hecho científico de la Humanidad, nació de…",
+                "opciones": [
+                    "El descubrimiento de la regularidad de los cambios celestes mediante observación metódica",
+                    "La invención del telescopio",
+                    "La astrología babilónica",
+                    "Los mitos de las constelaciones"
+                ],
+                "correcta": 0,
+                "explicacion": "Su primer fruto fue la medida del tiempo y el calendario: el binomio Matemáticas + Astronomía."
+            },
+            {
+                "pregunta": "El calendario juliano de Julio César se basó en el calendario…",
+                "opciones": [
+                    "Egipcio (a través del sabio Sosígenes)",
+                    "Babilónico lunar",
+                    "Griego lunisolar",
+                    "Romano primitivo"
+                ],
+                "correcta": 0,
+                "explicacion": "El egipcio, solar puro. La Revolución Francesa también lo tomó de modelo para el efímero calendario republicano."
+            },
+            {
+                "pregunta": "Marte, Júpiter y Saturno realizan sus bucles de retrogradación en fechas próximas a su…",
+                "opciones": [
+                    "Oposición",
+                    "Conjunción",
+                    "Cuadratura",
+                    "Máxima elongación"
+                ],
+                "correcta": 0,
+                "explicacion": "En la oposición el planeta es visible toda la noche y la Tierra lo adelanta en su órbita: de ahí el bucle."
+            },
+            {
+                "pregunta": "Los ortos y ocasos del Sol se producen por el este y oeste EXACTOS solo en…",
+                "opciones": [
+                    "Los equinoccios de primavera y otoño",
+                    "Los solsticios",
+                    "Los cuartos de la Luna",
+                    "Todos los días del año"
+                ],
+                "correcta": 0,
+                "explicacion": "En los solsticios alcanza su altura máxima (verano) o mínima (invierno) al mediodía."
+            },
+            {
+                "pregunta": "De Mercurio y Venus nos resulta imposible observar…",
+                "opciones": [
+                    "El bucle completo de retrogradación",
+                    "Las fases",
+                    "Los tránsitos por el disco solar",
+                    "Sus variaciones de brillo"
+                ],
+                "correcta": 0,
+                "explicacion": "Al estar siempre cerca del Sol (elongaciones máximas de 23° y 47°), nunca se les ve en el meridiano."
+            },
+            {
+                "pregunta": "El prefacio del «De Revolutionibus» está dirigido a…",
+                "opciones": [
+                    "El Papa Pablo III",
+                    "Cosme II de Médicis",
+                    "El emperador Rodolfo II",
+                    "El duque de Toscana"
+                ],
+                "correcta": 0,
+                "explicacion": "Copérnico explica que le impulsó la falta de acuerdo entre los matemáticos de su tiempo (ni la duración del año estacional fijaban bien). El Sidereus sí va dedicado a Cosme II de Médicis."
+            },
+            {
+                "pregunta": "Según Copérnico, el periodo EPICÍCLICO de los planetas externos coincide con…",
+                "opciones": [
+                    "Su periodo sinódico",
+                    "Su periodo sidéreo",
+                    "El año trópico",
+                    "La lunación"
+                ],
+                "correcta": 0,
+                "explicacion": "Además, la deferente de Mercurio y Venus y los epiciclos de los demás planetas representan la órbita de la Tierra: el sistema es interconectado."
+            },
+            {
+                "pregunta": "La distancia media de Marte al Sol que obtuvo Copérnico (en unidades de la distancia Sol–Tierra) fue…",
+                "opciones": [
+                    "1,5 (valor actual 1,52)",
+                    "1",
+                    "2,5",
+                    "5"
+                ],
+                "correcta": 0,
+                "explicacion": "Método: 106 días de la cuadratura a la oposición + periodos sidéreos (Marte 687 d, Tierra 365,25 d) + triángulo rectángulo."
+            },
+            {
+                "pregunta": "Con la 3ª ley de Kepler: Saturno tarda ~30 años en dar una vuelta. Su distancia media al Sol es…",
+                "opciones": [
+                    "≈9,5 UA (r³ = T² = 900 → r ≈ 9,65)",
+                    "30 UA",
+                    "5 UA",
+                    "3 UA"
+                ],
+                "correcta": 0,
+                "explicacion": "Como para la Tierra T²/r³ = 1, se cumple r³ = T² = 900 → r ≈ 9,65. Copérnico ya había obtenido 9 (actual: 9,54). Pregunta típica «de matemáticos»."
+            },
+            {
+                "pregunta": "¿Quién inauguró la técnica de observar los planetas REGULARMENTE a lo largo de sus cursos, y no solo en oposiciones y cuadraturas?",
+                "opciones": [
+                    "Tycho Brahe",
+                    "Ptolomeo",
+                    "Galileo",
+                    "Flamsteed"
+                ],
+                "correcta": 0,
+                "explicacion": "Con instrumentos más grandes, sólidos y mejor calibrados, y una precisión de 4' de arco. Sus datos liberaron a Europa de la dependencia de los datos antiguos."
+            },
+            {
+                "pregunta": "La nova de Tycho (1572) y el cometa de 1577 demostraron que…",
+                "opciones": [
+                    "Existen cambios en el cielo supralunar: los cielos NO son incorruptibles",
+                    "La Tierra se mueve",
+                    "Los cometas son emanaciones de la superficie terrestre",
+                    "Las estrellas fijas están cerca"
+                ],
+                "correcta": 0,
+                "explicacion": "Ambos fenómenos carecían de paralaje: eran supralunares. Contra Aristóteles, que negaba todo cambio en los cielos y creía los cometas emanaciones terrestres."
+            },
+            {
+                "pregunta": "El sistema ticónico se basa en…",
+                "opciones": [
+                    "El principio de circularidad, el movimiento uniforme y la precisión observacional",
+                    "Las observaciones telescópicas",
+                    "Las órbitas elípticas",
+                    "La gravitación universal"
+                ],
+                "correcta": 0,
+                "explicacion": "Solución de compromiso: ventajas matemáticas de Copérnico sin los inconvenientes físicos, cosmológicos y teológicos. Aceptado durante más de dos generaciones."
+            },
+            {
+                "pregunta": "En el «Mysterium», Kepler escribe que si sustituyes la palabra «alma» por «X» obtienes el principio de la Física Celeste. X es…",
+                "opciones": [
+                    "Fuerza",
+                    "Masa",
+                    "Gravedad",
+                    "Éter"
+                ],
+                "correcta": 0,
+                "explicacion": "«Solo hay un alma motriz… en el sol»: el germen de la fuerza de la gravedad como causa de todos los movimientos."
+            },
+            {
+                "pregunta": "Tras su condena, Galileo cumplió arresto…",
+                "opciones": [
+                    "Domiciliario en Arcetri, cerca de Florencia",
+                    "En las mazmorras del Vaticano",
+                    "En Pisa",
+                    "En la corte de los Médicis"
+                ],
+                "correcta": 0,
+                "explicacion": "Tras la abjuración del 22 de junio de 1633, una «cadena perpetua vigilada» en su casa de Arcetri. Murió el 8-I-1642."
+            },
+            {
+                "pregunta": "El primer libro de Galileo, aún dentro de la «ciencia antigua», fue…",
+                "opciones": [
+                    "De Motu",
+                    "Sidereus Nuncius",
+                    "Il Saggiatore",
+                    "El Diálogo"
+                ],
+                "correcta": 0,
+                "explicacion": "Pronto se declaró heliocentrista convencido. «Eppur si muove» quedó como grito de la razón frente al dogmatismo."
+            },
+            {
+                "pregunta": "Newton explicó la precesión de los equinoccios como consecuencia de…",
+                "opciones": [
+                    "El tirón gravitacional del Sol sobre el achatamiento de la Tierra",
+                    "Las mareas",
+                    "La atracción de los demás planetas",
+                    "La rotación del núcleo terrestre"
+                ],
+                "correcta": 0,
+                "explicacion": "Con ese modelo calculó el periodo de 26.000 años: el mismo valor que Hiparco obtuvo 2000 años antes sin sustento teórico."
+            },
+            {
+                "pregunta": "Las primeras observaciones de las lunas de Júpiter tuvieron lugar el…",
+                "opciones": [
+                    "7 de enero de 1610",
+                    "8 de enero de 1609",
+                    "11 de enero de 1611",
+                    "22 de junio de 1610"
+                ],
+                "correcta": 0,
+                "explicacion": "Tres estrellitas en línea paralela a la eclíptica; el día 11 concluye que son CUATRO astros que giran en torno a Júpiter."
+            },
+            {
+                "pregunta": "El primer tránsito de Mercurio sobre el disco del Sol (1631) fue observado por…",
+                "opciones": [
+                    "Gassendi",
+                    "Galileo",
+                    "Kepler",
+                    "Flamsteed"
+                ],
+                "correcta": 0,
+                "explicacion": "Confirmaba las previsiones de las Tablas Rudolfinas. El primer tránsito de Venus se observó en Inglaterra en 1639."
+            },
+            {
+                "pregunta": "Las lunas de Saturno descubiertas por Cassini fueron…",
+                "opciones": [
+                    "Japeto, Rea, Dione y Tetis",
+                    "Titania y Oberón",
+                    "Fobos y Deimos",
+                    "Tritón"
+                ],
+                "correcta": 0,
+                "explicacion": "Japeto 1671, Rea 1672, Dione y Tetis 1684. Titania/Oberón: Herschel 1787 · Tritón: Lassell 1846 · Titán: Huygens 1656."
+            },
+            {
+                "pregunta": "¿Quién afirmó que no se descubrirían más satélites en el sistema solar?",
+                "opciones": [
+                    "Huygens (1656)",
+                    "Cassini",
+                    "Galileo",
+                    "Herschel"
+                ],
+                "correcta": 0,
+                "explicacion": "Lo dijo tras descubrir Titán. Las lunas de Urano (1787), de Neptuno (1846) y de Marte (1877) demostraron lo contrario."
+            },
+            {
+                "pregunta": "Borelli (1664), estudiando un cometa, señaló que su órbita era…",
+                "opciones": [
+                    "Una elipse tan larga que no se cerraba por el lado opuesto al perihelio",
+                    "Un círculo perfecto",
+                    "Una espiral",
+                    "Una emanación terrestre"
+                ],
+                "correcta": 0,
+                "explicacion": "Primera intuición de órbitas cometarias abiertas; Newton las confirmó: elipses o parábolas en regiones planetarias."
+            },
+            {
+                "pregunta": "El espectro continuo de la luz solar, al hacer pasar un haz por un prisma (1672), lo obtuvo…",
+                "opciones": [
+                    "Newton",
+                    "Fraunhofer",
+                    "Kirchhoff",
+                    "Rømer"
+                ],
+                "correcta": 0,
+                "explicacion": "Fraunhofer detectó las líneas negras del espectro (1814); Kirchhoff y Bunsen las usaron para el análisis químico (1859)."
+            },
+            {
+                "pregunta": "La nutación descubierta por Bradley (1742) es…",
+                "opciones": [
+                    "Un balanceo del eje terrestre de 9\" de amplitud en 19 años, por influencia lunar",
+                    "La aberración de la luz",
+                    "Un desplazamiento de la eclíptica",
+                    "Un cambio en la duración del año"
+                ],
+                "correcta": 0,
+                "explicacion": "La aberración fue su descubrimiento anterior (1729): primera prueba física del movimiento terrestre (y permitió medir la velocidad de la luz)."
+            },
+            {
+                "pregunta": "¿Quién propuso el nombre «Urano» para el planeta que Herschel bautizó como «Georgium Sidus»?",
+                "opciones": [
+                    "Bode",
+                    "Laplace",
+                    "Messier",
+                    "Flamsteed"
+                ],
+                "correcta": 0,
+                "explicacion": "Herschel lo descubrió en Géminis en 1781; al determinar la órbita (casi circular, más allá de Saturno) concluyó que era un planeta."
+            },
+            {
+                "pregunta": "La paralaje de Eros (1931) permitió determinar la Unidad Astronómica con un error de…",
+                "opciones": [
+                    "10.000 km",
+                    "1.000.000 km",
+                    "150 millones de km",
+                    "No se pudo determinar"
+                ],
+                "correcta": 0,
+                "explicacion": "Otro hito de 1931: Lyot construye el coronógrafo."
+            },
+            {
+                "pregunta": "La relación entre luminosidad y masa de una estrella la propuso (1924)…",
+                "opciones": [
+                    "Eddington",
+                    "Hertzsprung",
+                    "Russell",
+                    "Bethe"
+                ],
+                "correcta": 0,
+                "explicacion": "Eddington (1924). Bethe: procesos nucleares en las estrellas (1938)."
+            },
+            {
+                "pregunta": "Si la revolución del XVII fue telescopio + ley de gravitación universal, la del siglo XX fue…",
+                "opciones": [
+                    "Espectrofotografía telescópica + Relatividad (1905/1916): nacen la Astrofísica y la revolución cosmológica",
+                    "Fotografía + ferrocarril",
+                    "Radio + refractores gigantes",
+                    "Los globos estratosféricos"
+                ],
+                "correcta": 0,
+                "explicacion": "Paralelismo que subraya el manual: cada revolución astronómica = un instrumento + una teoría."
+            }
+        ]
+    },
+    "Tema B · El Sistema Solar": {
+        "profesor": [
+            {
+                "pregunta": "Los planetas interiores",
+                "opciones": [
+                    "Nunca presentan movimiento de retrogradación",
+                    "Se les puede observar tanto en movimiento directo como retrógrado",
+                    "Nunca presentan movimiento directo",
+                    "Solo presentan movimiento directo en su aparición matutina"
+                ],
+                "correcta": 1,
+                "explicacion": "Los interiores (Mercurio y Venus) muestran directo y retrógrado: retrogradan cerca de su conjunción inferior, cuando la Tierra los adelanta por dentro."
+            },
+            {
+                "pregunta": "Un eclipse total de Sol solo ocurrirá en Luna llena",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 1,
+                "explicacion": "El total de Sol exige luna NUEVA (la Luna entre el Sol y la Tierra). En luna llena el candidato a eclipse es el de Luna."
+            },
+            {
+                "pregunta": "La Tierra, vista desde el espacio, aparece",
+                "opciones": [
+                    "Predominantemente marrón y gris",
+                    "Como un planeta blanco azulado",
+                    "Obviamente achatado debido a su rotación",
+                    "Obviamente habitado por alguna forma de vida biológica"
+                ],
+                "correcta": 1,
+                "explicacion": "El famoso 'pale blue dot': océanos, nubes y dispersión Rayleigh. El achatamiento existe pero no se ve 'a simple vista'."
+            },
+            {
+                "pregunta": "Las nubes en Júpiter aparecen como bandas debido a:",
+                "opciones": [
+                    "Erosión en la superficie",
+                    "Su rápida velocidad de rotación",
+                    "Efectos térmicos del sol",
+                    "Movimiento de sus lunas cercanas"
+                ],
+                "correcta": 1,
+                "explicacion": "Rota en ~10 horas: la dinámica atmosférica estira las nubes en bandas paralelas al ecuador."
+            },
+            {
+                "pregunta": "El Valle Marineris es una enorme falla en la zona ecuatorial de:",
+                "opciones": [
+                    "Venus",
+                    "Marte",
+                    "La luna Europa",
+                    "En la Luna Encelado"
+                ],
+                "correcta": 1,
+                "explicacion": "Cañón ecuatorial de Marte de ~4.000 km, el mayor del sistema solar."
+            },
+            {
+                "pregunta": "¿Cuál de las siguientes no es una característica de los planetas terrestres?",
+                "opciones": [
+                    "Baja densidad media",
+                    "Órbita interna al cinturón de asteroides",
+                    "Tienen cráteres en su vieja superficie",
+                    "Pequeños diámetros"
+                ],
+                "correcta": 0,
+                "explicacion": "Los terrestres son densos (roca y hierro); la baja densidad es cosa de los jovianos."
+            },
+            {
+                "pregunta": "Los planetas gigantes están compuestos fundamentalmente de:",
+                "opciones": [
+                    "Hidrógeno y helio",
+                    "Hierro",
+                    "Dióxido de carbono",
+                    "Materiales rocosos"
+                ],
+                "correcta": 0,
+                "explicacion": "Como el Sol: H (~75 %) y He (~24 %), en capas de gas e hielo."
+            },
+            {
+                "pregunta": "El planeta que está 30 veces más lejos del Sol que la Tierra es",
+                "opciones": [
+                    "Saturno",
+                    "Neptuno",
+                    "Urano",
+                    "No es cierta ninguna"
+                ],
+                "correcta": 1,
+                "explicacion": "Neptuno ~30 UA (Urano ~19, Saturno 9,5)."
+            },
+            {
+                "pregunta": "El periodo sidéreo de los planetas depende de:",
+                "opciones": [
+                    "Cómo de rápido giraba en su condensación original",
+                    "Su tamaño solamente",
+                    "De su distancia al Sol solamente",
+                    "De su composición química"
+                ],
+                "correcta": 2,
+                "explicacion": "3ª ley de Kepler: T² ∝ a³, solo la distancia. Contrastar con la rotación (preg. 68), que sí depende de la condensación original."
+            },
+            {
+                "pregunta": "Solo se producirán eclipses totales de Sol o de Luna cuando las lunas nuevas o llenas ocurren muy cerca de los nodos",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "Eclipse ⟺ fase adecuada + Luna en (o cerca de) un nodo: solo así están los tres cuerpos en un mismo plano."
+            },
+            {
+                "pregunta": "De los siguientes planetas, el que tiene la atmósfera más densa es:",
+                "opciones": [
+                    "Mercurio",
+                    "Marte",
+                    "Tierra",
+                    "Venus"
+                ],
+                "correcta": 3,
+                "explicacion": "Venus: 92 bares de CO₂, unas 90 veces la presión en la superficie terrestre."
+            },
+            {
+                "pregunta": "¿Cuál de las siguientes no es una característica de los planetas jovianos?",
+                "opciones": [
+                    "Baja densidad media",
+                    "Órbita externa al cinturón de asteroides",
+                    "Pobre composición de Hidrógeno",
+                    "Grandes diámetros"
+                ],
+                "correcta": 2,
+                "explicacion": "Los jovianos son ricos en hidrógeno: es su seña de identidad."
+            },
+            {
+                "pregunta": "Solo podemos ver una cara de la Luna porque ésta no tiene movimiento de rotación sobre su eje",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 1,
+                "explicacion": "La Luna SÍ rota: rotación síncrona, con periodo igual a su traslación sidérea (27,3 d) → siempre la misma cara."
+            },
+            {
+                "pregunta": "El tamaño aparente de Marte es mayor:",
+                "opciones": [
+                    "Cuando su elongación es 45º",
+                    "Cuando está en oposición",
+                    "Cuando está en conjunción",
+                    "Cuando su elongación es 90º"
+                ],
+                "correcta": 1,
+                "explicacion": "Oposición = máxima aproximación → mayor tamaño aparente y brillo: la mejor época para observar un exterior."
+            },
+            {
+                "pregunta": "El cinturón de asteroides se localiza entre las órbitas de",
+                "opciones": [
+                    "Venus y Tierra",
+                    "Marte y Júpiter",
+                    "Tierra y Marte",
+                    "Júpiter y Saturno"
+                ],
+                "correcta": 1,
+                "explicacion": "Entre ~2,2 y 3,2 UA; Júpiter impidió allí la formación de un planeta."
+            },
+            {
+                "pregunta": "Su velocidad orbital es tal que podemos observarlo durante aproximadamente un año en cada una de las constelaciones zodiacales",
+                "opciones": [
+                    "Marte",
+                    "Júpiter",
+                    "Urano",
+                    "Saturno"
+                ],
+                "correcta": 1,
+                "explicacion": "Júpiter: 11,86 años de periodo sidéreo / 12 constelaciones ≈ 1 año por constelación."
+            },
+            {
+                "pregunta": "La gran mancha roja de Júpiter es",
+                "opciones": [
+                    "Un inmenso volcán en erupción",
+                    "Un gigantesco ciclón en movimiento",
+                    "Un gigantesco ciclón en reposo",
+                    "Una profunda zona de subducción"
+                ],
+                "correcta": 1,
+                "explicacion": "Anticiclón mayor que la Tierra, activo desde hace siglos."
+            },
+            {
+                "pregunta": "Desde su descubrimiento, a Neptuno",
+                "opciones": [
+                    "Lo hemos visto pasar tres veces por la constelación de Leo",
+                    "Lo hemos visto pasar una sola vez por la constelación de Leo",
+                    "Lo hemos visto pasar dos veces por la constelación de Leo",
+                    "No es cierta ninguna"
+                ],
+                "correcta": 1,
+                "explicacion": "Descubierto en 1846; periodo sidéreo 165 años: aún no ha dado una vuelta. Pasó por Leo una única vez (~1915-1929)."
+            },
+            {
+                "pregunta": "Sobre los anillos de Saturno, no es cierto que:",
+                "opciones": [
+                    "Son muy delgados",
+                    "Están compuestos de rocas relativamente pequeñas",
+                    "Las estrellas no pueden verse a través de ellos",
+                    "Las estrellas pueden verse a través de ellos"
+                ],
+                "correcta": 2,
+                "explicacion": "Son finísimos (decenas de metros) y de partículas pequeñas: SÍ se ven estrellas a través de ellos."
+            },
+            {
+                "pregunta": "¿Cuál de los siguientes planetas jovianos tiene la menor densidad?",
+                "opciones": [
+                    "Júpiter",
+                    "Saturno",
+                    "Urano",
+                    "Neptuno"
+                ],
+                "correcta": 1,
+                "explicacion": "Saturno: 0,69 g/cm³, menos que el agua: 'flotaría'."
+            },
+            {
+                "pregunta": "Cuando la Luna está en el nodo ascendente, se encuentra por encima del plano de la eclíptica",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 1,
+                "explicacion": "⚠️ Trampa de examen: EN el nodo la Luna está exactamente EN el plano (es el punto de cruce). Ascendente/descendente indican hacia dónde cruza (hacia el norte/ sur de la eclíptica), no la posición. Igual con el descendente (preg. 25)."
+            },
+            {
+                "pregunta": "El periodo sidéreo de la Luna es mayor que su periodo sinódico",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 1,
+                "explicacion": "Al revés: sidéreo 27,32 d < sinódico 29,53 d. El Sol 'huye' ~1°/día y la Luna necesita ~2,2 días extra para alcanzarlo."
+            },
+            {
+                "pregunta": "Los planetas exteriores son",
+                "opciones": [
+                    "Aquellos que están a más de mil millones de kilómetros del Sol",
+                    "Los que están más alejados del Sol que la Tierra",
+                    "Los planetas gaseosos",
+                    "Los que están aún más lejos que el cinturón de asteroides"
+                ],
+                "correcta": 1,
+                "explicacion": "Definición de la presentación del profesor: más allá de la Tierra. (Que sean gaseosos es consecuencia, no la definición con la que corre el test.)"
+            },
+            {
+                "pregunta": "En el solsticio de verano:",
+                "opciones": [
+                    "El eje de rotación de la Tierra es perpendicular al plano de la eclíptica",
+                    "El eje de rotación de la Tierra está inclinado 23º 27' respecto al plano de la eclíptica",
+                    "El eje de rotación de la Tierra está inclinado 23º 27' respecto al plano del ecuador celeste",
+                    "El eje de rotación de la Tierra es perpendicular al plano del ecuador celeste"
+                ],
+                "correcta": 1,
+                "explicacion": "La inclinación del eje respecto a la eclíptica es CONSTANTE todo el año (23° 27'); en los solsticios cambia su orientación respecto al Sol, no su inclinación. El eje siempre es perpendicular al ecuador celeste (¡ese plano se define con el eje!)."
+            },
+            {
+                "pregunta": "Cuando la Luna está en el nodo descendente, se encuentra por debajo del plano de la eclíptica",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 1,
+                "explicacion": "En el nodo está EN el plano, cruzando hacia el sur de la eclíptica. Después del cruce queda por debajo."
+            },
+            {
+                "pregunta": "Los planetas exteriores solo retrogadan",
+                "opciones": [
+                    "Unos días antes de estar en oposición",
+                    "Cuando están en las proximidades de su oposición",
+                    "Unos días después de estar en oposición",
+                    "No tiene nada que ver el hecho de estar en oposición"
+                ],
+                "correcta": 1,
+                "explicacion": "La Tierra, más rápida, 'adelanta' al planeta cerca de la oposición: sobre el fondo estelar parece retroceder. Es el bucle retrógrado que Ptolomeo salvaba con epiciclos (Tema A)."
+            },
+            {
+                "pregunta": "Las leyes orbitales de Kepler se aplican al movimiento de",
+                "opciones": [
+                    "Los satélites de la Tierra",
+                    "Las estrellas binarias",
+                    "Los planetas",
+                    "Cualquier cuerpo que está orbitando"
+                ],
+                "correcta": 3,
+                "explicacion": "Valen para cualquier órbita: planetas, lunas, satélites artificiales, binarias... Newton las generalizó con la gravitación."
+            },
+            {
+                "pregunta": "La Tierra se encuentra en su máximo acercamiento al Sol",
+                "opciones": [
+                    "Sobre el cuatro de enero",
+                    "Sobre el 4 de Julio",
+                    "En el solsticio de verano",
+                    "En el solsticio de invierno"
+                ],
+                "correcta": 0,
+                "explicacion": "Perihelio: principios de enero, en pleno invierno del hemisferio norte → las estaciones NO dependen de la distancia, sino de la inclinación de 23° 27'."
+            },
+            {
+                "pregunta": "La Tierra se encuentra en el afelio",
+                "opciones": [
+                    "Sobre el cuatro de enero",
+                    "Sobre el 4 de Julio",
+                    "En el solsticio de verano",
+                    "En el solsticio de invierno"
+                ],
+                "correcta": 1,
+                "explicacion": "Afelio: primera semana de julio (152,1 millones de km), a mínima velocidad orbital (2ª ley de Kepler)."
+            },
+            {
+                "pregunta": "El balanceo del eje de la Tierra con un periodo de 26.000 años se denomina",
+                "opciones": [
+                    "Cuadratura",
+                    "Precesión",
+                    "Nutación",
+                    "Oposición"
+                ],
+                "correcta": 1,
+                "explicacion": "Precesión: cono descrito por el eje por el tirón del Sol y la Luna; la descubrió Hiparco. (La nutación es una pequeña oscilación encima de la precesión.)"
+            },
+            {
+                "pregunta": "¿En qué punto de la superficie terrestre es más débil la fuerza centrífuga?",
+                "opciones": [
+                    "Ecuador",
+                    "Polo norte",
+                    "Cádiz",
+                    "Nueva Zelanda"
+                ],
+                "correcta": 1,
+                "explicacion": "La fuerza centrífuga de la rotación es máxima en el ecuador (radio máximo) y nula sobre el eje de giro: en los polos."
+            },
+            {
+                "pregunta": "Ceres está hoy considerado como",
+                "opciones": [
+                    "Asteroide",
+                    "Planeta enano",
+                    "Planeta",
+                    "Objeto transneptuniano"
+                ],
+                "correcta": 1,
+                "explicacion": "El mayor objeto del cinturón de asteroides; desde la definición IAU de 2006, planeta enano."
+            },
+            {
+                "pregunta": "El mayor cráter del sistema solar es",
+                "opciones": [
+                    "El Kilimanjaro",
+                    "El Monte Olimpo",
+                    "El Vesubio",
+                    "El cráter de Arizona"
+                ],
+                "correcta": 1,
+                "explicacion": "⚠️ Errata del profesor: el Monte Olimpo (Olympus Mons, Marte) es el mayor VOLCÁN del sistema solar (22 km de altura), no un cráter. En el examen manda la clave del profesor: Monte Olimpo."
+            },
+            {
+                "pregunta": "Solo hay un planeta en el que, por sorprendente que parezca, los días duran más que los años",
+                "opciones": [
+                    "Mercurio",
+                    "Venus",
+                    "Urano",
+                    "Marte"
+                ],
+                "correcta": 1,
+                "explicacion": "Venus: rotación de 243 días (retrógrada) > año de 225 días."
+            },
+            {
+                "pregunta": "La distancia media del Sol a Saturno es de",
+                "opciones": [
+                    "9,5 UA",
+                    "1.400 millones de km",
+                    "79 minutos-luz",
+                    "Todas son ciertas"
+                ],
+                "correcta": 3,
+                "explicacion": "9,5 UA = ~1.421 millones de km ≈ '1.400' ≈ 79 minutos-luz: tres escrituras del mismo dato. Trampa: conformarse con la primera opción correcta que se lee."
+            },
+            {
+                "pregunta": "Solo podemos ver una cara de la Luna porque tiene la misma duración el periodo de rotación de la Luna sobre su eje y su periodo sinódico",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 1,
+                "explicacion": "La igualdad es con el periodo SIDÉREO de traslación (27,3 d), no con el sinódico (29,5 d). El sinódico mide fases."
+            },
+            {
+                "pregunta": "Los eclipses anulares de Sol vistos fuera de la zona de totalidad se ven como parciales",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "Fuera de la banda anular (antumbra) solo se cubre parte del disco: eclipse parcial."
+            },
+            {
+                "pregunta": "Visto desde Marte, solo presentaría fases",
+                "opciones": [
+                    "Júpiter",
+                    "Marte",
+                    "Tierra",
+                    "Urano"
+                ],
+                "correcta": 2,
+                "explicacion": "Solo los planetas interiores al observador muestran fases. Desde Marte lo son Mercurio, Venus y la Tierra; en las opciones solo aparece la Tierra."
+            },
+            {
+                "pregunta": "Para que se produzca un eclipse anular es necesario que la Tierra esté en el perihelio y la Luna en el perigeo",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 1,
+                "explicacion": "El anular requiere Luna en APOGEO (pequeña aparente → anillo). Perigeo daría total; el perihelio terrestre solo 'ayuda' (Sol grande), no es requisito del enunciado."
+            },
+            {
+                "pregunta": "Un ejemplo de ocultación es:",
+                "opciones": [
+                    "Mercurio pasando delante del Sol",
+                    "La Luna pasando delante de Saturno",
+                    "Un eclipse anular de Sol",
+                    "La estrella Sirio pasando delante de la Luna"
+                ],
+                "correcta": 1,
+                "explicacion": "Ocultación = un cuerpo cercano tapa a otro más lejano (la Luna ante un planeta o estrella). Mercurio ante el Sol es un tránsito; el eclipse anular es... eclipse."
+            },
+            {
+                "pregunta": "Un eclipse anular solo se puede producir si la Luna está en el perigeo",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 1,
+                "explicacion": "Al revés: el anular exige Luna cerca del APOGEO (se ve pequeña, deja anillo). Perigeo → total."
+            },
+            {
+                "pregunta": "Un ejemplo de ocultación es:",
+                "opciones": [
+                    "Mercurio pasando delante del Sol",
+                    "Mercurio pasando delante de la Luna",
+                    "Mercurio pasando delante de una estrella",
+                    "Mercurio pasando detrás de sus lunas"
+                ],
+                "correcta": 2,
+                "explicacion": "El planeta tapa a la estrella de fondo: ocultación. Ante el Sol sería tránsito (y Mercurio no tiene lunas: distractor absurdo)."
+            },
+            {
+                "pregunta": "Fobos y Deimos son las lunas de",
+                "opciones": [
+                    "Venus",
+                    "Marte",
+                    "Neptuno",
+                    "Urano"
+                ],
+                "correcta": 1,
+                "explicacion": "Dos satélites diminutos e irregulares de Marte."
+            },
+            {
+                "pregunta": "El único planeta que no tiene atmósfera es",
+                "opciones": [
+                    "Urano",
+                    "Mercurio",
+                    "Venus",
+                    "Marte"
+                ],
+                "correcta": 1,
+                "explicacion": "Mercurio: prácticamente sin atmósfera (exosfera tenue), de ahí sus extremos térmicos."
+            },
+            {
+                "pregunta": "Una de las siguientes afirmaciones sobre el Sistema Solar es falsa",
+                "opciones": [
+                    "Todos los planetas giran en, aproximadamente, el mismo plano",
+                    "Todos los planetas giran en el mismo sentido",
+                    "La mayor parte de la masa del sistema solar está concentrada en el Sol",
+                    "Las órbitas planetarias están orientadas al azar"
+                ],
+                "correcta": 1,
+                "explicacion": "Venus gira retrógrado (y Urano 'tumbado'). ⚠️ Ojo: la opción d también es falsa en rigor (las órbitas están casi coplanares); en el examen manda la clave del profesor: b, el giro retrógrado de Venus."
+            },
+            {
+                "pregunta": "Albedo es",
+                "opciones": [
+                    "Un famoso astrónomo árabe",
+                    "El fenómeno que ocurre cuando la Luna pasa delante del Sol",
+                    "Una medida del poder reflectante de un objeto",
+                    "El alineamiento de tres cuerpos"
+                ],
+                "correcta": 2,
+                "explicacion": "Fracción de luz reflejada: la Luna ~0,12; la Tierra ~0,3; Venus ~0,7."
+            },
+            {
+                "pregunta": "Nunca se pueden ver a simple vista, en el sur atravesando el meridiano local",
+                "opciones": [
+                    "Urano",
+                    "Marte",
+                    "Venus",
+                    "Urano y Venus"
+                ],
+                "correcta": 3,
+                "explicacion": "Venus: planeta interior, cruza el meridiano de día. Urano: magnitud ~5,7, al límite del ojo desnudo. Marte, en oposición, culmina de noche sin problema."
+            },
+            {
+                "pregunta": "Un eclipse total de Sol solo ocurrirá en Luna nueva",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "Sol-Luna-Tierra alineados en ese orden: la cara nueva mira al Sol y su sombra nos alcanza."
+            },
+            {
+                "pregunta": "Los cuatro planetas interiores están",
+                "opciones": [
+                    "Compuestos fundamentalmente de materiales rocosos",
+                    "Demasiado cerca del Sol para soportar vida",
+                    "Con la apariencia de una estrella vistos desde la Tierra",
+                    "Compuestos fundamentalmente de materiales gaseosos"
+                ],
+                "correcta": 0,
+                "explicacion": "Rocosos y densos. (A simple vista un planeta brilla 'como una estrella', pero con telescopio muestran disco: por eso la clave es a."
+            },
+            {
+                "pregunta": "El planeta que tiene el día (periodo de rotación) más corto es",
+                "opciones": [
+                    "Venus",
+                    "Júpiter",
+                    "Tierra",
+                    "Urano"
+                ],
+                "correcta": 1,
+                "explicacion": "Júpiter rota en ~10 horas. El otro extremo es Venus: 243 días."
+            },
+            {
+                "pregunta": "El origen de los meses es el periodo sinódico de la Luna, que coincide con lo que se llama lunación",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "Mes = lunación = mes sinódico (29,53 d), el ciclo de las fases: la unidad de tiempo astronómica más antigua tras el día."
+            },
+            {
+                "pregunta": "La distancia media del Sol a Júpiter es de",
+                "opciones": [
+                    "1 Unidad Astronómica",
+                    "3 UA",
+                    "5,2 UA",
+                    "7,4 UA"
+                ],
+                "correcta": 2,
+                "explicacion": "5,2 UA (~778 millones de km); Copérnico obtuvo ~5."
+            },
+            {
+                "pregunta": "Si la Tierra no girara alrededor del Sol",
+                "opciones": [
+                    "Permanecería estacionaria en el espacio",
+                    "Se desintegraría",
+                    "Caería sobre la superficie del Sol",
+                    "Se movería alejándose del Sol"
+                ],
+                "correcta": 2,
+                "explicacion": "La velocidad orbital es la que equilibra la gravedad: sin ella, caída radial hacia el Sol (Newton en acción)."
+            },
+            {
+                "pregunta": "Las atmósferas de Venus y Marte están compuestas fundamentalmente de",
+                "opciones": [
+                    "Dióxido de carbono",
+                    "Amoniaco",
+                    "Metano",
+                    "Hidrógeno y Helio"
+                ],
+                "correcta": 0,
+                "explicacion": "~95 % CO₂ en ambos; la diferencia es la presión: 92 bares en Venus frente a 0,006 en Marte."
+            },
+            {
+                "pregunta": "De los siguientes cuerpos, tiene la órbita más alargada:",
+                "opciones": [
+                    "Mercurio",
+                    "Luna",
+                    "Cometas",
+                    "Plutón"
+                ],
+                "correcta": 2,
+                "explicacion": "Los cometas: excentricidades enormes (e → 0,9), del cinturón de Kuiper o la nube de Oort al perihelio."
+            },
+            {
+                "pregunta": "Todos los planetas terrestres son más ______ que los planetas jovianos",
+                "opciones": [
+                    "Pequeños",
+                    "Cercanos al Sol",
+                    "Más densos",
+                    "Las tres son ciertas"
+                ],
+                "correcta": 3,
+                "explicacion": "El trío definitorio: pequeños, cercanos y densos."
+            },
+            {
+                "pregunta": "La teoría de Ptolomeo sitúa a la Tierra:",
+                "opciones": [
+                    "En el centro del Universo",
+                    "En el centro del sistema solar pero lejos del centro del Universo",
+                    "En órbita alrededor del Sol",
+                    "En órbita alrededor de la Luna"
+                ],
+                "correcta": 0,
+                "explicacion": "Geocentrismo: Tierra inmóvil en el centro; planetas en deferentes y epiciclos (puente con el Tema A)."
+            },
+            {
+                "pregunta": "Cuando la Luna está en cuadratura es Luna llena",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 1,
+                "explicacion": "Cuadratura lunar = elongación 90° → cuarto creciente o cuarto menguante. La luna llena es la oposición (elongación 180°)."
+            },
+            {
+                "pregunta": "Ordenados de mayor a menor gravedad superficial",
+                "opciones": [
+                    "Júpiter, Saturno, Venus y Tierra",
+                    "Júpiter, Saturno, Tierra y Venus",
+                    "Tierra, Marte, Venus y Mercurio",
+                    "Júpiter, Saturno, Urano y Neptuno"
+                ],
+                "correcta": 1,
+                "explicacion": "24,8 / 10,4 / 9,8 / 8,9 m/s². Tamaño y densidad se compensan: Saturno tiene 95 masas terrestres pero solo 1,06 g de gravedad."
+            },
+            {
+                "pregunta": "Un eclipse anular solo se puede producir si la Luna está en el apogeo",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "Apogeo → Luna 'pequeña' aparente → no cubre todo el disco: queda el anillo. Pareja de la 41 (perigeo → Falso)."
+            },
+            {
+                "pregunta": "Un día en un punto de la Luna dura medio mes",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 0,
+                "explicacion": "Del orto al ocaso del Sol transcurren ~14,8 días: la mitad de una lunación. La rotación síncrona congela esa lentitud."
+            },
+            {
+                "pregunta": "La Tierra está ligeramente achatada debido a:",
+                "opciones": [
+                    "Su rotación",
+                    "El tirón gravitacional del Sol y la Luna",
+                    "Tormentas en la superficie del Sol",
+                    "Su núcleo fundido"
+                ],
+                "correcta": 0,
+                "explicacion": "El abombamiento ecuatorial lo causa la fuerza centrífuga de la rotación (máxima en el ecuador: preg. 31)."
+            },
+            {
+                "pregunta": "¿En qué planeta es más largo su día que su año?",
+                "opciones": [
+                    "Mercurio",
+                    "Saturno",
+                    "Venus",
+                    "Urano"
+                ],
+                "correcta": 2,
+                "explicacion": "La misma idea que la 34: Venus, 243 días de rotación frente a 225 de traslación."
+            },
+            {
+                "pregunta": "Es posible que en algún año no se produzcan eclipses totales de Sol",
+                "opciones": [
+                    "Verdadero",
+                    "Falso"
+                ],
+                "correcta": 1,
+                "explicacion": "⚠️ Versión del profesor: cada año hay al menos un eclipse total de Sol en algún punto de la Tierra (temporadas de eclipses cada ~6 meses)."
+            },
+            {
+                "pregunta": "La distancia media del Sol a la Tierra es de",
+                "opciones": [
+                    "1 Unidad Astronómica",
+                    "150 millones de kilómetros",
+                    "8 minutos luz",
+                    "Todas son ciertas"
+                ],
+                "correcta": 3,
+                "explicacion": "1 UA = 149,6 millones de km = 499 s-luz ≈ '8 minutos-luz': la misma distancia dicha tres veces."
+            },
+            {
+                "pregunta": "¿Cuál de los siguientes planetas nunca puede pasar delante del Sol, visto desde Marte?",
+                "opciones": [
+                    "Mercurio",
+                    "Júpiter",
+                    "Tierra",
+                    "Venus"
+                ],
+                "correcta": 1,
+                "explicacion": "Solo los planetas interiores al observador transit: desde Marte, Mercurio, Venus y la Tierra. Júpiter está fuera y 'nunca' se interpone."
+            },
+            {
+                "pregunta": "Una de las siguientes no es una luna de Saturno",
+                "opciones": [
+                    "Titán",
+                    "Ariel",
+                    "Encelado",
+                    "Mimas"
+                ],
+                "correcta": 1,
+                "explicacion": "Ariel es luna de Urano; Titán, Encelado y Mimas son de Saturno."
+            },
+            {
+                "pregunta": "La velocidad de rotación de los planetas depende de:",
+                "opciones": [
+                    "Cómo de rápido giraba en su condensación original",
+                    "Su tamaño solamente",
+                    "De su distancia al Sol solamente",
+                    "De su composición química"
+                ],
+                "correcta": 0,
+                "explicacion": "La rotación es un 'fósil' de la acreción. Contrastar con la 9: el periodo sidéreo (órbita) sí depende solo de la distancia (3ª ley)."
+            },
+            {
+                "pregunta": "El único planeta que gira alrededor del Sol con movimiento retrógrado es",
+                "opciones": [
+                    "Mercurio",
+                    "Venus",
+                    "Tierra",
+                    "Marte"
+                ],
+                "correcta": 1,
+                "explicacion": "Venus: rota al revés (el Sol sale por el oeste). (Urano rota 'tumbado', pero la clave clásica es Venus.)"
+            },
+            {
+                "pregunta": "La zona más alejada del sistema solar es",
+                "opciones": [
+                    "Plutón",
+                    "Nube de Oort",
+                    "Cinturón de Kuiper",
+                    "Objetos transneptunianos"
+                ],
+                "correcta": 1,
+                "explicacion": "La nube de Oort llega hasta ~100.000 UA; el cinturón de Kuiper 'solo' hasta ~50."
+            },
+            {
+                "pregunta": "De los siguientes planetas solo uno gira en sentido retrógrado",
+                "opciones": [
+                    "Marte",
+                    "Júpiter",
+                    "Venus",
+                    "Saturno"
+                ],
+                "correcta": 2,
+                "explicacion": "Venus de nuevo: su rotación es retrógrada y lentísima (243 d)."
+            },
+            {
+                "pregunta": "Se han fotografiado auroras en las zonas polares de",
+                "opciones": [
+                    "Marte",
+                    "Saturno",
+                    "Venus",
+                    "Mercurio"
+                ],
+                "correcta": 1,
+                "explicacion": "Las auroras necesitan campo magnético: en los gigantes (Júpiter y Saturno, captadas por Hubble/Cassini). De las opciones, Saturno."
+            },
+            {
+                "pregunta": "En el equinoccio de Primavera:",
+                "opciones": [
+                    "El eje de rotación de la Tierra es perpendicular al plano de la eclíptica",
+                    "El eje de rotación de la Tierra está inclinado 23º 27' respecto al plano de la eclíptica",
+                    "El eje de rotación de la Tierra está inclinado 23º 27' respecto al plano del ecuador celeste",
+                    "El eje de rotación de la Tierra es perpendicular al plano del ecuador celeste"
+                ],
+                "correcta": 1,
+                "explicacion": "La inclinación respecto a la eclíptica es constante. En el equinoccio el eje es perpendicular a la línea Tierra-Sol (día = noche), pero su inclinación sigue siendo 23° 27'. Idéntica estructura a la 24."
+            }
+        ],
+        "prediccion": [
+            {
+                "pregunta": "El mes sinódico se define como el tiempo entre dos…",
+                "opciones": [
+                    "pasos consecutivos de la Luna por el nodo ascendente",
+                    "pasos consecutivos de la Luna por el círculo horario de una estrella",
+                    "fases lunares iguales y consecutivas",
+                    "pasos consecutivos de la Luna por el perigeo de su órbita"
+                ],
+                "correcta": 2,
+                "explicacion": "Sinódico = fases (29,53 d, la lunación). El de la estrella es el sidéreo; el del nodo, el draconítico; el del perigeo, el anomalístico."
+            },
+            {
+                "pregunta": "El mes sidéreo de la Luna vale aproximadamente…",
+                "opciones": [
+                    "29 días y medio, persiguiendo al Sol que avanza",
+                    "27 días y un tercio, medido respecto de las estrellas fijas",
+                    "30 días exactos, como el mes calendario civil",
+                    "26 días y medio, entre dos pasos por el nodo"
+                ],
+                "correcta": 1,
+                "explicacion": "27,32 d (27 d 7 h 43 min). El de 29,5 es el sinódico; el draconítico es 27,21, no 26,5."
+            },
+            {
+                "pregunta": "¿Por qué el mes sinódico es más largo que el sidéreo?",
+                "opciones": [
+                    "Porque el nodo ascendente retrograda al encuentro de la Luna",
+                    "Porque la órbita lunar es una elipse con la Tierra en un foco",
+                    "Porque la Luna rota y se traslada con periodos idénticos",
+                    "Porque el Sol avanza por la eclíptica y la Luna debe alcanzarlo"
+                ],
+                "correcta": 3,
+                "explicacion": "Tras volver a la estrella, la Luna debe recuperar ~27° que el Sol avanzó: 360°/(13,18 − 0,99)°/d = 29,5 d. El nodo que retrograda es lo que acorta el DRACONÍTICO."
+            },
+            {
+                "pregunta": "Ordena los meses lunares de menor a mayor duración:",
+                "opciones": [
+                    "Sidéreo, draconítico, sinódico, anomalístico",
+                    "Draconítico, sidéreo, anomalístico, sinódico",
+                    "Anomalístico, sidéreo, draconítico, sinódico",
+                    "Draconítico, anomalístico, sidéreo, sinódico"
+                ],
+                "correcta": 1,
+                "explicacion": "27,21 < 27,32 < 27,55 < 29,53. Regla: ordena según 'quién huye más despacio de la Luna': el nodo viene de frente (más corto), la estrella quieta, el perigeo huye despacio, el Sol huye deprisa (más largo)."
+            },
+            {
+                "pregunta": "El año trópico es unos 20 minutos más corto que el sidéreo porque…",
+                "opciones": [
+                    "el punto Aries retrocede por la eclíptica 50,37'' al año",
+                    "los años bisiestos corrigen el defecto del año civil",
+                    "la velocidad de la Tierra es máxima en el perihelio",
+                    "el eje terrestre oscila con el periodo de nutación"
+                ],
+                "correcta": 0,
+                "explicacion": "La precesión desplaza el equinoccio hacia atrás: el punto Aries 'viene al encuentro' del Sol, que llega ~20 min antes."
+            },
+            {
+                "pregunta": "El día sidéreo tiene una duración de…",
+                "opciones": [
+                    "24 horas exactas, por definición del tiempo civil",
+                    "23 horas, 56 minutos y 4 segundos respecto a las estrellas",
+                    "24 horas y 4 minutos, por el movimiento anual del Sol",
+                    "23 horas y 30 minutos en promedio durante el año"
+                ],
+                "correcta": 1,
+                "explicacion": "El día solar medio (24 h) es ~4 min más largo: cada día la Tierra avanza ~1° en su órbita y debe girar un poco más para encarar al Sol."
+            },
+            {
+                "pregunta": "La duración del día solar verdadero cambia a lo largo del año porque…",
+                "opciones": [
+                    "la atmósfera refracta la luz solar cerca del horizonte",
+                    "la rotación de la Tierra se acelera en los equinoccios",
+                    "la Tierra se mueve a velocidad variable en su órbita",
+                    "las estrellas fijas sufren el movimiento de precesión"
+                ],
+                "correcta": 2,
+                "explicacion": "2ª ley de Kepler: cerca del perihelio la Tierra barre más grados por día → el Sol 'tarda más' en volver al meridiano. El día solar medio es el promedio: 24 h exactas."
+            },
+            {
+                "pregunta": "El movimiento de precesión del eje terrestre fue descubierto por…",
+                "opciones": [
+                    "Metón, al comparar siglos de registros de eclipses",
+                    "Hiparco, al comparar posiciones de estrellas con catálogos antiguos",
+                    "Ptolomeo, al compilar el Almagesto en Alejandría",
+                    "Eratóstenes, al medir el radio de la Tierra"
+                ],
+                "correcta": 1,
+                "explicacion": "Hiparco de Nicea detectó el desplazamiento de los equinoccios comparando sus observaciones con las de astrónomos anteriores."
+            },
+            {
+                "pregunta": "Como consecuencia de la precesión, el punto Aries recorre…",
+                "opciones": [
+                    "las 12 constelaciones del zodíaco en 26.000 años",
+                    "50,37 segundos de arco cada siglo sobre la eclíptica",
+                    "una constelación zodiacal cada 2.170 años aproximadamente",
+                    "el ecuador celeste de este a oeste sin detenerse"
+                ],
+                "correcta": 2,
+                "explicacion": "50,37''/año → un signo (30°) cada 30·3600/50,37 ≈ 2.170 años. Las 12 constelaciones completas: ~26.000 años (el periodo de precesión)."
+            },
+            {
+                "pregunta": "El origen histórico de la semana está en…",
+                "opciones": [
+                    "la cuarta parte de la lunación, algo más de 7 días",
+                    "el número de planetas visibles a simple vista en la antigüedad",
+                    "el periodo de rotación del Sol medido en su ecuador",
+                    "la fase de cuartos que se repite cada catorce días"
+                ],
+                "correcta": 0,
+                "explicacion": "Según el manual: la lunación se divide en cuatro periodos iguales de 29,53/4 ≈ 7,4 días: nueva → creciente → llena → menguante. La 'teoría de los 7 astros errantes' es la explicación alternativa popular."
+            },
+            {
+                "pregunta": "La órbita de la Luna está inclinada respecto a la eclíptica…",
+                "opciones": [
+                    "unos 5º 8' 43'', y por eso no hay eclipses cada mes",
+                    "exactamente 23º 27'', igual que el eje terrestre",
+                    "casi 10º de anchura a cada lado de la eclíptica",
+                    "0º, porque la Luna se mueve siempre por la eclíptica"
+                ],
+                "correcta": 0,
+                "explicacion": "5° 8' 43'': sin alineación en el mismo plano no hay eclipse salvo cerca de los nodos. La banda de ~10° (5° a cada lado) es por donde oscila la Luna sobre el zodíaco."
+            },
+            {
+                "pregunta": "La línea de los nodos de la órbita lunar…",
+                "opciones": [
+                    "avanza en el mismo sentido que la Luna, en unos 19 años",
+                    "permanece fija respecto a las estrellas del zodíaco",
+                    "retrograda con un periodo ligeramente superior a 18 años y medio",
+                    "coincide siempre con la línea de los equinoccios"
+                ],
+                "correcta": 2,
+                "explicacion": "Retrograda en ~18,6 años: de ahí que las 'temporadas de eclipses' se adelanten ~20 días cada año."
+            },
+            {
+                "pregunta": "El saros es el periodo tras el cual…",
+                "opciones": [
+                    "las fases de la Luna caen en las mismas fechas del calendario",
+                    "se repiten los eclipses, y ronda los 18 años y 11 días",
+                    "la Luna regresa al mismo nodo de su órbita exactamente",
+                    "la precesión desplaza el punto Aries una constelación"
+                ],
+                "correcta": 1,
+                "explicacion": "Saros ≈ 18 a 11 d: geometría Sol-Tierra-Luna casi idéntica → eclipses similares. El de las fases en fechas del calendario es el ciclo de Metón (19 años); una constelación son ~2.170 años."
+            },
+            {
+                "pregunta": "Un eclipse de Luna solo puede producirse cuando…",
+                "opciones": [
+                    "la Luna está nueva y cerca de uno de sus nodos",
+                    "la Luna pasa por delante del disco solar visible",
+                    "la Luna cruza el meridiano local a medianoche",
+                    "la Luna está llena y entra en el cono de sombra terrestre"
+                ],
+                "correcta": 3,
+                "explicacion": "Luna llena + alineación en el plano (nodo): la Luna atraviesa el cono de sombra de la Tierra y se oscurece. Visible desde todo el hemisferio nocturno."
+            },
+            {
+                "pregunta": "La zona de totalidad de un eclipse de Sol es…",
+                "opciones": [
+                    "todo el hemisferio nocturno del planeta Tierra",
+                    "la banda que recorre la punta del cono de sombra lunar",
+                    "el círculo completo de penumbra alrededor de la Luna",
+                    "la mitad del globo desde la que el Sol está sobre el horizonte"
+                ],
+                "correcta": 1,
+                "explicacion": "La punta del cono de sombra barre una banda estrecha: solo allí el eclipse es total. (El hemisferio nocturno entero es el escenario del eclipse de LUNA.)"
+            },
+            {
+                "pregunta": "Que los eclipses totales de Sol sean posibles se debe a que…",
+                "opciones": [
+                    "el diámetro del Sol es unas 400 veces el de la Luna y está unas 400 veces más lejos",
+                    "la Luna se ve siempre del mismo tamaño que el Sol en el cielo",
+                    "la órbita lunar es circular y mantiene distancia constante",
+                    "el cono de sombra lunar cubre siempre a la Tierra entera"
+                ],
+                "correcta": 0,
+                "explicacion": "La 'maravillosa coincidencia' 400:400 → ambos discos ocupan ~medio grado (1/720 de la esfera celeste). No cubre la Tierra entera: solo una banda."
+            },
+            {
+                "pregunta": "En el cuarto creciente, la Luna…",
+                "opciones": [
+                    "sale por el este al ponerse el Sol y luce toda la noche",
+                    "se ve como creciente fina en el oeste tras el ocaso",
+                    "sale al mediodía y se pone hacia la medianoche",
+                    "solo es visible justo antes del amanecer por el este"
+                ],
+                "correcta": 2,
+                "explicacion": "El cuarto creciente está a 90° del Sol: culmina al ocaso y se pone hacia medianoche (visible la primera mitad de la noche). Sale al mediodía. La fina creciente en el oeste es la luna 'recién nacida'; antes del amanecer, la menguante."
+            },
+            {
+                "pregunta": "La cara oculta de la Luna se fotografió por primera vez…",
+                "opciones": [
+                    "con el telescopio de Galileo desde Padua en 1610",
+                    "en las misiones Apolo con astronautas en órbita lunar",
+                    "con las primeras sondas espaciales, en 1959 (Luna 3)",
+                    "en 1969, con el alunizaje del Apolo XI"
+                ],
+                "correcta": 2,
+                "explicacion": "La rotación síncrona la oculta para siempre desde la Tierra: hubo que esperar a la sonda soviética Luna 3 (1959)."
+            },
+            {
+                "pregunta": "Las mareas se deben fundamentalmente a…",
+                "opciones": [
+                    "la rotación de la Tierra sobre su propio eje",
+                    "la atracción diferencial de la Luna, y también del Sol",
+                    "el viento solar sobre los océanos del planeta",
+                    "la fuerza centrífuga máxima en los polos terrestres"
+                ],
+                "correcta": 1,
+                "explicacion": "El tirón gravitatorio no es uniforme: estira el océano en el lado próximo y lo 'deja atrás' en el opuesto → dos mareas al día."
+            },
+            {
+                "pregunta": "En el perihelio la Tierra…",
+                "opciones": [
+                    "está a unos 152 millones de km del Sol y va más despacio",
+                    "se detiene un instante antes de invertir su movimiento",
+                    "es verano en el hemisferio norte por su mayor cercanía",
+                    "está a unos 147 millones de km del Sol y va más rápido"
+                ],
+                "correcta": 3,
+                "explicacion": "Perihelio: ~3 de enero, 147,1 millones de km, velocidad máxima (2ª ley). ⚠️ El verano del hemisferio norte NO se debe a la distancia, sino a la inclinación del eje."
+            },
+            {
+                "pregunta": "La elongación de un planeta es el ángulo medido…",
+                "opciones": [
+                    "desde el Sol entre las direcciones a la Tierra y al planeta",
+                    "sobre la eclíptica desde el punto Aries hasta el astro",
+                    "desde la Tierra entre las direcciones al astro y al Sol",
+                    "entre el plano orbital del planeta y el ecuador celeste"
+                ],
+                "correcta": 2,
+                "explicacion": "Siempre medido DESDE LA TIERRA, entre la visual al astro y la del Sol. Se mide con el Sol en el horizonte: al atardecer es elongación este, al amanecer, oeste."
+            },
+            {
+                "pregunta": "En la máxima elongación de Venus, la visual desde la Tierra…",
+                "opciones": [
+                    "es tangente a la órbita del planeta en ese instante",
+                    "pasa exactamente por el centro del Sol y Venus",
+                    "forma 90º con la dirección del nodo ascendente",
+                    "es perpendicular al plano de la eclíptica siempre"
+                ],
+                "correcta": 0,
+                "explicacion": "En la máxima elongación (~46°) la visual raspa la órbita: Venus alcanza su mayor altura sobre el horizonte tras el ocaso o antes del orto."
+            },
+            {
+                "pregunta": "Un planeta exterior es visible toda la noche cuando está en…",
+                "opciones": [
+                    "oposición, saliendo por el este al ocaso del Sol",
+                    "conjunción, detrás del Sol respecto de la Tierra",
+                    "cuadratura, con elongación de 90 grados",
+                    "máxima elongación oeste, antes del amanecer"
+                ],
+                "correcta": 0,
+                "explicacion": "Oposición (elongación 180°): sale al ponerse el Sol, culmina a medianoche, y es el momento de máxima aproximación y tamaño aparente."
+            },
+            {
+                "pregunta": "Los periodos sinódico y sidéreo de un planeta se relacionan mediante…",
+                "opciones": [
+                    "la igualdad de ambos periodos dividida por el año trópico",
+                    "la resta directa de ambos periodos expresados en días",
+                    "la suma de ambos periodos dividida por el año trópico",
+                    "la diferencia de las inversas de los periodos sidéreos"
+                ],
+                "correcta": 3,
+                "explicacion": "1/S = |1/T_rápido − 1_lento|: '¿cada cuánto adelanta el rápido una vuelta al lento?'. Marte: 1/365,25 − 1/688 ≈ 1/780."
+            },
+            {
+                "pregunta": "Copérnico calculó la distancia Sol-Marte midiendo…",
+                "opciones": [
+                    "la paralaje de Marte contra estrellas cercanas al ecuador",
+                    "el tiempo entre una cuadratura y la oposición siguiente",
+                    "el periodo sinódico completo entre dos oposiciones",
+                    "el diámetro aparente del planeta en su máxima elongación"
+                ],
+                "correcta": 1,
+                "explicacion": "106 días de cuadratura a oposición → la Tierra barre 104,48° y Marte 55,46° → ángulo en el Sol 49° → cos 49° = 1 UA/d_S-M → 1,525 UA."
+            },
+            {
+                "pregunta": "Para los planetas interiores, Copérnico usó…",
+                "opciones": [
+                    "la máxima elongación, resolviendo el triángulo rectángulo Sol-planeta-Tierra",
+                    "el intervalo entre dos conjunciones inferiores consecutivas",
+                    "la paralaje diurna del planeta en el horizonte del amanecer",
+                    "las ocultaciones del planeta por el disco lunar"
+                ],
+                "correcta": 0,
+                "explicacion": "En la máxima elongación la visual es tangente (ángulo recto en el planeta): sen 46° = d_S-V/d_S-T → Venus a 0,72 UA."
+            },
+            {
+                "pregunta": "El periodo sinódico de Marte vale unos 780 días; su periodo sidéreo…",
+                "opciones": [
+                    "vale unos 688 días, resolviendo la ecuación de periodos",
+                    "vale exactamente lo mismo, pues se miden en días",
+                    "es de unos 365 días, igual que el año terrestre",
+                    "no puede deducirse a partir de observaciones desde la Tierra"
+                ],
+                "correcta": 0,
+                "explicacion": "1/S = 1/T_Tierra − 1/T_Marte → 1/780 = 1/365,25 − 1/T → T ≈ 688 días. El sidéreo es el 'auténtico'; el sinódico, el que se medía desde la antigüedad."
+            },
+            {
+                "pregunta": "Un tránsito de Mercurio o Venus solo es posible cuando el planeta…",
+                "opciones": [
+                    "está en conjunción inferior y cerca de un nodo de su órbita",
+                    "está en conjunción superior al otro lado del Sol",
+                    "alcanza su máxima elongación este al atardecer",
+                    "se encuentra en cuadratura respecto del Sol"
+                ],
+                "correcta": 0,
+                "explicacion": "Misma geometría que los eclipses: solo un planeta interior, entre la Tierra y el Sol (conjunción inferior), y sobre el plano (nodo), puede transit."
+            },
+            {
+                "pregunta": "La teoría nebular del origen del Sistema Solar se debe a…",
+                "opciones": [
+                    "Buffon en el siglo XVIII, tras el impacto de un cometa",
+                    "Kant y Laplace, a partir de una nube en colapso",
+                    "Chamberlin y Moulton, por encuentro cercano de estrellas",
+                    "Jeans y Jeffreys, con una colisión catastrófica"
+                ],
+                "correcta": 1,
+                "explicacion": "Kant (1755) y Laplace (1796): colapso de una nube, disco en rotación y acreción. Las demás son teorías catastróficas históricas, hoy descartadas."
+            },
+            {
+                "pregunta": "Las colas de un cometa…",
+                "opciones": [
+                    "se extienden siempre en dirección contraria a su avance",
+                    "van dejando el rastro que marca la órbita del cometa",
+                    "aparecen solo cuando el cometa cruza la eclíptica",
+                    "apuntan siempre alejándose del Sol por presión de radiación"
+                ],
+                "correcta": 3,
+                "explicacion": "Presión de radiación y viento solar empujan polvo e iones hacia fuera: la cola SIEMPRE apunta lejos del Sol, entre en dirección de avance o de retroceso."
+            },
+            {
+                "pregunta": "La mayor luna del Sistema Solar es…",
+                "opciones": [
+                    "Titán, con su densa atmósfera de nitrógeno",
+                    "la Luna terrestre, por su gran tamaño relativo",
+                    "Ganímedes, satélite de Júpiter mayor que Mercurio",
+                    "Tritón, que orbita Neptuno en sentido retrógrado"
+                ],
+                "correcta": 2,
+                "explicacion": "Ganímedes (Júpiter), seguida de Titán (Saturno). Ambas mayores que Mercurio en tamaño; Titán, la única luna con atmósfera densa."
+            },
+            {
+                "pregunta": "La mayor parte de la masa del Sistema Solar…",
+                "opciones": [
+                    "se concentra en el Sol, un 99,86 % del total",
+                    "se reparte a partes iguales entre los cuatro gigantes",
+                    "está en el cinturón de asteroides y el de Kuiper",
+                    "corresponde a Júpiter por su gran tamaño relativo"
+                ],
+                "correcta": 0,
+                "explicacion": "El Sol concentra el 99,86 % de la masa; de lo poco que queda, Júpiter se lleva la mayor parte (por eso 'Júpiter' seduce, pero es incorrecta)."
+            }
+        ]
+    },
     "Tema C · Las estrellas": {
         "test-i": [
             {
@@ -8141,6 +10892,258 @@ const BANCO = {
 //                         reverso: "explicación" }, ... ] }
 // Las fichas se repasan en la pestaña «Fichas», girándose al tocarlas.
 const FICHAS = {
+    "Tema A · Historia de la astronomía": [
+        {
+            "anverso": "Fechas de vida de los «gigantes»",
+            "reverso": "Copérnico 1473–1543 · Tycho 1546–1601 · Kepler 1571–1630 · Galileo 1564–1642 · Newton 1642–1727. 💡 Galileo muere el año en que nace Newton (1642): el relevo perfecto."
+        },
+        {
+            "anverso": "Año de cada libro clave",
+            "reverso": "1543 De Revolutionibus · 1596 Mysterium · 1609 Astronomia Nova (leyes 1ª y 2ª) · 1610 Sidereus Nuncius · 1619 Harmonice Mundi (3ª ley) · 1623 Il Saggiatore · 1632 Diálogo · 1687 Principia. 💡 En la década 1609-1619: «el 09 las dos, el 10 el telescopio, el 19 la tercera»."
+        },
+        {
+            "anverso": "Tres leyes de Kepler (formulación exacta)",
+            "reverso": "1ª) Órbitas elípticas con el Sol en un foco. 2ª) El radio vector barre áreas iguales en tiempos iguales (más rápido en perihelio). 3ª) T²/r³ = constante, la misma para todos los planetas."
+        },
+        {
+            "anverso": "Afelio vs perihelio",
+            "reverso": "AFELIO = más LEJOS (a- de alejamiento) → más LENTO. PERIHELIO = más CERCA → más RÁPIDO. ⚠️ Errata en el tema: en una diapositiva los definieron al revés. La Tierra: perihelio en enero, afelio ~7 de julio."
+        },
+        {
+            "anverso": "Cadena de medidores (del globo al Cosmos)",
+            "reverso": "Eratóstenes → radio de la TIERRA · Aristarco → tamaños/distancias RELATIVOS Sol-Luna-Tierra · Cassini/Richer → dimensiones del SISTEMA SOLAR (paralaje de Marte) · Bessel → primera ESTRELLA (61 Cygni, 1838) · Leavitt → distancias a GALAXIAS (cefeidas) · Hubble → EXPANSIÓN (ley 1929)."
+        },
+        {
+            "anverso": "Griegos: quién hizo qué (1/2)",
+            "reverso": "Filolao: Tierra esférica que se mueve · Anaxágoras: Luna refleja luz, eclipses = sombras · Eudoxo: esferas homocéntricas (3+4), primera respuesta a Platón, NO cristalinas · Calipo: +8 esferas · Aristóteles: 55 esferas físicas, antigiratorias, primer motor."
+        },
+        {
+            "anverso": "Griegos: quién hizo qué (2/2)",
+            "reverso": "Aristarco: tamaños relativos + heliocentrismo · Eratóstenes: radio de la Tierra + oblicuidad de la eclíptica + Biblioteca de Alejandría · Hiparco: catálogo 850 estrellas, 6 magnitudes, PRECESIÓN, epiciclos/deferentes, Rodas · Ptolomeo: Almagesto (s. II), catálogo >1000, ecuante, geoestático."
+        },
+        {
+            "anverso": "Ptolemeo: el dispositivo",
+            "reverso": "Planeta en el EPICICLO; el centro del epiciclo recorre el DEFERENTE; excéntricas + ecuante. ⚠️ Si el test invierte epiciclo/deferente: FALSO."
+        },
+        {
+            "anverso": "Año trópico vs sidéreo",
+            "reverso": "Trópico: 365,2422 d (365 d 5 h 48 min 45 s), entre dos pasos por el punto Aries. Sidéreo: 365,25636 d (365 d 6 h 9 min 9 s), respecto a las estrellas."
+        },
+        {
+            "anverso": "Mes sidéreo vs sinódico",
+            "reverso": "Sidéreo: 27 d 7 h 43 min (respecto a estrellas). Sinódico (lunación): 29 d 12 h 44 min (entre fases iguales)."
+        },
+        {
+            "anverso": "Números de la observación a simple vista",
+            "reverso": "Eclíptica: 23° 27' con el ecuador · Órbita lunar: 5° 9' con la eclíptica (por eso no hay eclipses cada mes) · Elongaciones máx: Mercurio 23°, Venus 47° · Saros ≈ 18 años (Metón) · Oscilación lunar: ~19 años"
+        },
+        {
+            "anverso": "Configuraciones planetarias (elongación, según el tema)",
+            "reverso": "CONJUNCIÓN 180° (detrás del Sol, invisible) · CUADRATURA 90° · OPOSICIÓN 0° (visible toda la noche, máxima aproximación). Los bucles de Marte/Júpiter/Saturno ocurren cerca de la oposición. ⚠️ Son los valores del tema; en astronomía estándar la conjunción es 0° y la oposición 180°. Para el examen: los del tema."
+        },
+        {
+            "anverso": "Periodos sinódicos (días)",
+            "reverso": "Mercurio 115,88 · Venus 583,92 · Marte 779,94 · Júpiter 398,88 · Saturno 378,09. 💡 Júpiter ≈ 13 meses, Saturno ≈ 12,5: NO son años."
+        },
+        {
+            "anverso": "Babilonia",
+            "reverso": "Desde ~2000 a.n.e. · Lunación 29,53064 d · Venus 583,91 d · Aportación duradera: el calendario (año, mes, SEMANA DE 7 DÍAS, nombres de constelaciones, periodo intercalar)."
+        },
+        {
+            "anverso": "Egipto",
+            "reverso": "Sirio: orto helíaco → crecida del Nilo · Calendario SOLAR puro (12×30 + festivos) · Sosígenes → Julio César → calendario juliano. · Pirámides: orientadas a los 4 puntos cardinales."
+        },
+        {
+            "anverso": "Copérnico en 4 líneas",
+            "reverso": "Nace 1473 (Thorn) · Publica De Revolutionibus 1543 y muere ese año · Cambia el CENTRO (Tierra = planeta más) pero MANTIENE círculos uniformes · Objeciones: sin paralaje anual, velocidades angulares, sin física viable."
+        },
+        {
+            "anverso": "Cálculo de Copérnico de la órbita de Marte",
+            "reverso": "De cuadratura a oposición: 106 días · Periodos sidéreos: Marte 687 d, Tierra 365,25 d · Distancia Sol-Tierra = 1 → resolver el triángulo · Resultado: Marte a 1,5 UA (actual 1,52)."
+        },
+        {
+            "anverso": "Distancias de Copérnico (vs actuales)",
+            "reverso": "Mercurio 0,36 (0,39) · Venus 0,72 (0,72) · Tierra 1 · Marte 1,5 (1,52) · Júpiter 5 (5,2) · Saturno 9 (9,5). Sorprendentemente buenos."
+        },
+        {
+            "anverso": "Tycho Brahe en 5 puntos",
+            "reverso": "Dinés 1546–1601, muere en Praga · Mejor observador pre-telescopio: precisión 4' · Observaciones REGULARES (no solo oposiciones) · Nova 1572 en Casiopea + cometa 1577 supralunar → cielos corruptibles · Modelo propio: TODO gira respecto a la Tierra (planetas alrededor del Sol)."
+        },
+        {
+            "anverso": "Kepler y los 8 minutos de arco",
+            "reverso": "Los datos de Tycho de MARTE: error ≤ 4'. Ajustar un círculo: discrepancia de 8'. Kepler elige los DATOS frente a 2000 años de círculos → elipses. La observación se convierte en juez último de la teoría."
+        },
+        {
+            "anverso": "Mysterium Cosmographicum",
+            "reverso": "1596 (Graz) — el manual dice 1595, ⚠️ el test usa 1596. Cinco sólidos regulares inscritos/circunscritos a esferas = por qué solo 6 planetas. «Un orden matemático oculto». Germen de la fuerza motriz en el Sol («alma» → «fuerza»)."
+        },
+        {
+            "anverso": "Galileo: cronología",
+            "reverso": "Nace Pisa 1564 · 1609-10 observaciones telescópicas (1ª de las lunas de Júpiter: 7-I-1610) · 1610 Sidereus Nuncius · 1613 rotación del Sol (manchas) · 1623 Il Saggiatore · 1632 Diálogo · 1633 abjuración (22-VI) + Arcetri · Muere 8-I-1642."
+        },
+        {
+            "anverso": "Descubrimientos del Sidereus Nuncius",
+            "reverso": "Accidentes en la superficie lunar · ingente cantidad de estrellas nuevas · Vía Láctea = conglomerado de estrellas · nebulosas = cúmulos (Pesebre >40 estrellitas) · fases de Venus · manchas solares · 4 lunas de Júpiter (no giran alrededor de la Tierra)."
+        },
+        {
+            "anverso": "Newton: lo que explica su gravitación",
+            "reverso": "3 leyes de Kepler · precesión de equinoccios (26.000 años; valor de Hiparco sin sustento teórico) · nutación del eje · mareas (Luna+Sol) · cometas en órbitas elípticas/parabólicas · masa del Sol 330.000×Tierra · densidad Tierra 5,5 g/cm³ · esferoide achatado."
+        },
+        {
+            "anverso": "Siglo XVII: nombres y años",
+            "reverso": "Huygens 1656 (anillos, Titán, reloj de péndulo) · Cassini 1675 (división), 1670-73 paralaje de Marte · Rømer 1676 (velocidad de la luz) · Halley 1677 (cielo austral, Santa Elena) · Gassendi 1631 (tránsito de Mercurio) · 1639 (tránsito de Venus, Inglaterra)."
+        },
+        {
+            "anverso": "Bradley y el movimiento de la Tierra",
+            "reverso": "1729: ABERRACIÓN de la luz (primera prueba del movimiento terrestre) + mide la velocidad de la luz · 1742: NUTACIÓN (balanceo de 9\" en 19 años, influencia lunar)."
+        },
+        {
+            "anverso": "Herschel (los dos) en 7 puntos",
+            "reverso": "Urano 1781 (Géminis, «Georgium Sidus») · Titania y Oberón 1787 · Mimas y Encélado 1789 · infrarrojo 1800 · forma de la galaxia y posición del Sol · movimiento del Sol hacia Hércules · ~700 dobles + >5000 nebulosas · Caroline: colaboradora esencial."
+        },
+        {
+            "anverso": "Observatorios (¡trampa del test!)",
+            "reverso": "París (fundado 1671; Cassini director desde 1672) → Greenwich 1675 (Flamsteed, luego Halley). El PRIMERO de la era telescópica es PARÍS. España: Cádiz/San Fernando 1753, el primero del país."
+        },
+        {
+            "anverso": "Siglo XIX: cadena de descubrimientos",
+            "reverso": "1801 Ceres (Piazzi, órbita de Gauss) · 1814 líneas de Fraunhofer · 1826 paradoja de Olbers · 1838 paralaje de Bessel (61 Cygni) · 1839 Struve (Vega) · 1842 Doppler · 1846 Neptuno (Adams/Le Verrier → Galle) + Tritón (Lassell) · 1859 Kirchhoff-Bunsen · 1863 foto de la Luna (Draper) · 1877 Marte (Schiaparelli, Hall)."
+        },
+        {
+            "anverso": "Siglo XX: cadena de descubrimientos",
+            "reverso": "1905 Hertzsprung · 1911 Cannon · 1912 Leavitt · 1913 H-R · 1919 eclipse de Einstein · 1920 Betelgeuse (Michelson) · 1923 Andrómeda (Hubble) · 1929 ley de Hubble · 1930 Plutón (Tombaugh) · 1931 Lyot + Eros · 1938 Bethe · 1948 Palomar · 1957 Sputnik · 1961 cuásares · 1965 fondo de microondas · 1967 púlsar (Jocelyn Bell) · 1990 Hubble · 1995 51 Pegasi (Mayor y Queloz)."
+        },
+        {
+            "anverso": "Extras «de clase» fuera del manual",
+            "reverso": "Azarquiel = astrónomo de Al-Ándalus (Toledo) · Tablas Alfonsíes 1272 (Alfonso X el Sabio, Toledo) · Primer observatorio de España: Cádiz (San Fernando, 1753) · Kant: universos-isla (1755)."
+        },
+        {
+            "anverso": "Trampas V/F favoritas del profesor (1/2)",
+            "reverso": "«Primer telescopio de Galileo: 50 aumentos» → FALSO (~3 el primero, ~30 el de las observaciones) · «Galileo condenado en 1642» → FALSO (1633; 1642 = muerte) · «Harmonice Mundi contiene las 3 leyes» → FALSO (solo la 3ª) · «Relatividad restringida en 1912» → FALSO (1905)."
+        },
+        {
+            "anverso": "Trampas V/F favoritas del profesor (2/2)",
+            "reverso": "«Anillos: naturaleza descubierta por Huygens» → FALSO (Huygens = forma del anillo; Maxwell = naturaleza, fragmentos) · «Herschel catalogó el cielo austral» → FALSO (Halley) · «Leviathan era refractor» → FALSO (reflector) · «Eclipse total de Sol en luna llena» → FALSO (luna nueva) · «Esferas homocéntricas ideadas por Aristóteles» → FALSO (Eudoxo)."
+        },
+        {
+            "anverso": "Citas: ¿quién dijo qué?",
+            "reverso": "«Eppur si muove» → Galileo (tras la abjuración de 1633) · «Hombros de gigantes» → Newton · «La Naturaleza está escrita en lenguaje matemático» → Galileo (Il Saggiatore, 1623) · «Sustituye la palabra alma por fuerza» → Kepler (Mysterium) · «¿Qué movimientos circulares y uniformes siguen los planetas...?» → Platón."
+        },
+        {
+            "anverso": "Erratas del material: ¡no las aprendas como física!",
+            "reverso": "Diapositiva de Kepler: afelio/perihelio definidos al revés (afelio = LEJOS, perihelio = CERCA; así lo corrige el test). · Diapositiva de Copérnico: conjunción 180° / oposición 0°, invertido respecto al uso estándar (para el examen usa el tema). · Manual: «Marte, Júpiter y Saturno» con elongaciones 23°/47° (son Mercurio y Venus). · Diapositiva de la Luna: «sentido horario» para el directo (directo = antihorario). · Cronología del manual: Harmonice 1618 (el texto principal y el test dicen 1619). ⚠️ En el examen manda la versión de los TESTS."
+        },
+        {
+            "anverso": "Método de Copérnico para Marte (repaso exprés)",
+            "reverso": "1) Observar una CUADRATURA de Marte y la OPOSICIÓN siguiente: 106 días. 2) Con los periodos sidéreos (Tierra 365,25 d, Marte 687 d) calcula los ángulos recorridos en esos 106 días (~104° y ~56°). 3) Resolver el triángulo rectángulo Sol–Tierra–Marte tomando ST = 1 → SM ≈ 1,5 UA. Análogo para Júpiter (5) y Saturno (9)."
+        }
+    ],
+    "Tema B · El Sistema Solar": [
+        {
+            "anverso": "¿Cuánto vale el mes sinódico?",
+            "reverso": "29 d 12 h 44 min (29,53 d): entre dos fases iguales. Es la lunación, origen del mes y, por cuartos, de la semana."
+        },
+        {
+            "anverso": "¿Y el mes sidéreo?",
+            "reverso": "27 d 7 h 43 min (27,32 d): entre dos pasos por el círculo horario de una misma estrella."
+        },
+        {
+            "anverso": "Ordena los 4 meses lunares",
+            "reverso": "Draconítico (27,21) < sidéreo (27,32) < anomalístico (27,55) < sinódico (29,53). Regla: quién 'huye' de la Luna — el nodo viene de frente; la estrella, quieta; el perigeo huye despacio; el Sol huye deprisa."
+        },
+        {
+            "anverso": "¿Por qué la semana tiene 7 días?",
+            "reverso": "Es la cuarta parte de la lunación: 29,53/4 ≈ 7,4 días (nueva → creciente → llena → menguante)."
+        },
+        {
+            "anverso": "Día sidéreo vs día solar",
+            "reverso": "Sidéreo: 23 h 56 min 4 s (estrella). Solar medio: 24 h exactas. Solar verdadero: variable (2ª ley: la Tierra barre más grados/día cerca del perihelio)."
+        },
+        {
+            "anverso": "Año trópico vs año sidéreo",
+            "reverso": "Trópico 365 d 5 h 48 min (por el punto Aries) < sidéreo 365 d 6 h 9 min (entre estrellas). Diferencia ~20 min = precesión: 50,37''/año hacia atrás."
+        },
+        {
+            "anverso": "Precesión: cifra y descubridor",
+            "reverso": "~26.000 años, descubierta por Hiparco. La Polar está hoy a 0,9° del polo (mínimo 0,46° en 2102); el punto Aries recorre una constelación cada ~2.170 años → los catálogos llevan 'época'."
+        },
+        {
+            "anverso": "¿Cuándo hay eclipses?",
+            "reverso": "Luna nueva (Sol) o luna llena (Luna) + Luna en/nodo. La inclinación de 5° 8' 43'' es la razón de que no haya cada mes."
+        },
+        {
+            "anverso": "Saros / Metón / nodos",
+            "reverso": "Saros ≈ 18 a 11 d: repetición de ECLIPSES. Metón: 19 años, fases en las mismas fechas. Nodos: retrogradan en ~18,6 años → temporadas de eclipses cada ~6 meses."
+        },
+        {
+            "anverso": "Eclipse anular vs total",
+            "reverso": "Anular: Luna en APOGEO (pequeña aparente) → anillo; fuera de la banda se ve parcial. Total: Luna cerca del perigeo → cubre el disco completo."
+        },
+        {
+            "anverso": "La coincidencia 400:400",
+            "reverso": "Diámetro Sol/Luna ≈ 400 y distancia Sol/Luna ≈ 400 → tamaños aparentes iguales (~medio grado, 1/720 de la esfera) → eclipses totales posibles."
+        },
+        {
+            "anverso": "Visibilidad de las fases",
+            "reverso": "Fina creciente: oeste, tras el ocaso. C. creciente: primera mitad de la noche (culmina al ocaso). Llena: toda la noche (sale al ocaso). C. menguante: segunda mitad. Fina menguante: este, antes del amanecer."
+        },
+        {
+            "anverso": "¿Dónde se ve el relieve lunar?",
+            "reverso": "Cerca del TERMINADOR (línea de sombra): la luz rasante dibuja montañas y cráteres. La luna llena es plana: buena para mares, mala para relieve."
+        },
+        {
+            "anverso": "Perihelio y afelio",
+            "reverso": "Perihelio: ~3-4 de enero (147,1 M km, velocidad MÁXIMA). Afelio: ~4 de julio (152,1 M km, mínima). Las estaciones se deben a la inclinación de 23° 27', NO a la distancia."
+        },
+        {
+            "anverso": "Posiciones de un planeta exterior",
+            "reverso": "Conjunción (0°, invisible, detrás del Sol) → cuadratura (90°, culmina al orto/ocaso) → OPOSICIÓN (180°: toda la noche, máxima aproximación, tamaño aparente y... retrogradación)."
+        },
+        {
+            "anverso": "Posiciones de un planeta interior",
+            "reverso": "Conjunción superior (detrás del Sol) → máxima elongación ESTE (lucero vespertino) → conjunción inferior (posible tránsito) → máxima elongación OESTE (lucero matutino). Nunca a medianoche."
+        },
+        {
+            "anverso": "¿Dónde retrogada cada planeta?",
+            "reverso": "Exteriores: en las proximidades de la oposición (los adelantamos). Interiores: cerca de la conjunción inferior (nos adelantan). Ambos tipos tienen directo y retrógrado."
+        },
+        {
+            "anverso": "Relación de periodos",
+            "reverso": "1/S = |1/T_rápido − 1/T_lento| ('cada cuánto adelanto una vuelta'). Marte: S = 780 d → T = 688 d. Júpiter: S ≈ 399 d → T ≈ 11,9 años."
+        },
+        {
+            "anverso": "Copérnico: exteriores",
+            "reverso": "Cuadratura → oposición (Marte: 106 días) → ángulos barridos 104,48° − 55,46° = 49° → cos 49° = d_S-T/d_S-M → Marte 1,525 UA (Copérnico: 1,5)."
+        },
+        {
+            "anverso": "Copérnico: interiores",
+            "reverso": "Máxima elongación (visual tangente, ángulo recto en el planeta): sen 46° = d_S-V/d_S-T → Venus 0,72 UA. ¡El heliocentrismo como geometría medible!"
+        },
+        {
+            "anverso": "Los 5 planetas a simple vista",
+            "reverso": "Mercurio, Venus, Marte, Júpiter y Saturno. Urano (~mag 5,7) está al límite; nunca se le ve cruzar el meridiano de noche a simple vista (tampoco Venus, interior)."
+        },
+        {
+            "anverso": "Terrestres vs jovianos",
+            "reverso": "Terrestres: pequeños, cercanos, DENSOS, rocosos, con cráteres. Jovianos: grandes, lejanos, poco densos, H y He, lunas y anillos."
+        },
+        {
+            "anverso": "Récords de Venus",
+            "reverso": "Atmósfera más densa (92 bares de CO₂), día más largo que su año (243 d > 225 d), único giro retrógrado: el Sol sale por el oeste."
+        },
+        {
+            "anverso": "Récords de Júpiter y Saturno",
+            "reverso": "Júpiter: día más corto (~10 h), 5,2 UA, ~1 año por constelación, GMR = ciclón mayor que la Tierra. Saturno: MENOR densidad (flotaría), anillos delgados (se ven estrellas a través), más lunas."
+        },
+        {
+            "anverso": "Etiquetados frecuentes",
+            "reverso": "Ceres: planeta enano (cinturón). Ariel: luna de URANO (no de Saturno). Ganímedes: la mayor luna. Albedo: poder reflectante. Nube de Oort: lo más lejano. Cometas: las órbitas más alargadas; colas apuntando lejos del Sol."
+        },
+        {
+            "anverso": "Sol en cifras ancla",
+            "reverso": "109 Tierras de diámetro; 1 UA = 150 M km = 8,3 min-luz; 5.780 K de superficie; secuencia principal (mitad de vida). Al agotar el H: gigante roja que engulle Mercurio, Venus y la Tierra. Manchas: Galileo las vio primero; hoy las vigila SOHO."
+        }
+    ],
     "Tema C · Las estrellas": [
         {
             "anverso": "Estrellas visibles a simple vista (total teórico)",
@@ -8378,6 +11381,76 @@ const FICHAS = {
 // Sintaxis: { "tema": [ { titulo: "aviso corto", detalle: "explicación de
 //                          la trampa" }, ... ] }
 const CHULETA = {
+    "Tema B · El Sistema Solar": [
+        {
+            "titulo": "Los nodos están EN la eclíptica",
+            "detalle": "En el nodo ascendente o descendente la Luna está exactamente EN el plano (es el punto de cruce). 'Ascendente' = cruza hacia el norte de la eclíptica; 'descendente' = hacia el sur. Las dos preguntas del test (¿está por encima? ¿por debajo?) son FALSO: solo después del cruce queda arriba/abajo."
+        },
+        {
+            "titulo": "Total de Sol = luna NUEVA; de Luna = luna LLENA",
+            "detalle": "El test lo pregunta en los dos sentidos (y en V/F). Dibuja la línea: Sol-Luna-Tierra → eclipse de Sol; Sol-Tierra-Luna → eclipse de Luna. Nunca al revés."
+        },
+        {
+            "titulo": "Anular ⟺ apogeo; total ⟺ perigeo",
+            "detalle": "Tres preguntas del test giran sobre esto: apogeo → Verdadero; perigeo → Falso; 'perihelio + perigeo' → Falso. Regla: Luna lejos se ve pequeña → anillo; Luna cerca se ve grande → lo tapa todo."
+        },
+        {
+            "titulo": "'Mayor cráter' = Monte Olimpo (⚠️ errata)",
+            "detalle": "Olympus Mons (Marte) es el mayor VOLCÁN del sistema solar, no un cráter. En el examen, la clave del profesor es 'El Monte Olimpo': memorízala tal cual."
+        },
+        {
+            "titulo": "'Todos los planetas giran en el mismo sentido' es la falsa",
+            "detalle": "Por Venus (retrógrado) y Urano (tumbado). ⚠️ La opción 'órbitas orientadas al azar' también es falsa en rigor, pero la clave del profesor es el giro retrógrado: no te líes."
+        },
+        {
+            "titulo": "Trópico vs sidéreo (¡y en meses al revés!)",
+            "detalle": "Año: el TRÓPICO (365 d 5 h 48 min) es más CORTO que el sidéreo (365 d 6 h 9 min): el punto Aries retrocede al encuentro del Sol. Mes: el sidéreo (27,3 d) es más corto que el sinódico (29,5 d): la Luna persigue a un Sol que huye. En el test: 'el sidéreo de la Luna es mayor que el sinódico' → Falso."
+        },
+        {
+            "titulo": "La misma cara ⟺ rotación = traslación SIDÉREA",
+            "detalle": "El test ofrece 'periodo sinódico' para despistar: Falso. La igualdad es con el periodo sidéreo (27,3 d), no con la lunación. Y 'la Luna no rota' también es falso: rota en lockstep."
+        },
+        {
+            "titulo": "La inclinación de 23° 27' es constante",
+            "detalle": "En solsticios Y equinoccios la clave es la misma: el eje está inclinado 23° 27' respecto a la eclíptica. Lo que cambia con las estaciones es la orientación del eje respecto al Sol, no su inclinación."
+        },
+        {
+            "titulo": "Estaciones ≠ distancia",
+            "detalle": "Perihelio ~4 de enero (invierno N), afelio ~4 de julio (verano N). Si el examen sugiere 'verano = más cerca', es trampa: manda la inclinación del eje."
+        },
+        {
+            "titulo": "Cuadratura lunar ≠ luna llena",
+            "detalle": "Cuadratura = elongación 90° = cuartos. La luna llena es la oposición lunar (180°)."
+        },
+        {
+            "titulo": "'Todas son ciertas' en distancias",
+            "detalle": "Sol-Tierra: 1 UA = 150 M km = 8 min-luz → TODAS. Sol-Saturno: 9,5 UA = 1.400 M km = 79 min-luz → TODAS. Si ves varias formas del mismo dato, comprueba las demás antes de responder."
+        },
+        {
+            "titulo": "Periodo sidéreo vs velocidad de rotación",
+            "detalle": "El sidéreo depende SOLO de la distancia (3ª ley de Kepler: T² ∝ a³). La velocidad de ROTACIÓN depende de cómo giraba en su condensación original. Son pareja de preguntas: no las crucen."
+        },
+        {
+            "titulo": "Ocultación ≠ tránsito",
+            "detalle": "Ocultación: un cuerpo cercano tapa a otro más lejano (Luna ante Saturno; Mercurio ante una estrella). Tránsito: un cuerpo pequeño pasa ante otro grande (Mercurio/Venus ante el Sol; interiores ante Marte). Nunca Júpiter ante el Sol visto desde Marte (es exterior)."
+        },
+        {
+            "titulo": "Fases: solo el interior las tiene",
+            "detalle": "Visto desde Marte, solo presentaría fases la Tierra (interior a Marte), nunca Júpiter o Urano. Y las fases se ven porque el planeta interior se nos muestra con ángulos distintos."
+        },
+        {
+            "titulo": "Neptuno y Leo: una sola vez",
+            "detalle": "Descubierto en 1846 con periodo de 165 años: aún no ha completado su primera vuelta desde el descubrimiento. Solo pasó una vez por Leo (~1915-1929)."
+        },
+        {
+            "titulo": "Urano y Venus nunca culminan de noche a simple vista",
+            "detalle": "Venus cruza el meridiano de día (planeta interior); Urano es mag ~5,7 (límite del ojo). Marte, en oposición, sí culmina de noche."
+        },
+        {
+            "titulo": "Versión del profesor manda",
+            "detalle": "En caso de conflicto entre el libro 'de verdad' y las diapositivas (errores tipográficos como 31°54' en vez de 31'54', 'ciclo metódico' por metónico...), en la app y la chuleta manda la versión del profesor: el test corre con sus diapositivas."
+        }
+    ],
     "Tema C · Las estrellas": [
         {
             "titulo": "Las dos preguntas gemelas del brillo real",
