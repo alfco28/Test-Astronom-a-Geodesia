@@ -90,7 +90,9 @@
          ofrece documentos PDF (resúmenes teóricos, esquemas,
          formularios…, lo que convenga a la asignatura) EMBEBIDOS en
          este mismo archivo (constante RESUMENES del bloque editable,
-         en base64): se descargan sin internet y sin archivos aparte.
+         en base64): se abren con «Ver PDF» en la misma pestaña, sin
+         internet y sin archivos aparte (para guardarlos, las
+         opciones del navegador).
      ·   Todos los botones (y también las pills de temas, grupos y
          tipos) explican al dejar el ratón encima qué hacen, con el
          texto de acción como «title» y su equivalente «aria-label»:
@@ -1762,6 +1764,15 @@
 //   Un tema puede tener todos los grupos que quieras, y no todos los
 //   temas necesitan los mismos grupos (si un tema no tiene «profesor»,
 //   ese grupo simplemente no se ofrece para ese tema).
+//
+//   El orden de los temas en TODAS las secciones (Contenido, Fichas,
+//   Errores comunes, Erratas, Resumen, sus chips de filtro y el
+//   subtítulo) lo fija la constante ORDEN_TEMAS de más abajo: reordénala
+//   ahí y listo. Da igual el orden de las claves de BANCO y el de
+//   FICHAS, CHULETA, ERRATAS o RESUMENES. Un tema de ORDEN_TEMAS sin
+//   material en alguna sección simplemente no aparece en esa sección
+//   (sin error); un tema con material que no esté en ORDEN_TEMAS se
+//   coloca al final.
 
 // ── Ajustes generales ─────────────────────────────────────────────────
 const ASIGNATURA = "Astronomía y Geodesia";
@@ -1798,7 +1809,8 @@ const ORDEN_TEMAS = [
     "Tema 5 · Geodesia",
     "Tema A · Historia de la astronomía",
     "Tema B · El Sistema Solar",
-    "Tema C · Las estrellas"
+    "Tema C · Las estrellas",
+    "Tema D · Las galaxias"
 ];
 
 // ── Banco de preguntas de ejemplo ─────────────────────────────────────
@@ -12228,6 +12240,1876 @@ const BANCO = {
             }
         ]
     },
+    "Tema D · Las galaxias": {
+        "profesor": [
+            {
+                "pregunta": "El número de galaxias en el Universo observables es",
+                "opciones": [
+                    "Unos pocos centenares",
+                    "Miles.",
+                    "Millones",
+                    "Mayor que el número de estrellas en nuestra galaxia"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave oficial del Test I: «mayor que el número de estrellas en nuestra galaxia». El manual cifra en más de 10^11 las galaxias del Universo observable, comparable o superior al número de estrellas de la Vía Láctea (~10^11).",
+                "pista": "Piensa en órdenes de magnitud: ¿cuántas galaxias cabrían comparadas con las estrellas de una sola galaxia?",
+                "diagnosticos": [
+                    "Demasiado poco: solo se conocían unos centenares a ojo desnudo.",
+                    "Miles se quedan cortos ante los sondeos profundos.",
+                    "Millones es un orden de magnitud inferior al real.",
+                    "Correcta: hay del orden de 10^11 galaxias observables, como estrellas tiene nuestra galaxia."
+                ]
+            },
+            {
+                "pregunta": "¿Cuál es la distancia del Sol al centro de la Vía Láctea?",
+                "opciones": [
+                    "270.000 años-luz.",
+                    "270 años-luz.",
+                    "2.700 años-luz.",
+                    "27.000 años-luz."
+                ],
+                "correcta": 3,
+                "explicacion": "Clave oficial del Test I: 27.000 años-luz. Es la cifra clásica del curso para la distancia Sol-centro de la Vía Láctea (unos 8 kpc); las medidas modernas la sitúan en torno a 26.000-27.000 años-luz.",
+                "pista": "Es la distancia estándar del Sol al centro galáctico que se usa en la asignatura.",
+                "diagnosticos": [
+                    "270.000 al es el tamaño del disco, no la distancia al centro.",
+                    "270 al es la distancia a las estrellas más cercanas.",
+                    "2.700 al también es demasiado corto.",
+                    "Correcta: unos 27.000 años-luz (unos 8.000 pc)."
+                ]
+            },
+            {
+                "pregunta": "La primera «nebulosa» que dejó de serlo para convertirse en una galaxia exterior a la Vía Láctea fue",
+                "opciones": [
+                    "Andrómeda",
+                    "M 51",
+                    "M 81",
+                    "Galaxia Remolino"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Andrómeda. Hubble (1923) encontró en M 31 una cefeida de 31,415 días y, con la relación periodo-luminosidad, concluyó que está a ~1 millón de años luz: era una galaxia externa, no una nebulosa de la Vía Láctea.",
+                "pista": "Fue la primera en demostrarse que estaba fuera de la Vía Láctea, con cefeidas.",
+                "diagnosticos": [
+                    "Correcta: Andrómeda (M 31) fue la primera nebulosa demostrada galaxia externa.",
+                    "M 51 fue la primera en mostrar estructura espiral (Lord Rosse), no la primera galaxia externa.",
+                    "M 81 es otra galaxia externa, pero no la primera demostrada.",
+                    "«Galaxia Remolino» es precisamente M 51, la de Lord Rosse."
+                ]
+            },
+            {
+                "pregunta": "Nuestra galaxia, la Vía Láctea",
+                "opciones": [
+                    "Forma parte de un grupo de Galaxias llamado grupo Local",
+                    "Está aislada en el Universo",
+                    "Forma parte de un grupo de Galaxias llamado grupo de Coma",
+                    "Forma parte de un grupo de Galaxias llamado grupo de Virgo"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: grupo Local. La Vía Láctea pertenece al Grupo Local, el cúmulo de galaxias al que también pertenecen Andrómeda (M 31), M 33 y las Nubes de Magallanes; no está aislada ni en Virgo ni en Coma.",
+                "pista": "¿En qué agrupación está nuestra galaxia junto a Andrómeda y las Nubes de Magallanes?",
+                "diagnosticos": [
+                    "Correcta: la Vía Láctea está en el Grupo Local.",
+                    "Falsa: nuestra galaxia tiene varias galaxias compañeras cercanas.",
+                    "Coma es un cúmulo lejano, no nuestro grupo.",
+                    "Virgo es otro cúmulo lejano (unas 2.500 galaxias)."
+                ]
+            },
+            {
+                "pregunta": "Una de las siguiente galaxias no es una galaxia espiral",
+                "opciones": [
+                    "M 82",
+                    "M 31",
+                    "M 33",
+                    "M 101"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: M 82. M 31, M 33 y M 101 son espirales; M 82 (la galaxia del Tabaco, en la Osa Mayor) es irregular/starburst, no espiral.",
+                "pista": "M 31, M 33 y M 101 son espirales conocidas; ¿cuál de la lista es irregular?",
+                "diagnosticos": [
+                    "Correcta: M 82 no es espiral.",
+                    "M 31 (Andrómeda) es espiral Sb.",
+                    "M 33 (Triángulo) es espiral Sc.",
+                    "M 101 es espiral Sc."
+                ]
+            },
+            {
+                "pregunta": "Las galaxias enanas tienen por término medio",
+                "opciones": [
+                    "5000 millones de estrellas",
+                    "500 millones de estrellas",
+                    "50 millones de estrellas",
+                    "5 millones de estrellas"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: 5.000 millones de estrellas. Matiz: el manual dice que las galaxias van de las enanas con unas 10^7 estrellas a las gigantes con 10^12; la cifra del test como «término medio» de las enanas queda registrada como posible errata en la pestaña Erratas.",
+                "pista": "La clave del test da una cifra intermedia; el manual fija el extremo inferior de las enanas.",
+                "diagnosticos": [
+                    "Es la clave oficial del test.",
+                    "500 millones es diez veces menos.",
+                    "50 millones se acerca más al orden del manual (10^7).",
+                    "5 millones es del orden de 10^7, el extremo inferior del manual."
+                ]
+            },
+            {
+                "pregunta": "Casi el 90% de las galaxias está formado por",
+                "opciones": [
+                    "Materia oscura",
+                    "Nebulosas",
+                    "Cúmulos estelares",
+                    "Estrellas individuales"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: materia oscura. Según el manual, alrededor del 90% de la masa de una galaxia es materia oscura; las estrellas, el gas y el polvo son una fracción pequeña.",
+                "pista": "El manual da un porcentaje muy alto para la materia no luminosa de las galaxias.",
+                "diagnosticos": [
+                    "Correcta: ~90% de materia oscura.",
+                    "Las nebulosas son gas y polvo, una fracción pequeña.",
+                    "Los cúmulos estelares son componentes, no el 90%.",
+                    "Las estrellas individuales son lo visible, una minoría de la masa."
+                ]
+            },
+            {
+                "pregunta": "Hasta el comienzo del siglo XX la palabra galaxia representaba",
+                "opciones": [
+                    "Todo lo que se podia observar en el Universo",
+                    "Un conglomerado de estrellas unidas gravitacionalmente",
+                    "Los objetos más brillantes visibles por telescopio",
+                    "Todas las afirmaciones son ciertas"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: «todo lo que se podía observar en el Universo». Hasta bien entrado el siglo XX la palabra galaxia se aplicaba a todo el Universo observable (la Vía Láctea); las demás «nebulosas» no se sabían externos hasta Hubble.",
+                "pista": "Antes de Hubble, ¿qué nombre recibía cualquier objeto difuso del cielo?",
+                "diagnosticos": [
+                    "Correcta: galaxia = todo el Universo observable entonces.",
+                    "Un conglomerado de estrellas era la definición física restringida.",
+                    "Los más brillantes por telescopio eran solo una parte.",
+                    "«Todas las afirmaciones» no: no se aplicaba a los objetos puntuales."
+                ]
+            },
+            {
+                "pregunta": "Una galaxia es",
+                "opciones": [
+                    "Cualquier grupo físico de estrellas",
+                    "Un grupo independiente de estrellas extensamente separadas de sus vecinas",
+                    "Un grupo de estrellas con un billón de miembros como mínimo",
+                    "Cualquier grupo físico de estrellas con más de un millón de miembros"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave oficial del Test I: cualquier grupo físico de estrellas con más de un millón de miembros. Un cúmulo globular (miles o cientos de miles) no llega; una galaxia sí.",
+                "pista": "La definición operativa del test exige un número mínimo de miembros.",
+                "diagnosticos": [
+                    "Cualquier grupo físico sería también un cúmulo o un sistema estelar múltiple.",
+                    "«Independiente y extensamente separada» es vago y no fija tamaño.",
+                    "Un billón (10^12) es el extremo de las gigantes, no el mínimo.",
+                    "Correcta: más de un millón de estrellas, grupo físico ligado."
+                ]
+            },
+            {
+                "pregunta": "¿Sobre cuántas estrellas componen la Vía Láctea ?",
+                "opciones": [
+                    "Entre 50 y 100.",
+                    "Entre 500 y 1000.",
+                    "Sobre un billón",
+                    "Entre 1,000,000 y 100,000,000."
+                ],
+                "correcta": 3,
+                "explicacion": "Clave oficial del Test I: entre 1.000.000 y 100.000.000. Matiz: las estimas modernas dan del orden de 10^11 estrellas (100.000-400.000 millones); la cifra del test queda registrada como posible errata en Erratas, pero la clave manda en el banco.",
+                "pista": "¿Cuántas estrellas se cuentan hoy en nuestra galaxia? (la clave del test es la doctrina del curso)",
+                "diagnosticos": [
+                    "50-100 estrellas es el número de estrellas visibles a simple vista en un instante.",
+                    "500-1.000 también es solo lo visible a ojo desnudo.",
+                    "Sobre un billón (10^12) es el máximo de las galaxias gigantes, no la Vía Láctea.",
+                    "Es la clave oficial del test (ver posible errata en Erratas)."
+                ]
+            },
+            {
+                "pregunta": "La mayor estructura identificable en el Universo es:",
+                "opciones": [
+                    "Galaxia",
+                    "Estrella",
+                    "Quasar",
+                    "Cúmulo de galaxias"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave oficial del Test I: cúmulo de galaxias. La jerarquía es estrella < galaxia < cúmulo/grupo de galaxias < supercúmulo; el mayor objeto identificable como estructura ligada es el cúmulo de galaxias.",
+                "pista": "Sube de escala: estrella < galaxia < ...",
+                "diagnosticos": [
+                    "Una galaxia es menor que un cúmulo de galaxias.",
+                    "Una estrella es el objeto más pequeño de la lista.",
+                    "Un quásar es un núcleo activo de galaxia, no una estructura mayor.",
+                    "Correcta: el cúmulo de galaxias es la mayor estructura ligada."
+                ]
+            },
+            {
+                "pregunta": "El tamaño medio de una galaxia es",
+                "opciones": [
+                    "100.000 años luz",
+                    "Un billón de años luz",
+                    "Una Unidad Astronómica",
+                    "Un año luz"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: 100.000 años luz. El manual da diámetros de 100 a 100.000 pc (unos 300 a 300.000 años luz); 100.000 al es el orden medio que cita el test.",
+                "pista": "Una galaxia típica mide cientos de miles de años luz de diámetro.",
+                "diagnosticos": [
+                    "Correcto: del orden de 100.000 años luz.",
+                    "Un billón de años luz supera el tamaño del Universo observable.",
+                    "Una UA es la distancia Tierra-Sol, mucho menor.",
+                    "Un año luz es el tamaño de un sistema estelar cercano."
+                ]
+            },
+            {
+                "pregunta": "Hasta bien entrado el siglo XX a todos los objetos difusos observados en el telescopio se les denominaba",
+                "opciones": [
+                    "Nebulosas",
+                    "Galaxias",
+                    "Cúmulos",
+                    "Nebulosas difusas"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: nebulosas. Hasta bien entrado el siglo XX todos los objetos difusos se llamaban nebulosas (de emisión, de reflexión, espirales...), sin saber cuáles estaban fuera de la Vía Láctea.",
+                "pista": "¿Cómo se llamaba genéricamente a los objetos difusos antes de saber que algunos eran galaxias externas?",
+                "diagnosticos": [
+                    "Correcta: nebulosas.",
+                    "Galaxias solo se aplicaba a la Vía Láctea.",
+                    "Cúmulos es otra clase de objeto.",
+                    "«Nebulosas difusas» es redundante; el término era «nebulosa»."
+                ]
+            },
+            {
+                "pregunta": "¿Cuál de los siguientes no es un tipo de galaxia?",
+                "opciones": [
+                    "Nebular",
+                    "Elíptica",
+                    "Espiral",
+                    "Irregular"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: «nebular». Los tipos de Hubble (1930) son elípticas (E0-E7), espirales (S) y espirales barradas (SB), más las irregulares (Irr); «nebular» no es un tipo.",
+                "pista": "La clasificación de Hubble tiene tres familias; ¿cuál de la lista no es una de ellas?",
+                "diagnosticos": [
+                    "«Nebular» no es tipo de galaxia: es la respuesta.",
+                    "Elíptica sí es tipo (E).",
+                    "Espiral sí es tipo (S).",
+                    "Irregular sí es tipo (Irr)."
+                ]
+            },
+            {
+                "pregunta": "Un grupo aislado de billones de estrellas unidas gravitacionalmente es:",
+                "opciones": [
+                    "Una galaxia",
+                    "Un cúmulo de estrellas",
+                    "Una galaxia",
+                    "Un agujero negro"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: una galaxia. Un grupo aislado de billones de estrellas unido por la gravedad es una galaxia (las gigantes llegan a 10^12 estrellas); un cúmulo de estrellas tiene muchas menos y un agujero negro no es un grupo de estrellas.",
+                "pista": "Un billón de estrellas = 10^12: es una galaxia gigante.",
+                "diagnosticos": [
+                    "Correcta: es la definición de galaxia gigante.",
+                    "Un cúmulo de estrellas tiene miles o cientos de miles, no billones.",
+                    "Opción idéntica a la 1 (el test la repite).",
+                    "Un agujero negro no es un grupo de estrellas."
+                ]
+            },
+            {
+                "pregunta": "Las siguientes galaxias Messier están ordenadas de mayor a menor tamaño aparente",
+                "opciones": [
+                    "M 31, M 33, M 51, M 77",
+                    "M 33, M 31, M 77, M 51",
+                    "M 77, M 51, M 33, M 31",
+                    "M 31, M 51, M 77, M 33"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: M 31, M 33, M 51, M 77. Los tamaños aparentes son aproximadamente M 31 (~3°), M 33 (~1°), M 51 (~11') y M 77 (~4'), de mayor a menor.",
+                "pista": "Ordena por tamaño aparente en el cielo: Andrómeda es enorme; M 77 es pequeña.",
+                "diagnosticos": [
+                    "Correcta: M 31 > M 33 > M 51 > M 77 en tamaño aparente.",
+                    "M 33 no es mayor que M 31.",
+                    "Invertida: M 77 es la más pequeña.",
+                    "M 51 no es mayor que M 33."
+                ]
+            },
+            {
+                "pregunta": "la segunda nebulosa espiral descubierta por Lord Rosse con el telescopio Leviathan, fue",
+                "opciones": [
+                    "M 99",
+                    "M 52",
+                    "M 32",
+                    "M 33"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: M 99. Con el Leviatán de Parsonstown (espejo de 184 cm), Lord Rosse resolvió la estructura espiral de M 51 y después describió la espiral de M 99 entre sus 226 objetos NGC.",
+                "pista": "Lord Rosse vio la espiral de M 51 con el Leviatán; la segunda que describió fue...",
+                "diagnosticos": [
+                    "Correcta según el test: M 99.",
+                    "M 52 es un cúmulo abierto, no espiral.",
+                    "M 32 es una elíptica compañera de Andrómeda.",
+                    "M 33 es espiral, pero no fue la segunda de Lord Rosse."
+                ]
+            },
+            {
+                "pregunta": "La denominacion de la galaxia M 51 en el New General Catalogue es",
+                "opciones": [
+                    "NGC 5194",
+                    "NGC 5055",
+                    "NGC 3031",
+                    "NGC 4321"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: NGC 5194. M 51 (la Galaxia del Remolino) es NGC 5194; NGC 5055 es M 63, NGC 3031 es M 81 y NGC 4321 es M 100.",
+                "pista": "El catálogo NGC renumera las galaxias: M 51 es NGC...",
+                "diagnosticos": [
+                    "Correcta: M 51 = NGC 5194.",
+                    "NGC 5055 es M 63 (galaxia del Girasol).",
+                    "NGC 3031 es M 81.",
+                    "NGC 4321 es M 100."
+                ]
+            },
+            {
+                "pregunta": "La denominacion de la galaxia M 100 en el New General Catalogue es",
+                "opciones": [
+                    "NGC 4321",
+                    "NGC 5055",
+                    "NGC 3031",
+                    "M 5194"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: NGC 4321. M 100 = NGC 4321; NGC 5055 es M 63 y NGC 3031 es M 81. «M 5194» no es un NGC.",
+                "pista": "M 100 es una espiral de Virgo; su número NGC es...",
+                "diagnosticos": [
+                    "Correcta: M 100 = NGC 4321.",
+                    "NGC 5055 es M 63.",
+                    "NGC 3031 es M 81.",
+                    "«M 5194» mezcla catálogos: NGC 5194 es M 51."
+                ]
+            },
+            {
+                "pregunta": "De las siguientes galaxias del catálogo Messier, solo una fue descubierta por Charles Messier",
+                "opciones": [
+                    "M 51",
+                    "M 77",
+                    "M 64",
+                    "M 81"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: M 51. Messier descubrió M 51 en 1773; M 81 fue de Bode (1774), M 64 de Pigott (1779) y M 77 de Méchain (1780).",
+                "pista": "Messier descubrió personalmente algunas de su catálogo; de esas cuatro, solo una es suya.",
+                "diagnosticos": [
+                    "Correcta: M 51 fue descubierta por Messier (1773).",
+                    "M 77 fue de Méchain.",
+                    "M 64 (Ojo Negro) fue de Pigott.",
+                    "M 81 fue de Bode."
+                ]
+            },
+            {
+                "pregunta": "De las siguientes galaxias del catálogo Messier, solo una fue descubierta por el astrónomo Pierre Mechain",
+                "opciones": [
+                    "M 77",
+                    "M 51",
+                    "M 64",
+                    "M 81"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: M 77. Pierre Méchain descubrió M 77 en 1780; M 51 fue de Messier, M 64 de Pigott y M 81 de Bode.",
+                "pista": "Méchain fue el colaborador de Messier que descubrió la mayoría del catálogo.",
+                "diagnosticos": [
+                    "Correcta: M 77 fue descubierta por Méchain.",
+                    "M 51 fue de Messier.",
+                    "M 64 fue de Pigott.",
+                    "M 81 fue de Bode."
+                ]
+            },
+            {
+                "pregunta": "La primera galaxia, del catálogo Messier y perteneciente al grupo local, en ser descubierta fue",
+                "opciones": [
+                    "M 83 por Lacaille",
+                    "M 51 por Messier",
+                    "M 83 por Messier",
+                    "M 81 por Lacaille"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: M 83 por Lacaille. Matiz registrado en Erratas: M 83 (NGC 5236) pertenece en realidad al grupo de M 83/Centaurus A, no al Grupo Local; la clave oficial se mantiene.",
+                "pista": "Lacaille observó desde el Cabo de Buena Esperanza en 1752. (La clave manda aunque haya matiz histórico.)",
+                "diagnosticos": [
+                    "Es la clave oficial del test (ver matiz en Erratas).",
+                    "M 51 fue descubierta por Messier, no por Lacaille.",
+                    "Messier no descubrió M 83.",
+                    "M 81 fue de Bode, no de Lacaille."
+                ]
+            },
+            {
+                "pregunta": "La primera galaxia que descubrió Charles Messier y que forma parte de su catálogo, fue",
+                "opciones": [
+                    "M 49",
+                    "M 51",
+                    "M 83",
+                    "M 81"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: M 49. Messier descubrió M 49 (elíptica gigante de Virgo) en 1771, antes que M 51 (1773); M 83 y M 81 no son suyas.",
+                "pista": "La primera galaxia que Messier descubrió y añadió a su catálogo fue una elíptica de Virgo.",
+                "diagnosticos": [
+                    "Correcta: M 49 (1771), elíptica de Virgo.",
+                    "M 51 fue en 1773, después.",
+                    "M 83 fue de Lacaille.",
+                    "M 81 fue de Bode."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La radiación de fondo de microondas se ha podido observar con un telescopio espacial que ha obtenido, de esta manera, un mapa del Universo primitivo",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. Satélites como COBE (1989), WMAP (2001) y Planck (2009) han obtenido mapas del fondo cósmico de microondas, la imagen del Universo primitivo.",
+                "pista": "COBE, WMAP y Planck son telescopios espaciales que mapearon el fondo de microondas.",
+                "diagnosticos": [
+                    "Verdadera: COBE/WMAP/Planck mapearon el CMB desde el espacio.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El primer astrónomo que midió el desplazamiento de los espectros de las galaxias fue Edwin Hubble",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. Los primeros corrimientos al rojo de nebulosas espirales los midió Vesto Slipher (1912-1917); Hubble usó después esos datos junto con sus distancias para formular su ley.",
+                "pista": "¿Quién midió primero los corrimientos espectrales de las galaxias? No fue Hubble.",
+                "diagnosticos": [
+                    "Falsa: fue Slipher, no Hubble.",
+                    "Verdadera no: Hubble midió distancias, no primero los corrimientos."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Las mediciones actuales indican que el Universo dejará de expandirse en pocos miles de años",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. Las mediciones actuales (supernovas lejanas) indican que la expansión se acelera por la energía oscura; no hay indicios de que vaya a detenerse en pocos miles de años.",
+                "pista": "La expansión se acelera (energía oscura); no se detendrá en miles de años.",
+                "diagnosticos": [
+                    "Falsa: la expansión continúa y se acelera.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El primer telescopio espacial que midió la radiación de fondo de microondas fue el MWAP",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. El primer satélite que midió el fondo de microondas fue COBE (1989), lanzado por la NASA; «MWAP» no existe (WMAP fue el segundo, en 2001).",
+                "pista": "El nombre está mal escrito a propósito: el primer satélite fue COBE, no «MWAP».",
+                "diagnosticos": [
+                    "Falsa: fue COBE (1989), no «MWAP».",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El Universo es aproximadamente tres veces más antiguo que el Sistema Solar",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. 13.800/4.500 ≈ 3: el Universo es aproximadamente tres veces más antiguo que el Sistema Solar.",
+                "pista": "13.800 millones de años del Universo frente a 4.500 del Sistema Solar: ¿cuántas veces?",
+                "diagnosticos": [
+                    "Verdadera: 13.800 Ma / 4.500 Ma ≈ 3.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El primer valor de la constante de Hubble, medida por él mismo, resultó excesiva y por tanto el Universo era demasiado joven",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. El primer valor de Hubble (1929) era unas 500 km/s/Mpc, unas 7 veces el actual; al ser H0 mayor, la edad 1/H0 salía demasiado pequeña («universo demasiado joven»).",
+                "pista": "Hubble sobrestimó H0 (unos 500 km/s/Mpc), lo que acortaba la edad calculada.",
+                "diagnosticos": [
+                    "Verdadera: H0 inicial alto → edad 1/H0 baja.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El desplazamiento al rojo de las lineas espectrales de las galaxias será mayor si las galaxias están más cercanas",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. El corrimiento al rojo crece con la distancia (ley de Hubble v = H0·d), así que será mayor cuanto más lejana esté la galaxia, no cuanto más cercana.",
+                "pista": "La ley de Hubble: cuanto más lejos, mayor corrimiento al rojo.",
+                "diagnosticos": [
+                    "Falsa: a más distancia, más rojo.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La idea de agujero negro fue introducida por Albert Einstein como consecuencia de la Teoría de la Relatividad General",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. La primera solución exacta con agujero negro fue la de Karl Schwarzschild (1916) a las ecuaciones de Einstein; Einstein no introdujo la idea.",
+                "pista": "Los agujeros negros como solución de las ecuaciones fueron de Schwarzschild, no de Einstein.",
+                "diagnosticos": [
+                    "Falsa: fue Schwarzschild (1916).",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Solo a partir de los 300.000 años de su formación el Universo comenzó a ser transparente",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. Hasta unos 300.000 años después del Big Bang el Universo era un plasma opaco; al enfriarse y combinarse protones y electrones, se hizo transparente (recombinación) y surgió el fondo de microondas.",
+                "pista": "Antes de la recombinación (300.000 años) los fotones no podían viajar libremente.",
+                "diagnosticos": [
+                    "Verdadera: a los ~300.000 años el Universo se volvió transparente.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Edwin Hubble fue el científico que más contribuyó a la difusión mundial de la figura de Albert Einstein",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. La fama mundial de Einstein vino de la confirmación de la relatividad general en el eclipse de 1919 (Eddington) y la prensa de la época, no de Hubble.",
+                "pista": "¿Quién dio fama mundial a Einstein? Fueron las observaciones del eclipse de 1919 y la prensa.",
+                "diagnosticos": [
+                    "Falsa: la difusión mundial fue tras el eclipse de 1919.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Especulamos acerca de la existencia de la energía oscura debido a la aceleración en la expansión del Universo.",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. La observación de que la expansión se acelera (supernovas tipo Ia lejanas, 1998) lleva a postular la energía oscura.",
+                "pista": "La aceleración de la expansión (supernovas 1998) es la evidencia de la energía oscura.",
+                "diagnosticos": [
+                    "Verdadera: la aceleración apunta a la energía oscura.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La primera de las dos teorías de la relatividad de Albert Einstein fue la teoría general de la Relatividad publicada en 1905",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. En 1905 Einstein publicó la relatividad especial; la general llegó en 1915 (publicada definitivamente en 1916).",
+                "pista": "1905 fue la relatividad especial; la general es de 1915-1916.",
+                "diagnosticos": [
+                    "Falsa: en 1905 fue la especial.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El modelo estacionario del Universo se conoce como modelo estándar",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. El modelo estándar es el del Big Bang (Gamow); el modelo estacionario fue el rival de Hoyle, Bondi y Gold.",
+                "pista": "El modelo estacionario fue el de Hoyle; el estándar es el del Big Bang.",
+                "diagnosticos": [
+                    "Falsa: el estacionario no es el estándar.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El tiempo, el espacio y todo el Universo se formaron en el instante inicial del Big Bang",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. En el modelo estándar del Big Bang, el tiempo, el espacio y toda la materia y energía del Universo se originan en el instante inicial.",
+                "pista": "En la cosmología estándar, espacio, tiempo y materia surgieron en el instante inicial.",
+                "diagnosticos": [
+                    "Verdadera: todo surgió en el Big Bang.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Las dos teorías sobre la constitución del Universo, estándar y estado estacionario, rivalizaron hasta que se descubrió la radiación de fondo de microondas",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. El modelo estándar (Big Bang) y el estacionario rivalizaron hasta el descubrimiento de la radiación de fondo de microondas (Penzias y Wilson, 1964), que el estacionario no predecía.",
+                "pista": "El fondo de microondas (1964) decidió la polémica a favor del Big Bang.",
+                "diagnosticos": [
+                    "Verdadera: el CMB decidió a favor del Big Bang.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La radiación de fondo de microondas se descubrió mucho antes de hacerlo Penzias y Wilson, pero el descubrimiento pasó inadvertido porque no se supo interpretar",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. Antes de Penzias y Wilson (1964) hubo detecciones del fondo (p. ej. mediciones de McKellar 1941 o el propio equipo de Bell en años previos) que pasaron inadvertidas al no interpretarse como cosmológicas.",
+                "pista": "Otros (como Lemaître o más tarde) ya habían detectado un exceso de radio antes de 1964.",
+                "diagnosticos": [
+                    "Verdadera: hubo detecciones previas sin interpretar.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Einstein se arrepintió posteriormente de haber añadido el término de la constante cosmológica a las ecuaciones de la relatividad general",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. Einstein añadió la constante cosmológica Λ en 1917 para permitir un Universo estático; cuando Hubble demostró la expansión, se arrepintió de haberla introducido (aunque hoy la energía oscura la rescata).",
+                "pista": "Einstein llamó a la constante cosmológica su «mayor error» al saberse la expansión.",
+                "diagnosticos": [
+                    "Verdadera: se arrepintió de la constante cosmológica.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La relatividad general abrió las puertas al entendimiento de la fuente de energía de las estrellas",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. La fuente de energía de las estrellas se explicó con las reacciones nucleares de fusión (Hans Bethe, años 1930), no con la relatividad general.",
+                "pista": "La fuente de energía de las estrellas se entendió con la física nuclear (Bethe), no con la RG.",
+                "diagnosticos": [
+                    "Falsa: fue la fusión nuclear (Bethe).",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "la distribución de los cúmulos globulares entre las constelaciones es perfectamente simértrica vista desde la Tierra",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. La distribución de los cúmulos globulares NO es simétrica vista desde la Tierra: está desplazada hacia Sagitario, lo que llevó a Shapley a concluir que el Sol no está en el centro de la Vía Láctea.",
+                "pista": "Shapley usó los cúmulos globulares: su distribución es asimétrica respecto al Sol.",
+                "diagnosticos": [
+                    "Falsa: es asimétrica (centrada lejos del Sol).",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La distancia a la Galaxia de Andrómeda es de 2.300 millones de años luz",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. Matiz: la cifra está mal escrita; Andrómeda está a unos 2,3 millones de años luz (hoy ~2,5 Mly), no a 2.300 millones. La errata de contenido queda registrada en la pestaña Erratas y aquí.",
+                "pista": "La clave oficial es Verdadero, pero fíjate en la cifra: ¿millones o miles de millones?",
+                "diagnosticos": [
+                    "Clave oficial: Verdadero (con la errata de la cifra registrada en Erratas).",
+                    "Falsa no es la clave del test."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Se han descubierto dos galaxias enanas que son las más próximas a la Vía Láctea",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. Se han descubierto galaxias enanas (p. ej. las de Can Mayor y Sagitario) que son las más próximas a la Vía Láctea, más que las Nubes de Magallanes.",
+                "pista": "Hoy se conocen galaxias enanas muy cercanas, más próximas que las Nubes de Magallanes.",
+                "diagnosticos": [
+                    "Verdadera: hay dos enanas muy próximas descubiertas.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La constelación que alberga el mayor número de galaxias Messier es Sagitario",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. La constelación con más galaxias del catálogo Messier es Virgo (cúmulo de Virgo); Sagitario alberga muchos objetos Messier pero son nebulosas y cúmulos, no galaxias.",
+                "pista": "¿Qué constelación acumula más objetos Messier? No es Sagitario (nebulosas y cúmulos), es Virgo.",
+                "diagnosticos": [
+                    "Falsa: la de más galaxias Messier es Virgo.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Las galaxias elípticas carecen de grandes nubes de gas y polvo y están compuestas fundamentalmente por estrellas jovenes",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. Las galaxias elípticas (E0-E7) carecen de gas y polvo, pero están formadas por estrellas VIEJAS (amarillas y rojas), no jóvenes.",
+                "pista": "Las elípticas son de población vieja (amarillas/rojas), no jóvenes.",
+                "diagnosticos": [
+                    "Falsa: son de estrellas viejas.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Las dos galaxías M 81 y M 82 de la Osa Mayor forman parte del Grupo Local",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. M 81 y M 82 forman el grupo de M 81, separado del Grupo Local; no son miembros del Grupo Local.",
+                "pista": "M 81 y M 82 están en la Osa Mayor, pero pertenecen a su propio grupo, no al Local.",
+                "diagnosticos": [
+                    "Falsa: son del grupo de M 81, no del Local.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La galaxia más próxima a la Vía Láctea es la Galaxia de Andrómeda",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. La galaxia más próxima a la Vía Láctea no es Andrómeda: lo son galaxias enanas como la de Can Mayor o la de Sagitario (y, en la doctrina clásica, las Nubes de Magallanes).",
+                "pista": "Hay galaxias enanas más próximas que Andrómeda.",
+                "diagnosticos": [
+                    "Falsa: hay enanas más próximas.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El objeto más lejano que podemos ver sin ayuda de ningún instrumento óptico es la galaxia de Andrómeda",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. La galaxia de Andrómeda (a ~2,5 millones de años luz) es el objeto más lejano visible a simple vista, en una noche oscura.",
+                "pista": "¿Hasta dónde llega la vista humana sin instrumentos? Unos 2,5 millones de años luz.",
+                "diagnosticos": [
+                    "Verdadera: Andrómeda es el objeto más lejano visible a ojo desnudo.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El cúmulo galáctico de Virgo está formado por unas 2.500 galaxias, entre las que destaca por su forma la \"Galaxia del Sombrero\"",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. El cúmulo de Virgo reúne unas 2.500 galaxias; entre ellas destaca M 104, la Galaxia del Sombrero, por su forma.",
+                "pista": "El cúmulo de Virgo tiene miles de galaxias y alberga la galaxia del Sombrero (M 104).",
+                "diagnosticos": [
+                    "Verdadera: Virgo tiene ~2.500 galaxias y alberga a M 104.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La pequeña Nube de Magallanes es la galaxia más cercana al Vía Láctea",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. La Pequeña Nube de Magallanes no es la galaxia más cercana: lo son las enanas de Can Mayor y Sagitario (en la doctrina antigua se decía la Gran Nube).",
+                "pista": "La Pequeña Nube de Magallanes es cercana, pero hoy se conocen enanas aún más próximas.",
+                "diagnosticos": [
+                    "Falsa: hay enanas más próximas que la Pequeña Nube.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Las dos galaxias más grandes del Grupo Local de galaxias son la Vía Láctea y la galaxia de Andrómeda",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. Las dos galaxias más grandes del Grupo Local son la Vía Láctea y Andrómeda (M 31); el resto son enanas.",
+                "pista": "En el Grupo Local destacan dos espirales grandes: la nuestra y Andrómeda.",
+                "diagnosticos": [
+                    "Verdadera: Vía Láctea y Andrómeda dominan el Grupo Local.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "la Vía Láctea es una galaxia espiral",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. La Vía Láctea es una galaxia espiral (el modelo moderno la describe como espiral barrada SBbc).",
+                "pista": "Nuestra galaxia tiene brazos espirales: es una espiral (hoy se describe como barrada).",
+                "diagnosticos": [
+                    "Verdadera: la Vía Láctea es espiral.",
+                    "Falsa."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "la Vía Láctea y Andrómeda colisionarán irremediablemente dentro de 1.000 millones de años.",
+                "correcta": 1,
+                "explicacion": "Clave oficial del Test I: Falso. La Vía Láctea y Andrómeda colisionarán, pero dentro de unos 4.500 millones de años, no de 1.000 millones.",
+                "pista": "La colisión con Andrómeda ocurrirá, pero no tan pronto: piensa en miles de millones de años.",
+                "diagnosticos": [
+                    "Falsa: la colisión es en ~4.500 millones de años.",
+                    "Verdadera no."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "No hay ninguna galaxia Messier en la constelación de Orión",
+                "correcta": 0,
+                "explicacion": "Clave oficial del Test I: Verdadero. Los objetos Messier de Orión son nebulosas (M 42, M 43) y cúmulos abiertos, pero ninguna galaxia del catálogo.",
+                "pista": "Orión tiene nebulosas (M 42, M 43...) pero ¿alguna galaxia Messier?",
+                "diagnosticos": [
+                    "Verdadera: en Orión no hay galaxia Messier.",
+                    "Falsa."
+                ]
+            }
+        ],
+        "profesor-2": [
+            {
+                "pregunta": "¿Cuál es la distancia del Sol al centro de la Vía Láctea?",
+                "opciones": [
+                    "270.000 años-luz.",
+                    "270 años-luz.",
+                    "2.700 años-luz.",
+                    "27.000 años-luz."
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: 27.000 años-luz. Coincide con la clave oficial del Test I y con la doctrina del curso (unos 8 kpc).",
+                "pista": "La misma cifra estándar del Test I: el Sol está a unos 27.000 años luz del centro.",
+            },
+            {
+                "pregunta": "De la teoría de la relatividad general se deriva la existencia de",
+                "opciones": [
+                    "Lentes gravitacionales",
+                    "Agujeros negros",
+                    "Ondas gravitacionales",
+                    "Todas las afirmaciones son ciertas"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: todas las afirmaciones son ciertas. De las ecuaciones de la relatividad general se derivan las lentes gravitacionales, los agujeros negros (solución de Schwarzschild) y las ondas gravitacionales (detectadas en 2015).",
+                "pista": "La relatividad general predice los tres fenómenos; piensa en lentes, agujeros y ondas.",
+            },
+            {
+                "pregunta": "Antes de que se consiguieran pruebas observacionales de la expansión del Universo, Albert Einstein ya había llegado teóricamente a esa conclusión como consecuencia de",
+                "opciones": [
+                    "La teoría de la relatividad general",
+                    "La teoría de la relatividad especial",
+                    "La aplicación de la constante cosmológica",
+                    "La aplicación del efecto fotoeléctrico"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: la teoría de la relatividad general. Las ecuaciones de campo de Einstein (1915-1916) admiten universos en expansión; de hecho Einstein añadió después la constante cosmológica para forzar uno estático.",
+                "pista": "Einstein aplicó la relatividad general al cosmos en 1917; las ecuaciones admiten soluciones en expansión.",
+            },
+            {
+                "pregunta": "Las galaxias enanas tienen por término medio",
+                "opciones": [
+                    "5000 millones de estrellas",
+                    "500 millones de estrellas",
+                    "50 millones de estrellas",
+                    "5 millones de estrellas"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: 5.000 millones de estrellas, igual que la clave oficial del Test I para la misma pregunta (el matiz sobre las 10^7 del manual está en Erratas).",
+                "pista": "Es la misma pregunta que en el Test I, con la clave oficial ya conocida.",
+            },
+            {
+                "tipo": "multiple",
+                "pregunta": "Relaciona estos hechos y fechas sobre la teoría de la Relatividad",
+                "opciones": [
+                    "Eddington confirmó con el eclipse solar de 1919 la desviación de la luz predicha por la relatividad general",
+                    "La relatividad especial de 1905 estableció que el espacio y el tiempo son relativos",
+                    "La relatividad general, que predice la curvatura del espacio-tiempo, se publicó en 1916",
+                    "El eclipse que confirmó la lente gravitacional fue en 2004"
+                ],
+                "correctas": [
+                    0,
+                    1,
+                    2
+                ],
+                "explicacion": "Clave deducida y corroborada: Eddington usó el eclipse de 1919, la relatividad especial es de 1905 y la general de 1916. La falsa es la del eclipse de 2004: el de Eddington fue en 1919.",
+                "pista": "Tres de las cuatro afirmaciones son ciertas; solo una fecha está cambiada.",
+                "diagnosticos": [
+                    "Correcta: eclipse de Eddington, 29 de mayo de 1919.",
+                    "Correcta: relatividad especial, 1905.",
+                    "Correcta: relatividad general, 1916.",
+                    "Falsa: no hubo eclipse de Eddington en 2004."
+                ]
+            },
+            {
+                "pregunta": "La galaxia de Andrómeda, de forma distinta a la mayoría de las galaxias lejanas, presenta en la luz de su espectro un desplazamiento al color",
+                "opciones": [
+                    "Azul",
+                    "Rojo",
+                    "Verde",
+                    "Amarillo"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: azul. Andrómeda se aproxima a la Vía Láctea (unos 300 km/s), así que su espectro presenta desplazamiento al azul, a diferencia de la mayoría de galaxias lejanas, que se alejan (desplazamiento al rojo).",
+                "pista": "Andrómeda es de las pocas galaxias grandes que se acerca a nosotros.",
+            },
+            {
+                "pregunta": "Los astrónomos han encontrado el fondo de radiación de microondas. ¿Cuál es la naturaleza de esta radiación?",
+                "opciones": [
+                    "Es una débil y uniforme señal de radio",
+                    "Es una brillante y uniforme emisión de rayos X",
+                    "Es una débil y uniforme emisión de rayos X",
+                    "Es una débil e irregular emisión en longitudes de onda visibles"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: una débil y uniforme señal de radio. El fondo de microondas (2,7 K) es radiación electromagnética en la banda de microondas/radio, uniforme en todo el cielo.",
+                "pista": "El fondo cósmico es una radiación remanente del Big Bang, muy débil y uniforme.",
+            },
+            {
+                "pregunta": "Hasta bien entrado el siglo XX a todos los objetos difusos observados en el telescopio se les denominaba",
+                "opciones": [
+                    "Nebulosas",
+                    "Galaxias",
+                    "Cúmulos",
+                    "Nebulosas difusas"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: nebulosas. Hasta bien entrado el siglo XX todos los objetos difusos del telescopio se denominaban nebulosas.",
+                "pista": "Mismo término que en el Test I: antes se llamaba «nebulosa» a todo objeto difuso.",
+            },
+            {
+                "pregunta": "¿Sobre cuántas estrellas componen la Vía Láctea ?",
+                "opciones": [
+                    "Entre 50 y 100.",
+                    "Entre 500 y 1000.",
+                    "Sobre un billón",
+                    "Entre 1,000,000 y 100,000,000."
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: entre 1.000.000 y 100.000.000, igual que la clave oficial del Test I (con el matiz moderno de ~10^11 registrado en Erratas).",
+                "pista": "La doctrina del curso (Test I) da el rango 1.000.000-100.000.000.",
+            },
+            {
+                "pregunta": "Nuestra galaxia, la Vía Láctea",
+                "opciones": [
+                    "Forma parte de un grupo de Galaxias llamado grupo Local",
+                    "Está aislada en el Universo",
+                    "Forma parte de un grupo de Galaxias llamado grupo de Coma",
+                    "Forma parte de un grupo de Galaxias llamado grupo de Virgo"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: grupo Local. La Vía Láctea, Andrómeda (M 31), M 33 y las Nubes de Magallanes forman el Grupo Local.",
+                "pista": "Nuestra galaxia pertenece al grupo que también forman Andrómeda y las Nubes de Magallanes.",
+            },
+            {
+                "pregunta": "Cuando los astrónomos miran a las galaxias lejanas, ¿que tipo de movimiento ven?",
+                "opciones": [
+                    "Las galaxias se están moviendo rápidamente alejandose de nosotros",
+                    "Las galaxias rotando rápidamente",
+                    "Las galaxias se están moviendo rápidamente hacia nosotros",
+                    "Las galaxias están cayendo hacia el centro desde partes opuestas del universo"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: se mueven rápidamente alejándose de nosotros. Es la expansión del Universo: cuanto más lejos, más deprisa se alejan.",
+                "pista": "Mira las galaxias lejanas: ¿se acercan o se alejan?",
+            },
+            {
+                "pregunta": "Sucesos celestes ya pasados pueden ser estudiados",
+                "opciones": [
+                    "Cuando se observan objetos distantes",
+                    "Solamente a traves de registros geológicos en la Tierra",
+                    "Solamente si la hipotética máquina del tiempo se descubriera",
+                    "Nunca"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: cuando se observan objetos distantes. Al mirar objetos lejanos vemos la luz que emitieron hace tiempo: estudiamos sucesos ya pasados.",
+                "pista": "La luz de los objetos distantes tarda años en llegar: mirar lejos es mirar al pasado.",
+            },
+            {
+                "pregunta": "La mayor estructura identificable en el Universo es:",
+                "opciones": [
+                    "Galaxia",
+                    "Estrella",
+                    "Quasar",
+                    "Cúmulo de galaxias"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: cúmulo de galaxias, la mayor estructura identificable ligada gravitacionalmente.",
+                "pista": "Jerarquía: estrella < galaxia < cúmulo de galaxias.",
+            },
+            {
+                "pregunta": "¿Cuál de los siguientes no es un tipo de galaxia?",
+                "opciones": [
+                    "Nebular",
+                    "Elíptica",
+                    "Espiral",
+                    "Irregular"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: nebular. La clasificación de Hubble (1930) no incluye el tipo «nebular».",
+                "pista": "Los tipos de Hubble son E, S, SB e Irr; «nebular» no está.",
+            },
+            {
+                "tipo": "multiple",
+                "pregunta": "Relaciona estas constelaciones y objetos:",
+                "opciones": [
+                    "M 81 está en la constelación de la Osa Mayor",
+                    "El cúmulo de galaxias de Coma está en Coma Berenices",
+                    "Las Pléyades (M 45) son un cúmulo estelar abierto en Tauro",
+                    "M 13 es un cúmulo estelar cerrado en Tauro"
+                ],
+                "correctas": [
+                    0,
+                    1,
+                    2
+                ],
+                "explicacion": "Clave deducida y corroborada: M 81 en la Osa Mayor, el cúmulo de Coma en Coma Berenices y las Pléyades (cúmulo abierto) en Tauro son correctas. Falsa: M 13 es un cúmulo cerrado, pero está en Hércules, no en Tauro.",
+                "pista": "M 81 está en la Osa Mayor; el cúmulo de Coma en Coma Berenices; las Pléyades en Tauro; el cúmulo cerrado famoso es M 13... ¿en qué constelación?",
+                "diagnosticos": [
+                    "Correcta: M 81 (Osa Mayor).",
+                    "Correcta: cúmulo de Coma en Coma Berenices.",
+                    "Correcta: Pléyades, cúmulo abierto en Tauro.",
+                    "Falsa: M 13 está en Hércules, no en Tauro."
+                ]
+            },
+            {
+                "pregunta": "¿Como detectan los astrónomos el movimiento de las galaxias?",
+                "opciones": [
+                    "Por el desplazamiento de las lineas en los espectros galácticos",
+                    "Por el desvanecimiento regular de la luz de las galaxias",
+                    "Por la desaparición de las más distantes, una a una",
+                    "Por la aparición repentina de nuevas galaxias donde antes no se veian"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: por el desplazamiento de las líneas en los espectros galácticos (corrimiento al rojo o al azul).",
+                "pista": "El movimiento de las galaxias se mide por efecto Doppler en sus espectros.",
+            },
+            {
+                "pregunta": "La prueba observacional decisiva para que Hubble afirmara que el Universo se expande fue",
+                "opciones": [
+                    "El desplazamiento al rojo de los espectros galácticos",
+                    "El descubrimiento de cefeidas en galaxias",
+                    "El desplazamiento al azul de los espectros galácticos",
+                    "La aparición de cúmulos galácticos"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: el desplazamiento al rojo de los espectros galácticos, proporcional a la distancia (ley de Hubble, 1929).",
+                "pista": "Hubble relacionó distancias con corrimientos al rojo de las galaxias.",
+            },
+            {
+                "pregunta": "¿Cuál es el significado del desplazamiento al rojo?",
+                "opciones": [
+                    "Las lineas del espectro de las galaxias estan desplazadas a longitudes de onda más largas",
+                    "Las galaxias estan creciendo más rojas que como las vemos",
+                    "Las galaxias están enfriandose",
+                    "Ninguna de las afirmaciones es correcta"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: las líneas del espectro se desplazan a longitudes de onda más largas (hacia el rojo), por el efecto Doppler de recesión.",
+                "pista": "«Al rojo» significa hacia longitudes de onda mayores.",
+            },
+            {
+                "pregunta": "La edad del Universo se estima en",
+                "opciones": [
+                    "Sobre 13.500 millones de años",
+                    "10.000 millones de años",
+                    "4.500 millones de años",
+                    "Más de 14.000 millones de años"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: sobre 13.500 millones de años (hoy ~13.800 Ma); «más de 14.000 millones» queda descartada.",
+                "pista": "La edad aceptada está entre 13.000 y 14.000 millones de años.",
+            },
+            {
+                "pregunta": "la mejor frase que describe el Universo es",
+                "opciones": [
+                    "Fundamentalmente espacio vacio con agrupaciones dispersas de materia",
+                    "Muy iluminado por las estrellas",
+                    "Lleno con diferentes clases de objetos que están fuera de nuestra comprensión",
+                    "Lleno con estrellas moviéndose aleatoriamente sin un diseño aparente"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: es fundamentalmente espacio vacío con agrupaciones dispersas de materia (galaxias y cúmulos).",
+                "pista": "El Universo no está lleno de estrellas ni iluminado: predomina el vacío.",
+            },
+            {
+                "pregunta": "Aproximadamente a 1 año luz del sol",
+                "opciones": [
+                    "Está el espacio completamente vacio",
+                    "Estan los cometas troyanos",
+                    "Estan los puntos lagrangianos",
+                    "Está la nube de Oort"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: la nube de Oort, a aproximadamente 1 año luz del Sol; los cometas troyanos y los puntos de Lagrange están mucho más cerca.",
+                "pista": "A unos 50.000-100.000 UA (aprox. 1 año luz) está el enjambre de cometas.",
+            },
+            {
+                "pregunta": "Una galaxia es",
+                "opciones": [
+                    "Cualquier grupo físico de estrellas",
+                    "Un grupo independiente de estrellas extensamente separadas de sus vecinas",
+                    "Un grupo de estrellas con un billón de miembros como mínimo",
+                    "Cualquier grupo físico de estrellas con más de un millón de miembros"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: cualquier grupo físico de estrellas con más de un millón de miembros (coherente con la clave oficial del Test I). Un cúmulo estelar no llega a esa cifra.",
+                "pista": "Definición operativa: grupo físico independiente con más de un millón de estrellas.",
+            },
+            {
+                "tipo": "multiple",
+                "pregunta": "Relaciona estos personajes y el descubrimiento correspondiente:",
+                "opciones": [
+                    "Penzias y Wilson descubrieron la radiación de fondo de microondas en 1964",
+                    "Henrietta Leavitt descubrió la relación periodo-luminosidad de las cefeidas",
+                    "Edwin Hubble estableció la clasificación de las galaxias (E, S, SB, Irr)",
+                    "William Herschel descubrió la radiación de fondo de microondas"
+                ],
+                "correctas": [
+                    0,
+                    1,
+                    2
+                ],
+                "explicacion": "Clave deducida y corroborada: Penzias y Wilson (CMB, 1964), Leavitt (relación periodo-luminosidad de cefeidas, 1912) y Hubble (clasificación de galaxias, 1930) son correctas. Falsa: Herschel descubrió la radiación infrarroja solar en 1800, no el fondo de microondas.",
+                "pista": "Herschel descubrió otra radiación en 1800: la infrarroja, no la de fondo.",
+                "diagnosticos": [
+                    "Correcta: Penzias y Wilson, 1964.",
+                    "Correcta: Leavitt, 1912, Nube Menor de Magallanes.",
+                    "Correcta: clasificación de Hubble, 1930.",
+                    "Falsa: Herschel descubrió el infrarrojo (1800)."
+                ]
+            },
+            {
+                "pregunta": "El número de galaxias en el Universo observables es",
+                "opciones": [
+                    "Unos pocos centenares",
+                    "Miles.",
+                    "Millones",
+                    "Mayor que el número de estrellas en nuestra galaxia"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: mayor que el número de estrellas en nuestra galaxia (del orden de 10^11 galaxias observables).",
+                "pista": "Más galaxias observables que estrellas en nuestra galaxia.",
+            },
+            {
+                "pregunta": "El valor aproximado de la constante de Hubble, medida en Km/s y Megaparsec, es",
+                "opciones": [
+                    "75",
+                    "100",
+                    "25",
+                    "1000"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: 75 km/s/Mpc (el valor moderno está en torno a 70-75; Hubble dio primero unos 500).",
+                "pista": "El valor aceptado está entre 50 y 100 km/s/Mpc; el primer valor de Hubble era mucho mayor.",
+            },
+            {
+                "pregunta": "Un grupo aislado de billones de estrellas unidas gravitacionalmente es:",
+                "opciones": [
+                    "Una galaxia",
+                    "Un cúmulo de estrellas",
+                    "Una galaxia",
+                    "Un agujero negro"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: una galaxia (las opciones 1 y 3 del original dicen lo mismo; en el banco queda la primera). Un grupo de billones de estrellas ligado por la gravedad es una galaxia.",
+                "pista": "Un billón de estrellas = galaxia gigante; la opción está repetida en el test original.",
+            },
+            {
+                "tipo": "multiple",
+                "pregunta": "Relaciona estos personajes y el descubrimiento correspondiente:",
+                "opciones": [
+                    "Hubble demostró que Andrómeda es una galaxia externa y que el Universo se expande",
+                    "Einstein predijo con la relatividad general la curvatura del espacio",
+                    "Fred Hoyle fue el principal defensor del modelo estacionario",
+                    "George Gamow propuso el modelo estacionario"
+                ],
+                "correctas": [
+                    0,
+                    1,
+                    2
+                ],
+                "explicacion": "Clave deducida y corroborada: Hubble (Andrómeda galaxia externa, 1923; ley de expansión, 1929), Einstein (curvatura del espacio en la relatividad general) y Hoyle (modelo estacionario) son correctas. Falsa: Gamow propuso el modelo estándar (Big Bang), no el estacionario.",
+                "pista": "Gamow es el padre del Big Bang; el estacionario fue de Hoyle.",
+                "diagnosticos": [
+                    "Correcta: Hubble, 1923 y 1929.",
+                    "Correcta: Einstein, relatividad general.",
+                    "Correcta: Hoyle, modelo estacionario.",
+                    "Falsa: Gamow fue del Big Bang."
+                ]
+            },
+            {
+                "pregunta": "Una de las siguiente galaxias no es una galaxia espiral",
+                "opciones": [
+                    "M 82",
+                    "M 31",
+                    "M 33",
+                    "M 101"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: M 82 (irregular/starburst); M 31, M 33 y M 101 son espirales.",
+                "pista": "De M 31, M 33 y M 101, la que no es espiral es M 82.",
+            },
+            {
+                "pregunta": "La primera «nebulosa» que dejó de serlo para convertirse en una galaxia exterior a la Vía Láctea fue",
+                "opciones": [
+                    "Andrómeda",
+                    "M 51",
+                    "M 81",
+                    "Galaxia Remolino"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: Andrómeda, la primera «nebulosa» que Hubble demostró con cefeidas que era una galaxia exterior a la Vía Láctea.",
+                "pista": "La primera nebulosa demostrada galaxia externa fue Andrómeda (Hubble, 1923).",
+            },
+            {
+                "pregunta": "Hasta el comienzo del siglo XX la palabra galaxia representaba",
+                "opciones": [
+                    "Todo lo que se podia observar en el Universo",
+                    "Un conglomerado de estrellas unidas gravitacionalmente",
+                    "Los objetos más brillantes visibles por telescopio",
+                    "Todas las afirmaciones son ciertas"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: todo lo que se podía observar en el Universo; la palabra se reservaba para la Vía Láctea en su conjunto.",
+                "pista": "Antes del siglo XX, «galaxia» significaba todo el Universo observable.",
+            },
+            {
+                "tipo": "multiple",
+                "pregunta": "Relaciona estos personajes y fechas:",
+                "opciones": [
+                    "La relatividad general es de 1916 y la relatividad especial de 1905",
+                    "El modelo estándar (Big Bang) se formuló en 1948 (Gamow)",
+                    "El primer púlsar se descubrió en 1967 (Bell y Hewish)",
+                    "La ley de Hubble se publicó en 1905"
+                ],
+                "correctas": [
+                    0,
+                    1,
+                    2
+                ],
+                "explicacion": "Clave deducida y corroborada: relatividades 1916/1905, modelo estándar 1948 (Gamow) y primer púlsar 1967 son correctas. Falsa: la ley de Hubble es de 1929.",
+                "pista": "La ley de Hubble es de 1929, no de 1905.",
+                "diagnosticos": [
+                    "Correcta: 1916 (general) y 1905 (especial).",
+                    "Correcta: 1948, Gamow.",
+                    "Correcta: 1967, púlsar de Bell y Hewish.",
+                    "Falsa: ley de Hubble, 1929."
+                ]
+            },
+            {
+                "pregunta": "Casi el 90% de las galaxias está formado por",
+                "opciones": [
+                    "Materia oscura",
+                    "Nebulosas",
+                    "Cúmulos estelares",
+                    "Estrellas individuales"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: materia oscura (unos 90% de la masa de una galaxia según el manual).",
+                "pista": "El manual cifra en ~90% la materia oscura de las galaxias.",
+            },
+            {
+                "pregunta": "La radiación de fondo de microondas se denomina asi",
+                "opciones": [
+                    "Porque son fotones del estado inicial del universo",
+                    "Es una radiación de muy pequeña longitud de onda",
+                    "Porque solo puede ser detectada desde el espacio exterior",
+                    "Porque es una radiación muy energética ya que se formó en los instantes iniciales del universo"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: porque son fotones del estado inicial del Universo, liberados en la recombinación (hace unos 380.000 años).",
+                "pista": "Se llama «de fondo» porque es el remanente del estado inicial del Universo.",
+            },
+            {
+                "tipo": "multiple",
+                "pregunta": "Relaciona estos hechos y fechas sobre la radiación de fondo de microondas:",
+                "opciones": [
+                    "Penzias y Wilson detectaron el fondo de microondas en los Laboratorios Bell en 1964",
+                    "El satélite COBE se lanzó en 1989 para medir el fondo cósmico",
+                    "WMAP (2001) y Planck (2009) refinaron el mapa del fondo de microondas",
+                    "El fondo de microondas se descubrió por primera vez en 2009 con Planck"
+                ],
+                "correctas": [
+                    0,
+                    1,
+                    2
+                ],
+                "explicacion": "Clave deducida y corroborada: Bell 1964 (descubrimiento), COBE 1989, WMAP 2001 y Planck 2009 son correctas. Falsa: el fondo no se descubrió en 2009; ya se conocía desde 1964.",
+                "pista": "El descubrimiento fue en 1964, mucho antes de Planck.",
+                "diagnosticos": [
+                    "Correcta: 1964, Laboratorios Bell.",
+                    "Correcta: COBE, 1989.",
+                    "Correcta: WMAP 2001 y Planck 2009.",
+                    "Falsa: ya se sabía desde 1964."
+                ]
+            },
+            {
+                "pregunta": "El tamaño medio de una galaxia es",
+                "opciones": [
+                    "100.000 años luz",
+                    "Un billón de años luz",
+                    "Una Unidad Astronómica",
+                    "Un año luz"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: 100.000 años luz (el manual da diámetros de 100 a 100.000 pc, es decir, unos 300 a 300.000 años luz).",
+                "pista": "Diámetro típico: cien mil años luz.",
+            }
+        ],
+        "profesor-3": [
+            {
+                "pregunta": "La primera galaxia, del catálogo Messier y perteneciente al grupo local, en ser descubierta fue",
+                "opciones": [
+                    "M 83 por Lacaille",
+                    "M 51 por Messier",
+                    "M 83 por Messier",
+                    "M 81 por Lacaille"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: M 83 por Lacaille, coherente con la clave oficial del Test I (M 83 no pertenece en realidad al Grupo Local; véase Erratas).",
+                "pista": "La clave del Test I dice M 83 por Lacaille (con matiz en Erratas).",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El Universo es aproximadamente tres veces más antiguo que el Sistema Solar",
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: Verdadero. 13.800/4.500 ≈ 3.",
+                "pista": "13.800 millones frente a 4.500 del Sistema Solar ≈ 3 veces.",
+            },
+            {
+                "pregunta": "Hasta el comienzo del siglo XX la palabra galaxia representaba",
+                "opciones": [
+                    "Todo lo que se podia observar en el Universo",
+                    "Un conglomerado de estrellas unidas gravitacionalmente",
+                    "Los objetos más brillantes visibles por telescopio",
+                    "Todas las afirmaciones son ciertas"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: todo lo que se podía observar en el Universo.",
+                "pista": "Antes del siglo XX «galaxia» = todo el Universo observable.",
+            },
+            {
+                "pregunta": "Las siguientes galaxias Messier están ordenadas de mayor a menor tamaño aparente",
+                "opciones": [
+                    "M 31, M 33, M 51, M 77",
+                    "M 33, M 31, M 77, M 51",
+                    "M 77, M 51, M 33, M 31",
+                    "M 31, M 51, M 77, M 33"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: M 31, M 33, M 51, M 77 (tamaños aparentes decrecientes).",
+                "pista": "M 31 es la mayor en tamaño aparente; M 77 la más pequeña de la lista.",
+            },
+            {
+                "pregunta": "El tamaño medio de una galaxia es",
+                "opciones": [
+                    "100.000 años luz",
+                    "Un billón de años luz",
+                    "Una Unidad Astronómica",
+                    "Un año luz"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: 100.000 años luz.",
+                "pista": "Cien mil años luz de diámetro medio.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El primer telescopio espacial que midió la radiación de fondo de microondas fue el MWAP",
+                "correcta": 1,
+                "explicacion": "Clave deducida y corroborada: Falso. Fue COBE, no «MWAP» (WMAP llegó en 2001).",
+                "pista": "El primer satélite fue COBE (1989); «MWAP» no existe.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Puede afirmarse que Hubble sabía que el Universo se expandía pero desconocía el porqué y Einstein sabía que el Universo se tenía que estar expandiendo pero no tenía ninguna prueba observacional de la expansión",
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: Verdadero. Hubble demostró observacionalmente la expansión (corrimientos al rojo de Slipher + sus distancias con cefeidas) pero no explicó su causa; Einstein ya sabía de las ecuaciones de la relatividad general que el Universo debía expandirse, sin prueba observacional entonces.",
+                "pista": "Hubble comprobó la expansión con datos de corrimientos y distancias; Einstein ya la había deducido de la relatividad general.",
+            },
+            {
+                "pregunta": "La denominacion de la galaxia M 51 en el New General Catalogue es",
+                "opciones": [
+                    "NGC 5194",
+                    "NGC 5055",
+                    "NGC 3031",
+                    "NGC 4321"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: NGC 5194. NGC 3031 es M 81, NGC 4321 es M 100 y NGC 5055 es M 63.",
+                "pista": "M 51 = NGC 5194 (la Galaxia del Remolino).",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El modelo estacionario del Universo se conoce como modelo estándar",
+                "correcta": 1,
+                "explicacion": "Clave deducida y corroborada: Falso.",
+                "pista": "El estándar es el Big Bang; el estacionario es el de Hoyle.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Especulamos acerca de la existencia de la energía oscura debido a la aceleración en la expansión del Universo.",
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: Verdadero.",
+                "pista": "La aceleración de la expansión (1998) apunta a la energía oscura.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La idea de agujero negro fue introducida por Albert Einstein como consecuencia de la Teoría de la Relatividad General",
+                "correcta": 1,
+                "explicacion": "Clave deducida y corroborada: Falso. Einstein no introdujo la idea de agujero negro; surgió de la solución de Schwarzschild a sus ecuaciones.",
+                "pista": "La solución de agujero negro fue de Schwarzschild (1916).",
+            },
+            {
+                "pregunta": "El autor real de la reforma del calendario en las postrimerías del siglo XVI fue",
+                "opciones": [
+                    "Un médico napolitano de nombre Luigi Lilio",
+                    "Un erudito español de nombre Pedro Chacón",
+                    "Un astrónomo alemán de nombre Clavius",
+                    "Un Papa de nombre Ugo Buoncompagni"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: Luigi Lilio, médico napolitano cuyo borrador (Aloysius Lilius) sirvió de base; Pedro Chacón (español) la revisó, Clavius (alemán) la defendió y el papa Gregorio XIII la promulgó.",
+                "pista": "La reforma gregoriana (1582) partió de la propuesta de un médico napolitano.",
+            },
+            {
+                "tipo": "multiple",
+                "pregunta": "Relaciona estos hechos y fechas sobre la teoría de la Relatividad",
+                "opciones": [
+                    "Eddington confirmó con el eclipse solar de 1919 la desviación de la luz",
+                    "La relatividad general, que predice la curvatura del espacio-tiempo, es de 1916",
+                    "La relatividad especial, con espacio y tiempo relativos, es de 1905",
+                    "El eclipse de Eddington fue en 2004"
+                ],
+                "correctas": [
+                    0,
+                    1,
+                    2
+                ],
+                "explicacion": "Clave deducida y corroborada: eclipse de 1919, relatividad general 1916 y especial 1905 son correctas; la falsa es el eclipse de 2004.",
+                "pista": "Tres fechas ciertas y una inventada.",
+                "diagnosticos": [
+                    "Correcta: 1919.",
+                    "Correcta: 1916.",
+                    "Correcta: 1905.",
+                    "Falsa: 1919, no 2004."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La radiación de fondo de microondas se ha podido observar con un telescopio espacial que ha obtenido, de esta manera, un mapa del Universo primitivo",
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: Verdadero.",
+                "pista": "COBE/WMAP/Planck mapearon el Universo primitivo desde el espacio.",
+            },
+            {
+                "pregunta": "la mejor frase que describe el Universo es",
+                "opciones": [
+                    "Fundamentalmente espacio vacio con agrupaciones dispersas de materia",
+                    "Muy iluminado por las estrellas",
+                    "Lleno con diferentes clases de objetos que están fuera de nuestra comprensión",
+                    "Lleno con estrellas moviéndose aleatoriamente sin un diseño aparente"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: fundamentalmente espacio vacío con agrupaciones dispersas de materia.",
+                "pista": "Espacio vacío con agrupaciones dispersas de materia.",
+            },
+            {
+                "pregunta": "Una de las siguiente galaxias no es una galaxia espiral",
+                "opciones": [
+                    "M 82",
+                    "M 31",
+                    "M 33",
+                    "M 101"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: M 82 (irregular/starburst).",
+                "pista": "M 82 no es espiral.",
+            },
+            {
+                "pregunta": "¿Cuál de los siguientes no es un tipo de galaxia?",
+                "opciones": [
+                    "Nebular",
+                    "Elíptica",
+                    "Espiral",
+                    "Irregular"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: nebular.",
+                "pista": "«Nebular» no es tipo de Hubble.",
+            },
+            {
+                "pregunta": "La mayor estructura identificable en el Universo es:",
+                "opciones": [
+                    "Galaxia",
+                    "Estrella",
+                    "Quasar",
+                    "Cúmulo de galaxias"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: cúmulo de galaxias.",
+                "pista": "El cúmulo de galaxias es la mayor estructura ligada.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La primera de las dos teorías de la relatividad de Albert Einstein fue la teoría general de la Relatividad publicada en 1905",
+                "correcta": 1,
+                "explicacion": "Clave deducida y corroborada: Falso.",
+                "pista": "En 1905 fue la relatividad especial; la general es de 1915-1916.",
+            },
+            {
+                "pregunta": "Una galaxia es",
+                "opciones": [
+                    "Cualquier grupo físico de estrellas",
+                    "Un grupo independiente de estrellas extensamente separadas de sus vecinas",
+                    "Un grupo de estrellas con un billón de miembros como mínimo",
+                    "Cualquier grupo físico de estrellas con más de un millón de miembros"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: cualquier grupo físico de estrellas con más de un millón de miembros (coherente con la clave oficial del Test I).",
+                "pista": "Grupo físico independiente con más de un millón de estrellas.",
+            },
+            {
+                "pregunta": "Aproximadamente a 1 año luz del sol",
+                "opciones": [
+                    "Está el espacio completamente vacio",
+                    "Estan los cometas troyanos",
+                    "Estan los puntos lagrangianos",
+                    "Está la nube de Oort"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: la nube de Oort.",
+                "pista": "A ~1 año luz está la nube de Oort.",
+            },
+            {
+                "tipo": "multiple",
+                "pregunta": "Relaciona estos personajes y el descubrimiento correspondiente:",
+                "opciones": [
+                    "Hubble demostró que Andrómeda es una galaxia externa y que el Universo se expande",
+                    "Einstein predijo la curvatura del espacio con la relatividad general",
+                    "George Gamow formuló el modelo estándar (Big Bang)",
+                    "Fred Hoyle propuso el modelo estándar"
+                ],
+                "correctas": [
+                    0,
+                    1,
+                    2
+                ],
+                "explicacion": "Clave deducida y corroborada: Hubble (Andrómeda y expansión), Einstein (curvatura del espacio) y Gamow (modelo estándar/Big Bang) son correctas. Falsa: Hoyle fue del modelo estacionario, no del estándar.",
+                "pista": "Hoyle defendió el estacionario; el estándar es de Gamow.",
+                "diagnosticos": [
+                    "Correcta: Hubble.",
+                    "Correcta: Einstein.",
+                    "Correcta: Gamow, Big Bang.",
+                    "Falsa: Hoyle fue del estacionario."
+                ]
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Las mediciones actuales indican que el Universo dejará de expandirse en pocos miles de años",
+                "correcta": 1,
+                "explicacion": "Clave deducida y corroborada: Falso.",
+                "pista": "La expansión se acelera; no se detendrá en miles de años.",
+            },
+            {
+                "tipo": "multiple",
+                "pregunta": "Relaciona estos hechos y fechas sobre la radiación de fondo de microondas:",
+                "opciones": [
+                    "Penzias y Wilson lo detectaron en los Laboratorios Bell en 1964",
+                    "COBE se lanzó en 1989",
+                    "WMAP (2001) y Planck (2009) lo mapearon con más detalle",
+                    "Se descubrió por primera vez en 2009"
+                ],
+                "correctas": [
+                    0,
+                    1,
+                    2
+                ],
+                "explicacion": "Clave deducida y corroborada: 1964 (Bell), 1989 (COBE), 2001 (WMAP) y 2009 (Planck) son correctas; falsa la de 2009 como primer descubrimiento.",
+                "pista": "El descubrimiento es de 1964.",
+                "diagnosticos": [
+                    "Correcta: 1964.",
+                    "Correcta: 1989.",
+                    "Correcta: 2001 y 2009.",
+                    "Falsa: ya se conocía desde 1964."
+                ]
+            },
+            {
+                "pregunta": "La estrella variable de largo periodo Mira experimenta unas variaciones de brillo muy significativas desde la magnitud 9 hasta un máximo de 3. ¿Cuántas veces es más brillante en su máximo que en su mínimo?",
+                "opciones": [
+                    "251",
+                    "100",
+                    "60",
+                    "6"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: 251 veces. Con Δm = 9 - 3 = 6, la razón de brillos es 2,512^6 ≈ 251: en el máximo (mag 3) Mira brilla unas 251 veces más que en el mínimo (mag 9).",
+                "pista": "Cada magnitud son 2,512 veces de brillo; aquí hay 6 magnitudes de diferencia.",
+            },
+            {
+                "pregunta": "La radiación de fondo de microondas se denomina asi",
+                "opciones": [
+                    "Porque son fotones del estado inicial del universo",
+                    "Es una radiación de muy pequeña longitud de onda",
+                    "Porque solo puede ser detectada desde el espacio exterior",
+                    "Porque es una radiación muy energética ya que se formó en los instantes iniciales del universo"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: porque son fotones del estado inicial del Universo (recombinación).",
+                "pista": "Son los fotones del estado inicial del Universo.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El desplazamiento al rojo de las lineas espectrales de las galaxias será mayor si las galaxias están más cercanas",
+                "correcta": 1,
+                "explicacion": "Clave deducida y corroborada: Falso. El corrimiento al rojo crece con la distancia (ley de Hubble).",
+                "pista": "Cuanto más lejana, mayor el corrimiento al rojo.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Solo a partir de los 300.000 años de su formación el Universo comenzó a ser transparente",
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: Verdadero.",
+                "pista": "A los ~300.000 años (recombinación) el Universo se volvió transparente.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El primer valor de la constante de Hubble, medida por él mismo, resultó excesiva y por tanto el Universo era demasiado joven",
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: Verdadero.",
+                "pista": "El primer H0 de Hubble (~500) era excesivo: el Universo salía demasiado joven.",
+            },
+            {
+                "pregunta": "¿Sobre cuántas estrellas componen la Vía Láctea ?",
+                "opciones": [
+                    "Entre 50 y 100.",
+                    "Entre 500 y 1000.",
+                    "Sobre un billón",
+                    "Entre 1,000,000 y 100,000,000."
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: entre 1.000.000 y 100.000.000 (clave del Test I; matiz moderno en Erratas).",
+                "pista": "La doctrina del Test I: entre 1.000.000 y 100.000.000.",
+            },
+            {
+                "pregunta": "Un grupo aislado de billones de estrellas unidas gravitacionalmente es:",
+                "opciones": [
+                    "Una galaxia",
+                    "Un cúmulo de estrellas",
+                    "Una galaxia",
+                    "Un agujero negro"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: una galaxia.",
+                "pista": "Billones de estrellas = galaxia (opción repetida en el original).",
+            },
+            {
+                "pregunta": "De las siguientes galaxias del catálogo Messier, solo una fue descubierta por Charles Messier",
+                "opciones": [
+                    "M 51",
+                    "M 77",
+                    "M 64",
+                    "M 81"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: M 51 (1773); M 77 fue de Méchain, M 64 de Pigott y M 81 de Bode.",
+                "pista": "De esas cuatro, solo M 51 fue descubierta por el propio Messier.",
+            },
+            {
+                "pregunta": "Casi el 90% de las galaxias está formado por",
+                "opciones": [
+                    "Materia oscura",
+                    "Nebulosas",
+                    "Cúmulos estelares",
+                    "Estrellas individuales"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: materia oscura.",
+                "pista": "Unos 90% de materia oscura según el manual.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "La primera prueba de la válidez de la relatividad especial fue a través de la observación de un eclipse de sol",
+                "correcta": 1,
+                "explicacion": "Clave deducida y corroborada: Falso. El eclipse solar de 1919 (Eddington) puso a prueba la relatividad general (desviación de la luz); la especial se había confirmado con otros experimentos (p. ej. Michelson-Morley).",
+                "pista": "El eclipse de 1919 confirmó la relatividad GENERAL, no la especial.",
+            },
+            {
+                "pregunta": "¿Por qué es tan frío el fondo de radiación de microondas ahora?",
+                "opciones": [
+                    "La expansión del Universo ha enfriado la radiación y estirado sus longitudes de onda",
+                    "Densas nubes de polvo han bloqueado la mayoría de esta radiación",
+                    "La constante cosmológica ha aplastado sus longitudes de onda y la ha enfriado",
+                    "Los atomos de hidrógeno se han condensado sobre ella y la han enfriado"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: la expansión del Universo ha enfriado la radiación y estirado sus longitudes de onda, dejándola hoy a unos 2,7 K.",
+                "pista": "La expansión ha estirado las longitudes de onda y enfriado la radiación.",
+            }
+        ],
+        "prediccion": [
+            {
+                "pregunta": "Según el manual del tema, una galaxia es...",
+                "opciones": [
+                    "Un sistema gravitacionalmente ligado de estrellas, gas, polvo y materia oscura",
+                    "Un cúmulo globular especialmente denso",
+                    "Una nebulosa de emisión muy extensa",
+                    "Un sistema planetario con miles de planetas"
+                ],
+                "correcta": 0,
+                "explicacion": "El manual define la galaxia como un sistema gravitacionalmente ligado de estrellas, gas, polvo y materia oscura. Un cúmulo globular es solo un componente; una nebulosa es gas; un sistema planetario orbita una estrella.",
+                "pista": "Piensa en todo lo que contiene una galaxia, incluida la parte invisible.",
+            },
+            {
+                "pregunta": "¿Cuántas galaxias se estima que hay en el Universo observable, según el manual?",
+                "opciones": [
+                    "Unos pocos miles",
+                    "Del orden de 10^8",
+                    "Más de 10^11",
+                    "Exactamente 88"
+                ],
+                "correcta": 2,
+                "explicacion": "El manual cifra en más de 10^11 las galaxias del Universo observable; 88 son las constelaciones, no las galaxias.",
+                "pista": "El manual habla de «más de cien mil millones» de galaxias.",
+            },
+            {
+                "pregunta": "Según el manual, los diámetros de las galaxias van aproximadamente de...",
+                "opciones": [
+                    "100 a 100.000 parsecs",
+                    "1 a 100 años luz",
+                    "1 UA a 1 año luz",
+                    "10^6 a 10^9 años luz"
+                ],
+                "correcta": 0,
+                "explicacion": "El manual da diámetros de 100 a 100.000 pc (unos 300 a 300.000 años luz): 100.000 al es el orden medio que también cita el test.",
+                "pista": "De cien a cien mil parsecs: de enanas a gigantes.",
+            },
+            {
+                "pregunta": "¿Qué fracción aproximada de la masa de una galaxia es materia oscura, según el manual?",
+                "opciones": [
+                    "Un 10%",
+                    "Un 50%",
+                    "Un 90%",
+                    "Un 99,9%"
+                ],
+                "correcta": 2,
+                "explicacion": "El manual cifra en torno al 90% la materia oscura de las galaxias; las estrellas, el gas y el polvo son una fracción pequeña.",
+                "pista": "Casi toda la masa de una galaxia no se ve.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Thomas Wright (1750) explicó la apariencia de la Vía Láctea como un efecto óptico de una capa plana de estrellas.",
+                "correcta": 0,
+                "explicacion": "Verdadero: Wright (1750) propuso que la Vía Láctea es una capa plana de estrellas vista desde dentro, lo que explica su banda luminosa.",
+                "pista": "Wright imaginó que vivimos dentro de una capa plana de estrellas.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "Kant (1755) propuso que las nebulosas espirales eran «islas-universo» externas a la Vía Láctea.",
+                "correcta": 0,
+                "explicacion": "Verdadero: Kant (1755) planteó que las nebulosas espirales son «islas-universo», galaxias externas como la nuestra, idea que tardó siglos en demostrarse.",
+                "pista": "Kant fue más allá que Wright: universos isla.",
+            },
+            {
+                "pregunta": "El modelo de la Vía Láctea que propuso William Herschel en 1785 era...",
+                "opciones": [
+                    "Un disco irregular con el Sol cerca del centro",
+                    "Una esfera perfecta con el Sol exactamente en el centro",
+                    "Dos discos paralelos separados",
+                    "Un anillo con el Sol en un borde"
+                ],
+                "correcta": 0,
+                "explicacion": "Herschel (1785) concluyó, contando estrellas en 683 zonas más 4.000 adicionales, que la Vía Láctea es un disco irregular de unos 8.000 al de diámetro y ~1.000 al de grosor, con el Sol cerca del centro. Después Shapley demostró que el Sol no está en el centro.",
+                "pista": "Herschel contó estrellas por zonas del cielo (más de 683 zonas).",
+            },
+            {
+                "pregunta": "¿Qué planeta descubrió William Herschel en 1781?",
+                "opciones": [
+                    "Urano",
+                    "Neptuno",
+                    "Plutón",
+                    "Ceres"
+                ],
+                "correcta": 0,
+                "explicacion": "Herschel descubrió Urano el 13 de marzo de 1781 con su telescopio; también descubrió las lunas Encélado y Mimas de Saturno (1789) y la radiación infrarroja del Sol (1800). Neptuno fue de Galle (1846) a partir de predicciones.",
+                "pista": "El primer planeta descubierto con telescopio, el 13 de marzo de 1781.",
+            },
+            {
+                "pregunta": "El «Leviatán de Parsonstown», telescopio de Lord Rosse terminado en 1848, tenía un espejo de...",
+                "opciones": [
+                    "184 cm de diámetro",
+                    "100 cm de diámetro",
+                    "50 cm de diámetro",
+                    "240 cm de diámetro"
+                ],
+                "correcta": 0,
+                "explicacion": "El Leviatán de Parsonstown (1848) tenía un espejo metálico de 184 cm y un tubo de 8 m; con él Lord Rosse alcanzó magnitud 17-18, catalogó 226 objetos NGC y 7 IC y vio la estructura espiral de M 51.",
+                "pista": "Era el mayor telescopio del mundo en su época, con tubo de 8 m.",
+            },
+            {
+                "pregunta": "Lord Rosse descubrió la estructura espiral de la nebulosa...",
+                "opciones": [
+                    "M 51 (la Galaxia del Remolino)",
+                    "M 31 (Andrómeda)",
+                    "M 13 (cúmulo de Hércules)",
+                    "M 57 (nebulosa del Anillo)"
+                ],
+                "correcta": 0,
+                "explicacion": "Lord Rosse dibujó la estructura espiral de M 51 en 1845 con el Leviatán; también resolvió en estrellas los cúmulos globulares y la nebulosa del Anillo (M 57), y la nebulosa del Cangrejo (M 1).",
+                "pista": "La famosa espiral que dibujó Lord Rosse en 1845.",
+            },
+            {
+                "pregunta": "¿Quién descubrió en 1912 la relación periodo-luminosidad de las cefeidas en la Nube Menor de Magallanes?",
+                "opciones": [
+                    "Henrietta Leavitt",
+                    "Caroline Herschel",
+                    "Annie Jump Cannon",
+                    "Jocelyn Bell"
+                ],
+                "correcta": 0,
+                "explicacion": "Henrietta Leavitt (1912) encontró, con 25 cefeidas de la Nube Menor de Magallanes, que cuanto mayor es el periodo de la cefeida, más luminosa es: la relación periodo-luminosidad, base para medir distancias a galaxias.",
+                "pista": "Trabajaba en Harvard con 25 cefeidas de la Nube Menor de Magallanes.",
+            },
+            {
+                "pregunta": "Shapley (1915), estudiando 69 cúmulos globulares, concluyó que...",
+                "opciones": [
+                    "El Sol está fuera del centro de la Vía Láctea",
+                    "El Sol es exactamente el centro de la Vía Láctea",
+                    "La Vía Láctea tiene solo unos 8.000 años luz de diámetro",
+                    "No existen cúmulos globulares fuera del disco"
+                ],
+                "correcta": 0,
+                "explicacion": "Shapley (1915) vio que los 69 cúmulos globulares estudiados se distribuyen asimétricamente (centrados lejos del Sol, hacia Sagitario): el Sol está fuera del centro y la galaxia es mucho mayor de lo que decía Herschel. Su diámetro de 300.000 al salió alto por confundir dos tipos de cefeidas (1918).",
+                "pista": "La distribución de los cúmulos globulares está desplazada hacia Sagitario.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El error de Shapley en el tamaño de la Vía Láctea (300.000 al) se debió a que confundió dos tipos de cefeidas.",
+                "correcta": 0,
+                "explicacion": "Verdadero: Shapley usó cefeidas de población II (RR Lyrae) como si fueran de población I (clásicas), sobrestimando la distancia y dando un diámetro de 300.000 al; con la calibración correcta el valor se ajusta (hoy ~100.000-200.000 al).",
+                "pista": "En 1918 se supo que hay dos poblaciones de cefeidas.",
+            },
+            {
+                "pregunta": "En 1923 Hubble demostró que Andrómeda es una galaxia externa al encontrar en ella...",
+                "opciones": [
+                    "Una estrella variable cefeida",
+                    "Un púlsar",
+                    "Una supernova de tipo Ia",
+                    "Un exoplaneta"
+                ],
+                "correcta": 0,
+                "explicacion": "Hubble encontró en verano de 1923 una cefeida en la «nebulosa» de Andrómeda; con la relación de Leavitt calculó su distancia. También estudió NGC 6822 y M 33, y publicó «Cepheid Variables in Spiral Nebulae».",
+                "pista": "La usó como regla de medir: la relación periodo-luminosidad.",
+            },
+            {
+                "pregunta": "La cefeida de 31,415 días que Hubble halló en Andrómeda le dio una distancia de aproximadamente...",
+                "opciones": [
+                    "1 millón de años luz",
+                    "1.000 años luz",
+                    "100.000 años luz",
+                    "10 millones de años luz"
+                ],
+                "correcta": 0,
+                "explicacion": "Con la calibración de Hertzsprung (1913), la cefeida de 31,415 días dio a Andrómeda una distancia de unos 1 millón de años luz: fuera de la Vía Láctea. Hoy, con la calibración corregida (dos tipos de cefeidas), Andrómeda está a unos 2,5 millones de años luz.",
+                "pista": "Con la calibración de la época, muy por encima del tamaño entonces atribuido a la Vía Láctea.",
+            },
+            {
+                "pregunta": "La clasificación de galaxias que estableció Hubble en 1930 distingue...",
+                "opciones": [
+                    "Elípticas (E0-E7), espirales (S), espirales barradas (SB) e irregulares (Irr)",
+                    "Solo galaxias espirales y elípticas",
+                    "Solo galaxias por su color aparente",
+                    "Galaxias activas y galaxias normales únicamente"
+                ],
+                "correcta": 0,
+                "explicacion": "La clasificación de Hubble (1930): elípticas E0-E7 (estrellas viejas amarillas, poco gas), espirales S (Sa/Sb/Sc), espirales barradas SB (SBa/SBb/SBc) e irregulares Irr (p. ej. las Nubes de Magallanes).",
+                "pista": "Es la clasificación que todavía usamos, con retoques.",
+            },
+            {
+                "pregunta": "En su obra de 1934 sobre la distribución de nebulosas extragalácticas, Hubble catalogó unas...",
+                "opciones": [
+                    "44.000 galaxias",
+                    "44 galaxias",
+                    "4.400 galaxias",
+                    "440.000 galaxias"
+                ],
+                "correcta": 0,
+                "explicacion": "Hubble (1934) catalogó unas 44.000 galaxias extragalácticas en «The Distribution of Extragalactic Nebulae» y señaló el Grupo Local, Virgo y Coma; situó M 51 a 32.000.000 de años luz en Canes Venatici.",
+                "pista": "«The Distribution of Extragalactic Nebulae» (1934), con el gran telescopio de Monte Wilson.",
+            },
+            {
+                "pregunta": "Según el manual, la galaxia M 51 (del Remolino) está en la constelación de...",
+                "opciones": [
+                    "Canes Venatici (los Perros de Caza)",
+                    "Osa Mayor",
+                    "Coma Berenices",
+                    "Leo"
+                ],
+                "correcta": 0,
+                "explicacion": "M 51 = NGC 5194 está en Canes Venatici, a unos 32 millones de años luz según el manual. M 81 y M 82 (Osa Mayor) forman su propio grupo, no el Local.",
+                "pista": "No confundir con M 81 y M 82, que sí están en la Osa Mayor.",
+            },
+            {
+                "tipo": "vf",
+                "pregunta": "El Sol se encuentra a unos 27.000 años luz del centro de la Vía Láctea.",
+                "correcta": 0,
+                "explicacion": "Verdadero: unos 27.000 años luz (unos 8 kpc), la cifra que también dan los tests del profesor.",
+                "pista": "Es la cifra estándar de la asignatura (unos 8.000 pc).",
+            },
+            {
+                "pregunta": "M 82, la galaxia del Tabaco de la Osa Mayor, NO es una galaxia espiral porque es de tipo...",
+                "opciones": [
+                    "Irregular (starburst)",
+                    "Elíptica E0",
+                    "Espiral barrada SBc",
+                    "Lenticular S0"
+                ],
+                "correcta": 0,
+                "explicacion": "M 82 es una galaxia irregular con un brote de formación estelar (starburst), no una espiral; M 31, M 33 y M 101 sí lo son.",
+                "pista": "En los tests aparece como la excepción de la lista de espirales.",
+            }
+        ]
+    },
 };
 
 
@@ -12814,6 +14696,32 @@ const FICHAS = {
             "reverso": "Brillo real frente a color; para situar una estrella: color + brillo aparente + distancia; gigantes rojas arriba a la derecha."
         }
     ],
+    "Tema D · Las galaxias": [
+        {
+            "anverso": "Definición de galaxia y cifras clave del manual",
+            "reverso": "Sistema gravitacionalmente ligado de estrellas, gas, polvo y materia oscura. De las enanas (~10^7 estrellas) a las gigantes (10^12); más de 10^11 galaxias en el Universo observable; diámetros de 100 a 100.000 pc; ~90% de la masa es materia oscura; los agujeros negros supermasivos (AGN) ocupan los núcleos."
+        },
+        {
+            "anverso": "Clasificación de Hubble (1930)",
+            "reverso": "Elípticas E0-E7 (estrellas viejas amarillas, poco gas ni polvo); espirales S con subtipos Sa/Sb/Sc; espirales barradas SB (SBa/SBb/SBc); irregulares Irr (Nubes de Magallanes). M 82 no es espiral. «Nebular» no es un tipo."
+        },
+        {
+            "anverso": "Hitos de la historia de las galaxias",
+            "reverso": "Galileo (1610, Siderius Nuncius): la Vía Láctea son estrellas. Wright (1750) y Kant (1755): capa plana e «islas-universo». Herschel (1785): disco irregular con el Sol cerca del centro (8.000 al de diámetro); descubrió Urano (1781), Encélado y Mimas (1789) y el infrarrojo solar (1800). Lord Rosse (1848, Leviatán de 184 cm): espiral de M 51, 226 NGC. Shapley (1915): Sol fuera del centro (300.000 al por error de cefeidas). Hubble (1923): cefeida en Andrómeda, galaxia externa."
+        },
+        {
+            "anverso": "Cefeidas y medida de distancias a galaxias",
+            "reverso": "Leavitt (1912): relación periodo-luminosidad con 25 cefeidas de la Nube Menor de Magallanes. Hertzsprung (1913) la calibró (cefeida de 6,6 días, 700 veces el Sol). Hubble (1923): cefeida de 31,415 días en Andrómeda → ~1 millón de al con la calibración de la época (hoy ~2,5 millones)."
+        },
+        {
+            "anverso": "Catálogos Messier/NGC y galaxias clave",
+            "reverso": "M 51 = NGC 5194 (Remolino, Canes Venatici, ~32 millones de al); M 100 = NGC 4321; M 81 = NGC 3031; M 83 fue de Lacaille. Descubridores: Messier descubrió M 49 (1771) y M 51 (1773); Méchain, M 77; Bode, M 81; Pigott, M 64. Tamaño aparente: M 31 > M 33 > M 51 > M 77."
+        },
+        {
+            "anverso": "Grupos y cúmulos de galaxias",
+            "reverso": "Grupo Local: Vía Láctea y Andrómeda (las dos mayores) más enanas; las galaxias más próximas son enanas (Can Mayor, Sagitario), no Andrómeda ni las Nubes de Magallanes. M 81 y M 82 forman su propio grupo. Cúmulo de Virgo: unas 2.500 galaxias, con la del Sombrero (M 104). Coma es otro cúmulo lejano. Hubble (1934) catalogó 44.000 galaxias. Colisión Vía Láctea-Andrómeda en ~4.500 millones de años."
+        }
+    ],
 };
 
 // ── Errores comunes y trampas (sección «Errores comunes» de la app;
@@ -13163,6 +15071,32 @@ const CHULETA = {
         {
             "titulo": "Erratas del manual para la lectura",
             "detalle": "«Porción» = Proción; «Wol 359» = Wolf 359; «Lalande 221185» = Lalande 21185; «Fomalthaut» = Fomalhaut; separación de Mizar 14,5' (no grados); Deneb «1.000 al» (hoy ~2.600); NGC «1887» (suele citarse 1888). Si el test usa las versiones del manual, esas mandan."
+        }
+    ],
+    "Tema D · Las galaxias": [
+        {
+            "titulo": "Andrómeda: 2,3 millones de años luz, no 2.300 millones",
+            "detalle": "El Test I marca «2.300 millones de años luz» como Verdadero, pero la cifra está mal escrita: son unos 2,3 millones (hoy ~2,5 Mly). La clave manda en el test; la errata queda en la pestaña Erratas."
+        },
+        {
+            "titulo": "«Nebulosa» no es galaxia",
+            "detalle": "Hasta bien entrado el siglo XX todo objeto difuso era «nebulosa» y «galaxia» significaba el Universo observable (la Vía Láctea). Andrómeda fue la primera nebulosa demostrada galaxia externa (Hubble, 1923, con cefeidas)."
+        },
+        {
+            "titulo": "Herschel: Sol en el centro; Shapley: Sol fuera del centro",
+            "detalle": "Herschel (1785) puso el Sol cerca del centro del disco; Shapley (1915), con 69 cúmulos globulares, demostró que el Sol está fuera del centro. El diámetro de Shapley (300.000 al) salió alto por confundir dos tipos de cefeidas (1918)."
+        },
+        {
+            "titulo": "E / S / SB / Irr y las excepciones",
+            "detalle": "Elípticas E0-E7 (viejas, amarillas, sin gas), espirales S, barradas SB, irregulares Irr. «Nebular» no es tipo. M 82 no es espiral. Las elípticas tienen estrellas viejas, no jóvenes."
+        },
+        {
+            "titulo": "M 51 = NGC 5194 en Canes Venatici",
+            "detalle": "No la confundas con M 81/M 82 (Osa Mayor, grupo propio). M 100 = NGC 4321, M 81 = NGC 3031. Descubridores Messier: M 49 (1771) y M 51 (1773); Méchain: M 77; Bode: M 81; Pigott: M 64; Lacaille: M 83 (que no es del Grupo Local)."
+        },
+        {
+            "titulo": "Grupo Local vs cúmulos lejanos",
+            "detalle": "Las galaxias más próximas son enanas (Can Mayor, Sagitario), no Andrómeda. M 81 y M 82 no son del Grupo Local. Virgo (~2.500 galaxias, Sombrero M 104) y Coma son cúmulos lejanos. La colisión con Andrómeda es en ~4.500 millones de años, no en 1.000. El corrimiento al rojo crece con la distancia."
         }
     ],
 };
@@ -13572,7 +15506,48 @@ const PROBLEMAS = {
                 ]
             }
         }
-    ]
+    ],
+    "Tema D · Las galaxias": [
+        {
+            titulo: "Distancia a una galaxia por una cefeida (relación periodo-luminosidad)",
+            general: "Leavitt (1912) descubrió que las cefeidas más luminosas tienen periodo más largo. Midiendo el periodo de una cefeida en otra galaxia se obtiene su magnitud absoluta M (con la calibración de Hertzsprung); comparando con su magnitud aparente m se calcula la distancia con el módulo de distancia: d(pc) = 10^((m - M + 5)/5). Hubble (1923) aplicó esto en Andrómeda con una cefeida de 31,415 días.",
+            ejemplo: {
+                enunciado: "Hubble midió en Andrómeda una cefeida de periodo 31,415 días con magnitud aparente media m = 18,3. Con la calibración de la época, esa cefeida tiene magnitud absoluta M = -4,3. Calcula la distancia a Andrómeda en años luz.",
+                pasos: [
+                    "Módulo de distancia: m - M = 18,3 - (-4,3) = 22,6",
+                    "d(pc) = 10^((m - M + 5)/5) = 10^(27,6/5) = 10^5,52 ≈ 3,3 × 10^5 pc",
+                    "En años luz: 3,3 × 10^5 pc × 3,26 al/pc ≈ 1,1 millones de años luz",
+                    "Conclusión de Hubble: Andrómeda está fuera de la Vía Láctea (galaxia externa). Hoy, con la calibración corregida (dos tipos de cefeidas), la distancia es de unos 2,5 millones de años luz"
+                ]
+            }
+        },
+        {
+            titulo: "Clasificar una galaxia según el aspecto (clasificación de Hubble, 1930)",
+            general: "Se observa la morfología: ¿hay núcleo liso sin disco (elíptica E, de E0 casi esférica a E7 muy achatada)? ¿hay brazos espirales (S, con subtipos Sa/Sb/Sc según el bulbo y los brazos)? ¿hay barra central (SB)? ¿no hay simetría ni disco (irregular Irr)? Las elípticas tienen estrellas viejas y poco gas; las espirales, gas y estrellas jóvenes en los brazos.",
+            ejemplo: {
+                enunciado: "Una galaxia presenta un núcleo brillante y liso, sin brazos espirales ni disco visible, con perfil de luz que decae suavemente hacia fuera; sus estrellas son amarillas y viejas, y apenas tiene gas. ¿De qué tipo es y por qué?",
+                pasos: [
+                    "No hay disco ni brazos → no es S ni SB",
+                    "Núcleo liso con decaimiento suave → perfil elíptico",
+                    "Población vieja y sin gas → coherente con las elípticas",
+                    "Respuesta: galaxia elíptica (tipo E, entre E0 y E7 según lo achatada que se vea)"
+                ]
+            }
+        },
+        {
+            titulo: "Velocidad de recesión y distancia con la ley de Hubble",
+            general: "El corrimiento al rojo z de una galaxia lejana mide su velocidad de recesión: para z pequeño, v ≈ c·z. La ley de Hubble (1929) relaciona velocidad y distancia: v = H0·d, con H0 ≈ 75 km/s/Mpc en la doctrina del curso (el primer valor de Hubble, ~500, era excesivo y daba un Universo demasiado joven). Cuanto más lejana es la galaxia, mayor es su corrimiento al rojo.",
+            ejemplo: {
+                enunciado: "Una galaxia presenta un corrimiento al rojo z = 0,01. Con H0 = 75 km/s/Mpc, calcula su velocidad de recesión y su distancia en millones de años luz.",
+                pasos: [
+                    "v ≈ c·z = 3 × 10^5 km/s × 0,01 = 3.000 km/s",
+                    "Ley de Hubble: d = v / H0 = 3.000 / 75 = 40 Mpc",
+                    "En años luz: 40 Mpc × 3,26 × 10^6 al/Mpc ≈ 130 millones de años luz",
+                    "Comprobación: cuanto mayor la distancia, mayor el corrimiento al rojo (no al revés)"
+                ]
+            }
+        }
+    ],
 };
 
 const ERRATAS = [
@@ -13631,6 +15606,38 @@ const ERRATAS = [
         dice: "Dos preguntas (superficies equipotenciales y coordenadas naturales) tienen la clave verde en «Ninguna».",
         debeDecir: "En ese control las opciones doctrinales están corrompidas («fuerza centrífuga ejercidas por los astros», «latitud y longitud elipsódicas»), así que «Ninguna» es defendible allí donde la versión limpia sí sería la clave.",
         comentario: "No contradice al control A: son versiones corruptas de la misma pregunta. Lo que importa es detectar la corrupción del adjetivo, no memorizar la clave de cada versión."
+    },
+    {
+        "tema": "Tema D · Las galaxias",
+        "tipo": "errata",
+        "donde": "Test 1 del Tema D (Moodle), pregunta V/F «distancia a la Galaxia de Andrómeda»",
+        "dice": "«La distancia a la Galaxia de Andrómeda es de 2.300 millones de años luz», marcada como Verdadero.",
+        "debeDecir": "Unos 2,3 millones de años luz (las medidas actuales dan unos 2,5 millones de años luz).",
+        "comentario": "2.300 millones (2,3 × 10^9) es mil veces la distancia real: la cifra correcta es 2,3 millones. La clave oficial se mantiene en el banco del test, pero la errata de contenido queda registrada aquí y en el feedback de la pregunta."
+    },
+    {
+        "tema": "Tema D · Las galaxias",
+        "tipo": "posible",
+        "donde": "Tests del Tema D, pregunta «¿sobre cuántas estrellas se compone la Vía Láctea?» (Test 1, Test 2 y Test 3)",
+        "dice": "«Entre 1.000.000 y 100.000.000» como respuesta correcta.",
+        "debeDecir": "Del orden de 10^11 estrellas (unos 100.000-400.000 millones), según las estimas modernas.",
+        "comentario": "El manual solo fija el rango general de las galaxias (de 10^7 a 10^12 estrellas), pero las estimas actuales sitúan la Vía Láctea en ~10^11 estrellas, no en 10^6-10^8. Se mantiene la clave del test y se marca como posible errata."
+    },
+    {
+        "tema": "Tema D · Las galaxias",
+        "tipo": "posible",
+        "donde": "Tests del Tema D, pregunta «las galaxias enanas tienen por término medio...» (Test 1 y Test 2)",
+        "dice": "«5.000 millones de estrellas» como término medio de las enanas.",
+        "debeDecir": "Según el manual, las enanas tienen del orden de 10^7 estrellas (y las gigantes llegan a 10^12).",
+        "comentario": "5 × 10^9 no corresponde ni al extremo de las enanas (10^7) ni al de las gigantes (10^12) según el manual. Clave del test mantenida, marcada como posible errata de contenido."
+    },
+    {
+        "tema": "Tema D · Las galaxias",
+        "tipo": "posible",
+        "donde": "Tests del Tema D, pregunta «primera galaxia del catálogo Messier perteneciente al grupo local en ser descubierta» (Test 1 y Test 3)",
+        "dice": "«M 83 por Lacaille».",
+        "debeDecir": "M 83 (NGC 5236) pertenece al grupo de M 83/Centaurus A, no al Grupo Local; las primeras galaxias del Grupo Local descubiertas con telescopio fueron M 32 (Le Gentil, 1749) o M 31 (Simon Marius, 1612).",
+        "comentario": "La clave oficial manda en el test, pero conviene saber que M 83 no es del Grupo Local. Marcada como posible errata de contenido."
     },
 ];
 
@@ -13973,6 +15980,135 @@ const RESUMENES = [
             "MDAwMDAwMDQ2NSAwMDAwMCBuIAowMDAwMDA0ODYxIDAwMDAwIG4gCjAwMDAwMDUwMDcgMDAwMDAgbiAKMDAwMDAwNjc1MyAwMDAw" +
             "MCBuIAowMDAwMDA2ODE2IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgMTAgL1Jvb3QgOSAwIFIgPj4Kc3RhcnR4cmVmCjY4NjUK" +
             "JSVFT0Y="
+    },
+    {
+        tema: "Tema D · Las galaxias",
+        tipo: "Resumen teórico",
+        titulo: "Resumen del tema D: Las galaxias",
+        descripcion: "Definición, tipos de Hubble, historia, cefeidas, catálogos y cúmulos, con las cifras clave del manual y de los tests del profesor",
+        archivo: "resumen-tema-d-galaxias.pdf",
+        pdf: "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jh" +
+            "c2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgPj4KZW5kb2JqCjIg" +
+            "MCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNh" +
+            "LUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5" +
+            "cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhLU9ibGlxdWUgL0Vu" +
+            "Y29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL1BhZ2Ug" +
+            "L1BhcmVudCA4IDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250" +
+            "IDw8IC9GMSAxIDAgUiAvRjIgMiAwIFIgL0YzIDMgMCBSID4+ID4+IC9Db250ZW50cyA1IDAgUiA+" +
+            "PgplbmRvYmoKNSAwIG9iago8PCAvTGVuZ3RoIDU2MjggPj4Kc3RyZWFtCkJUCi9GMSAxMCBUZgox" +
+            "IDAgMCAxIDUwIDc5MiBUbQooVEVNQSBEILcgTEFTIEdBTEFYSUFTIFwocmVzdW1lblwpKSBUagov" +
+            "RjIgMTAgVGYKMSAwIDAgMSA1MCA3NjQgVG0KKDEuIERFRklOSUNJ004gWSBDSUZSQVMpIFRqCi9G" +
+            "MSAxMCBUZgoxIDAgMCAxIDUwIDc1MCBUbQooLSBHYWxheGlhOiBzaXN0ZW1hIGdyYXZpdGFjaW9u" +
+            "YWxtZW50ZSBsaWdhZG8gZGUgZXN0cmVsbGFzLCBnYXMsIHBvbHZvIHkgbWF0ZXJpYSBvc2N1cmEu" +
+            "KSBUagovRjEgMTAgVGYKMSAwIDAgMSA1MCA3MzYgVG0KKC0gRGUgbGFzIGVuYW5hcyBcKH4xMF43" +
+            "IGVzdHJlbGxhc1wpIGEgbGFzIGdpZ2FudGVzIFwoMTBeMTJcKTsgbWFzIGRlIDEwXjExIGdhbGF4" +
+            "aWFzIGVuIGVsIFVuaXZlcnNvIG9ic2VydmFibGUuKSBUagovRjEgMTAgVGYKMSAwIDAgMSA1MCA3" +
+            "MjIgVG0KKC0gRGnhbWV0cm9zOiBkZSAxMDAgYSAxMDAuMDAwIHBjIFwodW5vcyAzMDAgYSAzMDAu" +
+            "MDAwIGHxb3MgbHV6XCk7IHRhbWHxbyBtZWRpbyBkZWwgdGVzdDogMTAwLjAwMCBhbC4pIFRqCi9G" +
+            "MSAxMCBUZgoxIDAgMCAxIDUwIDcwOCBUbQooLSBVbm9zIDkwJSBkZSBsYSBtYXNhIGRlIHVuYSBn" +
+            "YWxheGlhIGVzIG1hdGVyaWEgb3NjdXJhOyBBR04gXChhZ3VqZXJvcyBuZWdyb3Mgc3VwZXJtYXNp" +
+            "dm9zXCkgZW4gbG9zIG76Y2xlb3MuKSBUagovRjEgMTAgVGYKMSAwIDAgMSA1MCA2OTQgVG0KKC0g" +
+            "U29sIGFsIGNlbnRybyBkZSBsYSBW7WEgTOFjdGVhOiB1bm9zIDI3LjAwMCBh8W9zIGx1eiBcKHVu" +
+            "b3MgOC4wMDAgcGNcKS4pIFRqCi9GMiAxMCBUZgoxIDAgMCAxIDUwIDY2NiBUbQooMi4gSElTVE9S" +
+            "SUEpIFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUwIDY1MiBUbQooLSBHYWxpbGVvIFwoMTYxMCwgU2lk" +
+            "ZXJpdXMgTnVuY2l1c1wpOiBsYSBW7WEgTOFjdGVhIGVzdOEgaGVjaGEgZGUgZXN0cmVsbGFzLikg" +
+            "VGoKL0YxIDEwIFRmCjEgMCAwIDEgNTAgNjM4IFRtCigtIFRob21hcyBXcmlnaHQgXCgxNzUwXCk6" +
+            "IGNhcGEgcGxhbmEgZGUgZXN0cmVsbGFzIFwoZWZlY3RvIPNwdGljb1wpLiBLYW50IFwoMTc1NVwp" +
+            "OiCraXNsYXMtdW5pdmVyc2+7LikgVGoKL0YxIDEwIFRmCjEgMCAwIDEgNTAgNjI0IFRtCigtIFcu" +
+            "IEhlcnNjaGVsIFwoMTc4NVwpOiBkaXNjbyBpcnJlZ3VsYXIgXCg4LjAwMCBhbCBkZSBkaeFtZXRy" +
+            "bywgfjEuMDAwIGFsIGRlIGdyb3NvclwpLCBTb2wgY2VyY2EgZGVsIGNlbnRybzspIFRqCi9GMSAx" +
+            "MCBUZgoxIDAgMCAxIDUwIDYxMCBUbQooICBkZXNjdWJyafMgVXJhbm8gXCgxNzgxXCksIEVuY+ls" +
+            "YWRvIHkgTWltYXMgXCgxNzg5XCkgeSBsYSByYWRpYWNp824gaW5mcmFycm9qYSBzb2xhciBcKDE4" +
+            "MDBcKS4pIFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUwIDU5NiBUbQooLSBMb3JkIFJvc3NlIFwoMTg0" +
+            "OCwgTGV2aWF04W4gZGUgMTg0IGNtXCk6IGVzcGlyYWwgZGUgTSA1MTsgMjI2IE5HQyArIDcgSUM7" +
+            "IHJlc29sdmnzIGP6bXVsb3MgZ2xvYnVsYXJlcywgTSA1NyB5IE0gMS4pIFRqCi9GMSAxMCBUZgox" +
+            "IDAgMCAxIDUwIDU4MiBUbQooLSBLYXB0ZXluOiB1bml2ZXJzbyBsZW50aWN1bGFyIGRlIDYwLjAw" +
+            "MCBhbC4gTGVhdml0dCBcKDE5MTJcKTogcmVsYWNp824gcGVyaW9kby1sdW1pbm9zaWRhZCBcKDI1" +
+            "IGNlZmVpZGFzLCBOTU1cKS4pIFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUwIDU2OCBUbQooLSBIZXJ0" +
+            "enNwcnVuZyBcKDE5MTNcKTogY2VmZWlkYSBkZSA2LDYgZCwgNzAwIHZlY2VzIGVsIFNvbC4gU2hh" +
+            "cGxleSBcKDE5MTVcKTogNjkgY/ptdWxvcyBnbG9idWxhcmVzLCBTb2wgZnVlcmEgZGVsIGNlbnRy" +
+            "bywpIFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUwIDU1NCBUbQooICAzMDAuMDAwIGFsIGRlIGRp4W1l" +
+            "dHJvIFwoZXJyb3IgcG9yIGNvbmZ1bmRpciBkb3MgdGlwb3MgZGUgY2VmZWlkYXMsIDE5MThcKS4g" +
+            "RGViYXRlIFNoYXBsZXktQ3VydGlzLikgVGoKL0YxIDEwIFRmCjEgMCAwIDEgNTAgNTQwIFRtCigt" +
+            "IEh1YmJsZSBcKDE5MjNcKTogY2VmZWlkYSBkZSAzMSw0MTUgZCBlbiBBbmRy821lZGEgLT4gfjEg" +
+            "bWlsbPNuIGRlIGFsOiBnYWxheGlhIGV4dGVybmE7IHRhbWJp6W4gTkdDIDY4MjIgeSBNIDMzLikg" +
+            "VGoKL0YxIDEwIFRmCjEgMCAwIDEgNTAgNTI2IFRtCigtIENsYXNpZmljYWNp824gZGUgSHViYmxl" +
+            "IFwoMTkzMFwpOiBFMC1FNywgUyBcKFNhL1NiL1NjXCksIFNCIFwoU0JhL1NCYi9TQmNcKSwgSXJy" +
+            "LiBD+m11bG9zIFwoMTkzNFwpOiA0NC4wMDAgZ2FsYXhpYXMuKSBUagovRjEgMTAgVGYKMSAwIDAg" +
+            "MSA1MCA0OTggVG0KKDMuIFRJUE9TIERFIEdBTEFYSUFTIFwoSHViYmxlLCAxOTMwXCkpIFRqCi9G" +
+            "MSAxMCBUZgoxIDAgMCAxIDUwIDQ4NCBUbQooLSBFbO1wdGljYXMgRTAtRTc6IGVzdHJlbGxhcyB2" +
+            "aWVqYXMgYW1hcmlsbGFzLCBwb2NvIGdhcyBuaSBwb2x2by4pIFRqCi9GMSAxMCBUZgoxIDAgMCAx" +
+            "IDUwIDQ3MCBUbQooLSBFc3BpcmFsZXMgUyBcKFNhL1NiL1NjXCkgeSBiYXJyYWRhcyBTQjogZ2Fz" +
+            "LCBwb2x2byB5IGVzdHJlbGxhcyBq83ZlbmVzIGVuIGxvcyBicmF6b3MuKSBUagovRjEgMTAgVGYK" +
+            "MSAwIDAgMSA1MCA0NTYgVG0KKC0gSXJyZWd1bGFyZXMgSXJyOiBwLiBlai4gbGFzIE51YmVzIGRl" +
+            "IE1hZ2FsbGFuZXMuIE0gODIgbm8gZXMgZXNwaXJhbCBcKGlycmVndWxhci9zdGFyYnVyc3RcKS4p" +
+            "IFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUwIDQ0MiBUbQooLSCrTmVidWxhcrsgbm8gZXMgdW4gdGlw" +
+            "by4gQW50ZXMgZGVsIHNpZ2xvIFhYIHRvZG8gb2JqZXRvIGRpZnVzbyBzZSBsbGFtYWJhIKtuZWJ1" +
+            "bG9zYbsuKSBUagovRjIgMTAgVGYKMSAwIDAgMSA1MCA0MTQgVG0KKDQuIENBVMFMT0dPUyBZIE9C" +
+            "SkVUT1MgQ0xBVkUpIFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUwIDQwMCBUbQooLSBNIDUxID0gTkdD" +
+            "IDUxOTQgXChSZW1vbGlub1wpLCBDYW5lcyBWZW5hdGljaSwgfjMyLjAwMC4wMDAgYWwuIE0gMTAw" +
+            "ID0gTkdDIDQzMjEuIE0gODEgPSBOR0MgMzAzMS4pIFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUwIDM4" +
+            "NiBUbQooLSBEZXNjdWJyaWRvcmVzOiBNZXNzaWVyLCBNIDQ5IFwoMTc3MVwpIHkgTSA1MSBcKDE3" +
+            "NzNcKTsgTeljaGFpbiwgTSA3NzsgQm9kZSwgTSA4MTsgUGlnb3R0LCBNIDY0OyBMYWNhaWxsZSwg" +
+            "TSA4My4pIFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUwIDM3MiBUbQooLSBUYW1h8W8gYXBhcmVudGU6" +
+            "IE0gMzEgPiBNIDMzID4gTSA1MSA+IE0gNzcuIEFuZHLzbWVkYSBlcyBlbCBvYmpldG8gbeFzIGxl" +
+            "amFubyB2aXNpYmxlIGEgc2ltcGxlIHZpc3RhLikgVGoKL0YyIDEwIFRmCjEgMCAwIDEgNTAgMzQ0" +
+            "IFRtCig1LiBHUlVQT1MgWSBD2k1MVUxPUykgVGoKL0YxIDEwIFRmCjEgMCAwIDEgNTAgMzMwIFRt" +
+            "CigtIEdydXBvIExvY2FsOiBW7WEgTOFjdGVhIHkgQW5kcvNtZWRhIFwobGFzIGRvcyBtYXlvcmVz" +
+            "XCkgKyBlbmFuYXM7IGxhcyBt4XMgcHLzeGltYXMgc29uIGxhcyBlbmFuYXMgZGUgQ2FuIE1heW9y" +
+            "KSBUagovRjEgMTAgVGYKMSAwIDAgMSA1MCAzMTYgVG0KKCAgeSBTYWdpdGFyaW8gXChubyBBbmRy" +
+            "821lZGEgbmkgbGFzIE51YmVzIGRlIE1hZ2FsbGFuZXNcKS4gTSA4MSB5IE0gODIgZm9ybWFuIHN1" +
+            "IHByb3BpbyBncnVwby4pIFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUwIDMwMiBUbQooLSBD+m11bG8g" +
+            "ZGUgVmlyZ286IHVuYXMgMi41MDAgZ2FsYXhpYXMgXChkZXN0YWNhIGxhIGRlbCBTb21icmVybywg" +
+            "TSAxMDRcKS4gQ29tYSBlcyBvdHJvIGP6bXVsbyBsZWphbm8uKSBUagovRjEgMTAgVGYKMSAwIDAg" +
+            "MSA1MCAyODggVG0KKC0gQ29saXNp824gVu1hIEzhY3RlYS1BbmRy821lZGEgZGVudHJvIGRlIHVu" +
+            "b3MgNC41MDAgbWlsbG9uZXMgZGUgYfFvcy4pIFRqCi9GMiAxMCBUZgoxIDAgMCAxIDUwIDI2MCBU" +
+            "bQooNi4gRVhQQU5TSdNOIFkgQ09TTU9MT0fNQSBCwVNJQ0EpIFRqCi9GMSAxMCBUZgoxIDAgMCAx" +
+            "IDUwIDI0NiBUbQooLSBTbGlwaGVyIG1pZGnzIHByaW1lcm8gbG9zIGNvcnJpbWllbnRvcyBhbCBy" +
+            "b2pvIGRlIGxhcyBnYWxheGlhczsgSHViYmxlIGZvcm11bPMgbGEgbGV5IFwoMTkyOVwpOiB2ID0g" +
+            "SDC3ZCwgSDAgfiA3NSBrbS9zL01wYykgVGoKL0YxIDEwIFRmCjEgMCAwIDEgNTAgMjMyIFRtCigg" +
+            "IFwoZWwgcHJpbWVyIHZhbG9yIGRlIEh1YmJsZSwgfjUwMCwgZGFiYSB1biBVbml2ZXJzbyBkZW1h" +
+            "c2lhZG8gam92ZW5cKS4gRWwgY29ycmltaWVudG8gYWwgcm9qbyBjcmVjZSBjb24gbGEgZGlzdGFu" +
+            "Y2lhLikgVGoKL0YxIDEwIFRmCjEgMCAwIDEgNTAgMjE4IFRtCigtIEVkYWQgZGVsIFVuaXZlcnNv" +
+            "OiB1bm9zIDEzLjgwMCBtaWxsb25lcyBkZSBh8W9zIFwofjMgdmVjZXMgbGEgZWRhZCBkZWwgU2lz" +
+            "dGVtYSBTb2xhclwpLikgVGoKL0YxIDEwIFRmCjEgMCAwIDEgNTAgMjA0IFRtCigtIEZvbmRvIGPz" +
+            "c21pY28gZGUgbWljcm9vbmRhczogZGVzY3ViaWVydG8gcG9yIFBlbnppYXMgeSBXaWxzb24gXCgx" +
+            "OTY0LCBMYWJvcmF0b3Jpb3MgQmVsbFwpOyBDT0JFIFwoMTk4OVwpLCBXTUFQIFwoMjAwMVwpKSBU" +
+            "agovRjEgMTAgVGYKMSAwIDAgMSA1MCAxOTAgVG0KKCAgeSBQbGFuY2sgXCgyMDA5XCkgbG8gbWFw" +
+            "ZWFyb24uIEEgbG9zIH4zMDAuMDAwIGHxb3MgZWwgVW5pdmVyc28gc2Ugdm9sdmnzIHRyYW5zcGFy" +
+            "ZW50ZS4gSG95IGVzdOEgYSAyLDcgSyBwb3JxdWUgbGEpIFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUw" +
+            "IDE3NiBUbQooICBleHBhbnNp824gaGEgZXN0aXJhZG8gc3VzIGxvbmdpdHVkZXMgZGUgb25kYS4g" +
+            "TGEgZXhwYW5zafNuIHNlIGFjZWxlcmEgXChlbmVyZ+1hIG9zY3VyYSwgc3VwZXJub3ZhcyAxOTk4" +
+            "XCkuKSBUagovRjEgMTAgVGYKMSAwIDAgMSA1MCAxNjIgVG0KKC0gUmVsYXRpdmlkYWQ6IGVzcGVj" +
+            "aWFsIDE5MDUgXChlc3BhY2lvIHkgdGllbXBvIHJlbGF0aXZvc1wpLCBnZW5lcmFsIDE5MTYgXChj" +
+            "dXJ2YXR1cmEgZGVsIGVzcGFjaW8tdGllbXBvXCk7IGVjbGlwc2UgZGUpIFRqCi9GMSAxMCBUZgox" +
+            "IDAgMCAxIDUwIDE0OCBUbQooICBFZGRpbmd0b24gMTkxOS4gRWluc3RlaW4gYfFhZGnzIGxhIGNv" +
+            "bnN0YW50ZSBjb3Ntb2zzZ2ljYSBcKDE5MTdcKSB5IGx1ZWdvIHNlIGFycmVwaW50afMuIEFndWpl" +
+            "cm9zIG5lZ3JvczogU2Nod2FyenNjaGlsZC4pIFRqCi9GMSAxMCBUZgoxIDAgMCAxIDUwIDEzNCBU" +
+            "bQooLSBNb2RlbG9zOiBlc3ThbmRhciBcKEJpZyBCYW5nLCBHYW1vdyAxOTQ4XCkgZnJlbnRlIGEg" +
+            "ZXN0YWNpb25hcmlvIFwoSG95bGVcKTsgZWwgQ01CIGRlY2lkafMgYSBmYXZvciBkZWwgZXN04W5k" +
+            "YXIuKSBUagovRjIgMTAgVGYKMSAwIDAgMSA1MCAxMDYgVG0KKDcuIFRSQU1QQVMgSEFCSVRVQUxF" +
+            "UykgVGoKL0YxIDEwIFRmCjEgMCAwIDEgNTAgOTIgVG0KKC0gQW5kcvNtZWRhIGVzdOEgYSAyLDMg" +
+            "bWlsbG9uZXMgZGUgYfFvcyBsdXogXChubyBhIDIuMzAwIG1pbGxvbmVzXCkuKSBUagovRjEgMTAg" +
+            "VGYKMSAwIDAgMSA1MCA3OCBUbQooLSBMYXMgZW5hbmFzIHRpZW5lbiBkZWwgb3JkZW4gZGUgMTBe" +
+            "NyBlc3RyZWxsYXMgXChubyA1LjAwMCBtaWxsb25lc1wpOyBW7WEgTOFjdGVhIH4xMF4xMSBlc3Ry" +
+            "ZWxsYXMgaG95LikgVGoKL0YxIDEwIFRmCjEgMCAwIDEgNTAgNjQgVG0KKC0gTSA4MyBubyBlcyBk" +
+            "ZWwgR3J1cG8gTG9jYWwuIExhcyBnYWxheGlhcyBt4XMgcHLzeGltYXMgc29uIGVuYW5hcyBcKENh" +
+            "biBNYXlvciwgU2FnaXRhcmlvXCkuKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwg" +
+            "L1R5cGUgL1BhZ2UgL1BhcmVudCA4IDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3Vy" +
+            "Y2VzIDw8IC9Gb250IDw8IC9GMSAxIDAgUiAvRjIgMiAwIFIgL0YzIDMgMCBSID4+ID4+IC9Db250" +
+            "ZW50cyA3IDAgUiA+PgplbmRvYmoKNyAwIG9iago8PCAvTGVuZ3RoIDIwNyA+PgpzdHJlYW0KQlQK" +
+            "L0YxIDEwIFRmCjEgMCAwIDEgNTAgNzkyIFRtCigtIKtNV0FQuyBubyBleGlzdGU6IGVsIHByaW1l" +
+            "ciBzYXTpbGl0ZSBkZWwgQ01CIGZ1ZSBDT0JFIFwoMTk4OVwpLikgVGoKL0YxIDEwIFRmCjEgMCAw" +
+            "IDEgNTAgNzc4IFRtCigtIEVsIGVjbGlwc2UgZGUgMTkxOSBjb25maXJt8yBsYSByZWxhdGl2aWRh" +
+            "ZCBHRU5FUkFMLCBubyBsYSBlc3BlY2lhbC4pIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKOCAwIG9i" +
+            "ago8PCAvVHlwZSAvUGFnZXMgL0tpZHMgWzQgMCBSIDYgMCBSXSAvQ291bnQgMiA+PgplbmRvYmoK" +
+            "OSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgOCAwIFIgPj4KZW5kb2JqCnhyZWYKMCAx" +
+            "MAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDExMiAwMDAw" +
+            "MCBuIAowMDAwMDAwMjE0IDAwMDAwIG4gCjAwMDAwMDAzMTkgMDAwMDAgbiAKMDAwMDAwMDQ2NSAw" +
+            "MDAwMCBuIAowMDAwMDA2MTQ1IDAwMDAwIG4gCjAwMDAwMDYyOTEgMDAwMDAgbiAKMDAwMDAwNjU0" +
+            "OSAwMDAwMCBuIAowMDAwMDA2NjEyIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgMTAgL1Jvb3Qg" +
+            "OSAwIFIgPj4Kc3RhcnR4cmVmCjY2NjEKJSVFT0Y="
     }
 ];
 RESUMENES.push(
@@ -14394,7 +16530,10 @@ const ICONOS = {
         '<svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.9 10.6c.6.5.9 1.2.9 1.9h6c0-.7.3-1.4.9-1.9A6 6 0 0 0 12 3z"/><path d="M9.5 18h5"/><path d="M10.5 21h3"/></svg>',
     // Flecha hacia delante: pregunta siguiente (espejo de «atras»).
     siguiente:
-        '<svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>'
+        '<svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>',
+    // Ojo: ver/abrir («Ver PDF» abre el documento en la misma pestaña).
+    ver:
+        '<svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>'
 };
 
 // Devuelve el marcado SVG del icono pedido (cadena vacía si no existe).
@@ -15984,7 +18123,7 @@ function renderResultado() {
                 `<button type="button" class="plan-boton" data-plan="chuleta" data-tema="${esc(tema)}" title="Abre la pestaña de errores comunes filtrada a este tema" aria-label="Abre la pestaña de errores comunes filtrada a este tema">Errores comunes</button>`
             ];
             if (temasConResumen.has(tema)) {
-                botones.push(`<button type="button" class="plan-boton" data-plan="resumen" data-tema="${esc(tema)}" title="Abre la pestaña de resúmenes para descargar el material de este tema" aria-label="Abre la pestaña de resúmenes para descargar el material de este tema">Resumen</button>`);
+                botones.push(`<button type="button" class="plan-boton" data-plan="resumen" data-tema="${esc(tema)}" title="Abre la pestaña de resúmenes para ver el material de este tema" aria-label="Abre la pestaña de resúmenes para ver el material de este tema">Resumen</button>`);
             }
             lineas.push(`<div class="plan-linea"><p><strong>${esc(tema)}</strong>: fallaste ${d.total - d.ok} de ${d.total}.</p><div class="plan-botones">${botones.join("")}</div></div>`);
         }
@@ -16299,7 +18438,7 @@ function renderErratas() {
     }).join("");
 }
 
-// ---------- Resumen (documentos PDF descargables) ----------
+// ---------- Resumen (documentos PDF para ver en la misma pestaña) ----------
 
 // Decodifica el base64 del PDF (constante RESUMENES del bloque
 // editable) a un array binario listo para el Blob. El prefijo
@@ -16316,18 +18455,15 @@ function pdfADatos(base64) {
     return datos;
 }
 
-// Descarga un documento de RESUMENES como archivo PDF. Mismo
-// mecanismo que la descarga de la copia HTML: Blob + URL creada al
-// vuelo, sin internet ni archivos aparte (el PDF vive dentro de ESTE
-// archivo html, en la constante RESUMENES).
-function descargarPdf(entrada) {
-    const enlace = document.createElement("a");
-    enlace.href = URL.createObjectURL(new Blob([pdfADatos(entrada.pdf)], { type: "application/pdf" }));
-    enlace.download = entrada.archivo;
-    document.body.appendChild(enlace);
-    enlace.click();
-    enlace.remove();
-    URL.revokeObjectURL(enlace.href);
+// Abre un documento de RESUMENES en LA MISMA pestaña («Ver PDF»): el
+// PDF va embebido en este archivo (base64 en la constante RESUMENES),
+// se decodifica a un Blob y se navega a su URL con window.open(url,
+// "_self"), sin internet ni archivos aparte. El navegador lo muestra
+// con su visor integrado y desde ahí se guarda con las opciones del
+// propio navegador (volver atrás regresa al test).
+function verPdf(entrada) {
+    const url = URL.createObjectURL(new Blob([pdfADatos(entrada.pdf)], { type: "application/pdf" }));
+    window.open(url, "_self");
 }
 
 // Pinta la lista de documentos agrupados por tema en el ORDEN
@@ -16370,18 +18506,18 @@ function renderResumen() {
                     <h4>${esc(e.titulo || e.archivo)}</h4>
                     ${e.descripcion ? `<p class="resumen-detalle">${esc(e.descripcion)}</p>` : ""}
                 </div>
-                <button type="button" class="boton descargar-pdf" data-archivo="${esc(e.archivo)}" title="Descarga «${esc(e.titulo || e.archivo)}» como archivo PDF: va incluido en esta página, no hace falta internet" aria-label="Descarga «${esc(e.titulo || e.archivo)}» como archivo PDF: va incluido en esta página, no hace falta internet">${icono("descarga")} Descargar PDF</button>
+                <button type="button" class="boton ver-pdf" data-archivo="${esc(e.archivo)}" title="Abre «${esc(e.titulo || e.archivo)}» en esta misma pestaña: va incluido en esta página, no hace falta internet; para guardarlo, usa las opciones del navegador" aria-label="Abre «${esc(e.titulo || e.archivo)}» en esta misma pestaña: va incluido en esta página, no hace falta internet; para guardarlo, usa las opciones del navegador">${icono("ver")} Ver PDF</button>
             </div>`
         ).join("");
         return `<div class="tarjeta"><h2>${esc(tema)}</h2>${docs}</div>`;
     }).join("");
     // Un botón por documento: busca su entrada por nombre de archivo
-    // (único en la práctica; si se repitiese, descarga la primera).
-    div.querySelectorAll(".descargar-pdf").forEach((boton) => {
+    // (único en la práctica; si se repitiese, abre la primera).
+    div.querySelectorAll(".ver-pdf").forEach((boton) => {
         boton.addEventListener("click", () => {
             const entrada = validas.find((e) => e.archivo === boton.dataset.archivo);
             if (entrada) {
-                descargarPdf(entrada);
+                verPdf(entrada);
             }
         });
     });
