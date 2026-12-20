@@ -11297,6 +11297,478 @@ const BANCO = {
                 "pista": "Ubícala en su constelación y en las numeraciones de Bayer y Flamsteed del manual."
             }
         ],
+        // Control en papel del Tema C (fotos de un examen pasado, cabecera UCA): 30 preguntas;
+        // 4 ya estaban cubiertas en el Test I/II (parsec, brillo real, Aldebarán y temperatura del Sol) y no se duplican.
+        "profesor-3": [
+            {
+                "pregunta": "La estrella Arturo",
+                "opciones": [
+                    "Es la más brillante de la constelación del Boyero",
+                    "Pertenece a la constelación de Leo Minor",
+                    "Es la más alejada de la constelación de la Corona Boreal",
+                    "4 es su magnitud de brillo aparente"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: Arturo es alfa del Boyero (Bootes), la más brillante de su constelación; la tabla del manual le da magnitud visual -0,08. La opción de la magnitud 4 es una trampa: Arturo es la cuarta estrella más brillante del cielo, pero su magnitud aparente es -0,08, no 4.",
+                "pista": "Mira la tabla de las 25 estrellas más brillantes del manual: constelación y magnitud de Arturo.",
+                "diagnosticos": [
+                    null,
+                    "Leo Minor es otra constelación; Arturo no pertenece a ella.",
+                    "La Corona Boreal es otra constelación, distinta del Boyero.",
+                    "Es la cuarta más brillante del cielo, pero su magnitud es -0,08, no 4."
+                ]
+            },
+            {
+                "pregunta": "El elemento más abundante en el Sol es",
+                "opciones": [
+                    "Hidrógeno",
+                    "Helio",
+                    "Carbono",
+                    "Oxígeno"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: el Sol es sobre todo hidrógeno (unas tres cuartas partes de su masa), seguido del helio; carbono y oxígeno son elementos traza.",
+                "pista": "Piensa en la composición química general del Sol.",
+                "diagnosticos": [
+                    null,
+                    "El helio es el segundo elemento, no el primero.",
+                    "El carbono es un elemento traza en el Sol.",
+                    "El oxígeno también es traza."
+                ]
+            },
+            {
+                "pregunta": "Son estrellas blanco azuladas, de gran temperatura superficial",
+                "opciones": [
+                    "Spica y Rigel",
+                    "Alnilam y Capella",
+                    "Sirio y Régulo",
+                    "Procyon y Alnitak"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: Spica y Rigel son ambas de tipo B, blanco-azuladas y de gran temperatura superficial (el manual da Rigel de tipo B8). En las demás parejas no coinciden dos azules de tipo B: Capella es G (amarilla), Sirio A (blanca), Régulo B8 pero acompañado de Sirio, Procyon F y Alnilam O.",
+                "pista": "Traduce cada estrella a su tipo espectral antes de mirar el color.",
+                "diagnosticos": [
+                    null,
+                    "Capella es de tipo G, amarilla, no blanco-azulada.",
+                    "Sirio es de tipo A, blanca, no azulada.",
+                    "Procyon es de tipo F, blanco-amarilla."
+                ]
+            },
+            {
+                "pregunta": "Ordenadas de mayor a menor según su distancia",
+                "opciones": [
+                    "Espiga, Arturo, Vega y Sol",
+                    "Sol, Arturo, Vega y Espiga",
+                    "Espiga, Vega, Sol y Arturo",
+                    "Vega, Espiga, Arturo y Sol"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: de mayor a menor distancia: Espiga (unos 250 al), Arturo (unos 37 al), Vega (unos 25 al) y el Sol (8 min-luz). Es gemela de la pregunta del Test II con las mismas opciones pero ordenando por temperatura superficial: ahí manda el color, aquí la distancia.",
+                "pista": "Separa distancia de temperatura: en esta pregunta manda la distancia, no el color.",
+                "diagnosticos": [
+                    null,
+                    "El Sol es la más próxima con diferencia, no la segunda.",
+                    "Invierte el orden de las distancias.",
+                    "Mezcla distancia y color."
+                ]
+            },
+            {
+                "pregunta": "¿Cuál de las siguientes estrellas es más caliente?",
+                "opciones": [
+                    "Una enana blanca",
+                    "Una gigante roja",
+                    "El Sol",
+                    "Una estrella que solo se detecta en el infrarrojo"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: las enanas blancas son remanentes estelares con temperatura superficial muy alta (decenas de miles de K). Las gigantes rojas son frías, el Sol es intermedia (unos 6.000 K) y lo que solo se detecta en el infrarrojo es un objeto frío u oculto.",
+                "pista": "Ordena las opciones de más a menos temperatura superficial.",
+                "diagnosticos": [
+                    null,
+                    "Las gigantes rojas son de las más frías.",
+                    "El Sol está en el rango intermedio.",
+                    "Detectar solo en infrarrojo indica objeto frío u oculto."
+                ]
+            },
+            {
+                "pregunta": "Si se incrementa la temperatura de una estrella y se mantiene constante su tamaño, su posición en el diagrama HR se desplazará hacia:",
+                "opciones": [
+                    "Arriba y a la izquierda",
+                    "Arriba y a la derecha",
+                    "Abajo y a la izquierda",
+                    "Abajo y a la derecha"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: en el diagrama H-R el eje vertical es el brillo real y el horizontal la temperatura, que decrece hacia la derecha. Si sube la temperatura a tamaño constante, la luminosidad (ley de Stefan-Boltzmann, proporcional a R² y T⁴) sube: el punto se mueve arriba y, al ser más caliente, a la izquierda.",
+                "pista": "Recuerda los ejes del diagrama H-R y la ley de Stefan-Boltzmann.",
+                "diagnosticos": [
+                    null,
+                    "La temperatura decrece hacia la derecha, no hacia la izquierda.",
+                    "Si sube la temperatura no puede bajar la luminosidad a tamaño fijo.",
+                    "Ambas direcciones están al revés."
+                ]
+            },
+            {
+                "pregunta": "¿Cuál de los siguientes tipos espectrales corresponde a las estrellas más calientes?",
+                "opciones": [
+                    "B",
+                    "A",
+                    "G",
+                    "M"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: en la secuencia espectral OBAFGKM, de más a menos calientes, las de tipo B (azules) superan a las A, G y M; solo las O son más calientes que las B y no están entre las opciones.",
+                "pista": "Repasa la secuencia espectral ordenada por temperatura.",
+                "diagnosticos": [
+                    null,
+                    "La A es menos caliente que la B.",
+                    "La G, la del Sol, es templada.",
+                    "La M es de las más frías."
+                ]
+            },
+            {
+                "pregunta": "Si dos estrellas en el cielo tienen el mismo brillo aparente y no están escondidas tras nubes de gas o polvo, entonces",
+                "opciones": [
+                    "Están a la misma distancia de nosotros",
+                    "Tienen la misma temperatura",
+                    "La más lejana ha de ser la que tenga mayor luminosidad",
+                    "Tienen el mismo tamaño angular"
+                ],
+                "correcta": 2,
+                "explicacion": "Clave deducida y corroborada: el brillo aparente depende de la luminosidad intrínseca y de la distancia (ley del inverso del cuadrado). A igual brillo aparente, la más lejana ha de ser la más luminosa; nada obliga a que compartan distancia, temperatura o tamaño angular.",
+                "pista": "Aplica la relación entre brillo aparente, luminosidad y distancia.",
+                "diagnosticos": [
+                    "El mismo brillo aparente no implica la misma distancia.",
+                    "Tampoco impone la misma temperatura.",
+                    null,
+                    "El tamaño angular depende del tamaño real y de la distancia."
+                ]
+            },
+            {
+                "pregunta": "Una estrella de tipo espectral parecido al Sol es",
+                "opciones": [
+                    "Capella",
+                    "Antares",
+                    "Altair",
+                    "61 del Cisne"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: el Sol es de tipo espectral G (enana amarilla). Capella es también de clase G (gigante amarilla): misma clase espectral. Antares es M (roja), Altair A (blanca) y 61 del Cisne K (naranja): aunque 61 del Cisne es enana como el Sol, su tipo espectral es K, no G.",
+                "pista": "Averigua de qué tipo espectral es el Sol y compara clases.",
+                "diagnosticos": [
+                    null,
+                    "Antares es de tipo M, roja y fría.",
+                    "Altair es de tipo A, blanca y caliente.",
+                    "61 del Cisne es de tipo K, naranja; solo se parece al Sol en ser enana."
+                ]
+            },
+            {
+                "pregunta": "¿En qué estado de evolución se encuentra el Sol?",
+                "opciones": [
+                    "En la secuencia principal",
+                    "Justo antes del estado de supernova",
+                    "A punto de entrar en la secuencia principal como una estrella variable",
+                    "Pasada la secuencia principal en fase de gigante roja fría"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: el Sol está en la secuencia principal, aproximadamente en la mitad de su vida (unos 4.600 millones de años de una vida total de unos 10.000 millones). Las demás opciones describen fases de estrellas masivas o etapas que el Sol aún no ha alcanzado.",
+                "pista": "Sitúa al Sol en su camino evolutivo.",
+                "diagnosticos": [
+                    null,
+                    "La supernova es el final de estrellas muy masivas, no del Sol.",
+                    "El Sol ya está dentro de la secuencia principal, no a punto de entrar.",
+                    "La fase de gigante roja le llegará al final de su vida, no está pasada."
+                ]
+            },
+            {
+                "pregunta": "El diagrama H-R",
+                "opciones": [
+                    "Fue elaborado por los astrónomos Hertzsprung y Russell",
+                    "Ambos astrónomos trabajaban en Harvard",
+                    "Relaciona el color y la temperatura superficial de las estrellas",
+                    "No informa sobre las magnitudes de brillo de las estrellas"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: el diagrama H-R fue elaborado por los astrónomos Ejnar Hertzsprung y Henry Norris Russell. Sí relaciona magnitudes de brillo (eje vertical, en magnitud absoluta) con color y temperatura superficial (eje horizontal); lo de Harvard corresponde al catálogo Henry Draper, no al diagrama.",
+                "pista": "Piensa en quiénes dieron nombre al diagrama.",
+                "diagnosticos": [
+                    null,
+                    "Hertzsprung trabajaba en Dinamarca y Alemania, y Russell en Princeton; no ambos en Harvard.",
+                    "El eje horizontal es precisamente color y temperatura superficial.",
+                    "El diagrama sí informa de las magnitudes de brillo (magnitud absoluta en el eje vertical)."
+                ]
+            },
+            {
+                "pregunta": "El Sol está, en el instante del solsticio de invierno, en la constelación de:",
+                "opciones": [
+                    "Sagitario",
+                    "Capricornio",
+                    "Escorpión",
+                    "Acuario"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: en el instante del solsticio de invierno (21 de diciembre) el Sol está en el punto Capricornio de la eclíptica, pero la constelación que ocupa es Sagitario: la precesión ha ido separando los puntos de la eclíptica de las constelaciones con los mismos nombres. Capricornio es el nombre del punto y del trópico, no de la constelación; Escorpión queda antes y Acuario después.",
+                "pista": "Distingue el nombre del punto de la eclíptica de la constelación que ocupa el Sol ese día.",
+                "diagnosticos": [
+                    null,
+                    "Capricornio es el nombre del punto de la eclíptica y del trópico, no la constelación.",
+                    "Escorpión es la constelación anterior por la que pasó el Sol.",
+                    "Acuario es la constelación siguiente."
+                ]
+            },
+            {
+                "pregunta": "Sobre las tres estrellas del triángulo de verano",
+                "opciones": [
+                    "La más alejada es Deneb",
+                    "La más alejada es Vega",
+                    "La más alejada es Altair",
+                    "Las tres están a la misma distancia"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: en el triángulo de verano, Deneb (alfa del Cisne) es con gran diferencia la más alejada (del orden de 1.400 a 2.600 al), frente a Vega (unos 25 al) y Altair (unos 17 al).",
+                "pista": "Compara las distancias de las tres estrellas del triángulo de verano.",
+                "diagnosticos": [
+                    null,
+                    "Vega está a unos 25 al, mucho más cerca que Deneb.",
+                    "Altair está a unos 17 al.",
+                    "Las tres no están ni mucho menos a la misma distancia."
+                ]
+            },
+            {
+                "pregunta": "Régulo y Denebola son dos estrellas de la constelación de Leo, siendo Régulo la más brillante. Por lo tanto",
+                "opciones": [
+                    "Tendrá menor magnitud aparente",
+                    "Tendrá mayor magnitud absoluta",
+                    "Estará más cerca",
+                    "Será más azulada"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: en la escala de magnitudes, a mayor brillo en el cielo corresponde menor magnitud aparente. Que Régulo sea la más brillante no implica que esté más cerca (de hecho Denebola está más próxima) ni que sea más azulada: lo que se deduce es su menor magnitud aparente.",
+                "pista": "Recuerda que en la escala de magnitudes menos número significa más brillo.",
+                "diagnosticos": [
+                    null,
+                    "Mayor magnitud absoluta significaría menos luminosa intrínsecamente, al revés.",
+                    "La más brillante no tiene por qué ser la más cercana.",
+                    "El color no se deduce del brillo aparente."
+                ]
+            },
+            {
+                "pregunta": "Las estrellas de masa semejante al Sol",
+                "opciones": [
+                    "Finalizan su ciclo como gigantes rojas",
+                    "Son estrellas de vida muy larga",
+                    "Acaban como agujeros negros",
+                    "Consumen su combustible con rapidez"
+                ],
+                "correcta": 1,
+                "explicacion": "Clave deducida y corroborada: las estrellas de masa parecida a la del Sol tienen vidas muy largas (del orden de 10.000 millones de años) porque consumen su hidrógeno con lentitud; al final pasan por la fase de gigante roja y terminan como enanas blancas, no como agujeros negros (eso es de las estrellas muy masivas) ni consumiendo el combustible con rapidez (eso también es de las masivas).",
+                "pista": "Compara la vida de una estrella de un Sol con la de las estrellas masivas.",
+                "diagnosticos": [
+                    "Terminan como enana blanca; la gigante roja es solo una fase intermedia.",
+                    null,
+                    "Los agujeros negros son el final de estrellas mucho más masivas que el Sol.",
+                    "Justamente consumen su combustible con lentitud."
+                ]
+            },
+            {
+                "pregunta": "Las estrellas rojas",
+                "opciones": [
+                    "Tienen la mínima temperatura superficial",
+                    "Tienen la máxima temperatura superficial",
+                    "Tienen todas una gran masa",
+                    "No se distinguen a simple vista"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: el color fija la temperatura superficial: las rojas (tipo M) son las de mínima temperatura superficial (unos 3.000 K). Se distinguen perfectamente a simple vista (Betelgeuse, Aldebarán, Antares) y no todas son de gran masa: hay enanas rojas muy ligeras.",
+                "pista": "Asocia el color rojo con el extremo frío de la secuencia espectral.",
+                "diagnosticos": [
+                    null,
+                    "Las rojas son las más frías, no las más calientes.",
+                    "No todas son de gran masa.",
+                    "Sí se distinguen a simple vista: varias son célebres."
+                ]
+            },
+            {
+                "pregunta": "Las estrellas pertenecientes a la secuencia principal y del tipo espectral O son:",
+                "opciones": [
+                    "Muy calientes y muy luminosas",
+                    "Muy frías pero de gigantescos tamaños",
+                    "Muy calientes y de poca masa",
+                    "Estrellas muy longevas"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: las de tipo O en la secuencia principal son las más calientes (decenas de miles de K), azules, muy masivas y muy luminosas, pero de vida corta. No son frías, ni de poca masa, ni longevas.",
+                "pista": "Sitúa el tipo O en el extremo de la secuencia espectral.",
+                "diagnosticos": [
+                    null,
+                    "No son frías: son las más calientes de la secuencia.",
+                    "Son de gran masa, no de poca.",
+                    "Viven poco, no son longevas."
+                ]
+            },
+            {
+                "pregunta": "La luminosidad de una estrella es",
+                "opciones": [
+                    "La energía total emitida a través de toda su superficie",
+                    "La energía total emitida por la estrella hacia la Tierra",
+                    "Igual a su brillo aparente",
+                    "La luz emitida por la estrella en las longitudes de onda visibles"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: la luminosidad es la energía total que emite la estrella por unidad de tiempo a través de toda su superficie (proporcional a R² y T⁴). El brillo aparente es lo que nos llega a la Tierra y depende de la distancia; la luz visible es solo una parte del espectro emitido.",
+                "pista": "Distingue luminosidad (intrínseca) de brillo aparente (el recibido).",
+                "diagnosticos": [
+                    null,
+                    "Hacia la Tierra solo llega una fracción según la distancia.",
+                    "El brillo aparente no es igual a la luminosidad.",
+                    "La luminosidad abarca todo el espectro, no solo lo visible."
+                ]
+            },
+            {
+                "pregunta": "La estrella polar:",
+                "opciones": [
+                    "Está muy próxima al polo celeste",
+                    "Está exactamente en el cenit",
+                    "Estará siempre en el polo celeste",
+                    "Pertenece a la Osa Mayor"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: la Polar está muy próxima al polo norte celeste (a menos de 1 grado), pero no está en el cenit salvo para quien observa desde el polo norte terrestre, pertenece a la Osa Menor (no a la Mayor, según la tabla de nombres del manual) y, por la precesión del eje terrestre, no ha estado ni estará siempre ahí.",
+                "pista": "La tabla de nombres del manual dice de qué constelación es la Polar.",
+                "diagnosticos": [
+                    null,
+                    "Está cerca del polo celeste, no en el cenit salvo en el polo norte terrestre.",
+                    "La precesión desplaza el polo celeste con el tiempo.",
+                    "Pertenece a la Osa Menor, no a la Mayor."
+                ]
+            },
+            {
+                "pregunta": "El orden correcto de mayor a menor magnitud absoluta es",
+                "opciones": [
+                    "Sol, Aldebarán, Antares, Rigel",
+                    "Aldebarán, Sol, Antares, Rigel",
+                    "Antares, Rigel, Sol, Aldebarán",
+                    "Aldebarán, Antares, Rigel, Sol"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: con la tabla de magnitudes absolutas del manual, de mayor a menor valor numérico: Sol (4,9), Aldebarán (-0,8), Antares (-5,4) y Rigel (-7,1). Recuerda que en magnitud absoluta cuanto más negativo es el número, más luminosa es la estrella.",
+                "pista": "Consulta la tabla de magnitudes absolutas del manual y ordena los valores.",
+                "diagnosticos": [
+                    null,
+                    "Aldebarán (-0,8) tiene magnitud absoluta menor que la del Sol (4,9).",
+                    "Antares (-5,4) es menor que la del Sol.",
+                    "Rigel (-7,1) es la menor de las cuatro."
+                ]
+            },
+            {
+                "pregunta": "Las estrellas variables cefeidas reciben su nombre de la estrella:",
+                "opciones": [
+                    "Delta Cefeo",
+                    "Alfa Cefeo",
+                    "Beta Cefeo",
+                    "Gamma Cefeo"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: las variables cefeidas reciben su nombre de Delta Cephei (delta del Cefeo), la primera estrella de este tipo estudiada. Alfa, beta y gamma del Cefeo no dan nombre a la clase.",
+                "pista": "Fíjate en la estrella prototipo de las cefeidas: delta de Cefeo.",
+                "diagnosticos": [
+                    null,
+                    "Alfa Cefeo no es la que da nombre a la clase.",
+                    "Beta Cefeo tampoco.",
+                    "Gamma Cefeo tampoco."
+                ]
+            },
+            {
+                "pregunta": "En Andalucía, son estrellas circumpolares",
+                "opciones": [
+                    "Duhbe y Merak",
+                    "Pollux y Castor",
+                    "Polaris y Betelgeuse",
+                    "Sirio y Procyón"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: en el hemisferio norte son circumpolares (no se ponen nunca) las estrellas cuya declinación supera los 90 grados menos la latitud del lugar. En Andalucía (unos 37 grados de latitud) hace falta declinación mayor que unos 53 grados: Duhbe y Merak, las dos punteras de la Osa Mayor, la cumplen. Pollux y Castor, Betelgeuse, Sirio y Procyón no llegan a esa declinación (Polaris sí es circumpolar, pero no Betelgeuse).",
+                "pista": "Aplica la regla de las circumpolares con la latitud de Andalucía.",
+                "diagnosticos": [
+                    null,
+                    "Pollux y Castor tienen declinación demasiado baja para ser circumpolares desde Andalucía.",
+                    "Betelgeuse no es circumpolar desde Andalucía, aunque Polaris sí lo es.",
+                    "Sirio y Procyón están bajos, cerca del horizonte sur."
+                ]
+            },
+            {
+                "pregunta": "El Sol en su camino entre las estrellas a lo largo de un año:",
+                "opciones": [
+                    "Pasa por las constelaciones del Zodiaco",
+                    "Atraviesa trece constelaciones",
+                    "Se mueve a lo largo de la eclíptica",
+                    "Todas son ciertas"
+                ],
+                "correcta": 3,
+                "explicacion": "Clave deducida y corroborada: las tres afirmaciones son ciertas. El Sol recorre la eclíptica y pasa por las constelaciones del Zodiaco; en realidad atraviesa trece constelaciones (las doce zodiacales más Ofiuco), no solo doce; y su camino aparente entre las estrellas es precisamente la eclíptica.",
+                "pista": "Comprueba cada una de las tres afirmaciones por separado.",
+                "diagnosticos": [
+                    "Es cierto, pero la afirmación completa es que todas lo son.",
+                    "También es cierto: son trece constelaciones contando Ofiuco.",
+                    "También es cierto: el camino aparente del Sol es la eclíptica.",
+                    null
+                ]
+            },
+            {
+                "pregunta": "De las tres estrellas del triángulo de verano Altair, Vega y Deneb, esta última es, con gran diferencia, la más lejana. Según esto:",
+                "opciones": [
+                    "Deneb debe ser la de mayor luminosidad",
+                    "Deneb debe ser la menos brillante en el cielo",
+                    "Las tres deben tener tipos espectrales distintos",
+                    "Deneb debe ser la de menor luminosidad"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: si Deneb es con gran diferencia la más lejana del triángulo de verano y aun así brilla en el cielo con brillo aparente parecido al de Altair y Vega, su luminosidad intrínseca ha de ser enorme: la tabla del manual le asigna magnitud absoluta -7,1 y un brillo de 25.000 soles, de las mayores conocidas.",
+                "pista": "Relaciona distancia, brillo aparente y luminosidad con la ley del inverso del cuadrado.",
+                "diagnosticos": [
+                    null,
+                    "Ser la más lejana, con brillos aparentes parecidos, apunta a una gran luminosidad, no a ser la menos brillante.",
+                    "No se deduce que tengan tipos espectrales distintos.",
+                    "No puede ser la de menor luminosidad si es la más lejana y se ve igual de brillante."
+                ]
+            },
+            {
+                "pregunta": "Las estrellas de la secuencia principal y de tipo espectral K son:",
+                "opciones": [
+                    "Poco luminosas y frías",
+                    "Calientes y pequeñas",
+                    "Poco luminosas y calientes",
+                    "De rápido final ya que fusionan su hidrógeno a gran velocidad"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: en la secuencia principal, las de tipo K son enanas naranjas: frías (unos 4.000 K) y poco luminosas comparadas con el Sol. No son calientes, y su vida es larga (viven más que el Sol), no un final rápido.",
+                "pista": "Sitúa el tipo K en la secuencia espectral y dentro de la secuencia principal.",
+                "diagnosticos": [
+                    null,
+                    "Las K son frías, no calientes.",
+                    "Tampoco son calientes; son más frías que el Sol.",
+                    "Viven mucho, no tienen un final rápido."
+                ]
+            },
+            {
+                "pregunta": "La estrella de Barnard es muy famosa por:",
+                "opciones": [
+                    "Ser la estrella con el mayor movimiento propio conocido",
+                    "Ser la tercera más cercana al Sol",
+                    "Ser la estrella más cercana al Sol",
+                    "Ser la estrella azul más cercana"
+                ],
+                "correcta": 0,
+                "explicacion": "Clave deducida y corroborada: la estrella de Barnard encabeza la tabla del manual por su movimiento propio (10,30 segundos de arco por año), el mayor conocido. Está a unos 6 años luz (la segunda más cercana tras alfa Centauri en la tabla del manual) y es una enana roja, no azul.",
+                "pista": "Mira la tabla de movimientos propios del manual.",
+                "diagnosticos": [
+                    null,
+                    "En la tabla del manual es la segunda más cercana, tras alfa Centauri.",
+                    "La más cercana es alfa Centauri.",
+                    "Es una enana roja, no azul."
+                ]
+            }
+        ],
         "prediccion": [
             {
                 "pregunta": "La primera clasificación de las estrellas por su brillo se debe a:",
